@@ -180,7 +180,7 @@ label.lbl { display: block; font-weight: 700; font-size: 13px; margin: 10px 0 6p
 .gcard.learned { border-left-color: var(--good); }
 .gcard .pat { font-size: 19px; font-weight: 800; }
 .gcard .ex { font-size: 16px; margin-top: 8px; }
-.hl { background: color-mix(in srgb, var(--primary-2) 22%, transparent); color: inherit; border-radius: 6px; padding: 0 4px; font-weight: 700; }
+.hl { background: color-mix(in srgb, var(--primary-2) 22%, transparent); color: inherit; border-radius: 6px; padding: 0; box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary-2) 22%, transparent); font-weight: 700; }
 .deck { cursor: pointer; transition: transform .12s; }
 .deck:hover { transform: translateY(-3px); }
 .deck .d-ico { font-size: 30px; }
@@ -287,3 +287,9 @@ details.acc summary { cursor: pointer; font-weight: 700; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 button.jamo { font: inherit; color: inherit; width: 100%; }
 button.deck { font: inherit; color: inherit; text-align: left; width: 100%; }
+.gdetail h3 { margin: 18px 0 8px; font-size: 15px; }
+.gdetail .form-list { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; }
+.mistake { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-top: 8px; display: grid; gap: 4px; }
+.bad-mark { color: var(--bad); font-weight: 900; }
+.good-mark { color: var(--good); font-weight: 900; }
+.modal:has(.gdetail) { max-width: 680px; max-height: 88vh; overflow-y: auto; }

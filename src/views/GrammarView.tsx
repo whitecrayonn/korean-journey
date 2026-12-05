@@ -1,9 +1,12 @@
-import { useState } from "preact/hooks";
+import { useEffect, useState } from "preact/hooks";
 import { levelInfo } from "../data/grammar";
 import { allGrammar, grammarList } from "../core/content";
 import { addXP, bump } from "../core/gamify";
 import { studyLevel } from "../core/progress";
-import { genGrammarQuiz } from "../core/quizgen";
+import { genFormQuiz, genGrammarMix } from "../core/quizgen";
+import { loadGrammarDetail, type DetailMap } from "../data/grammar-detail";
+import { GrammarDetailView } from "../components/GrammarDetailView";
+import { openModal } from "../ui/overlay";
 import { S, commit, useRev } from "../core/state";
 import { Quiz } from "../components/Quiz";
 import { Bar, Ex, SpeakBtn, TopBar, go } from "../ui/bits";
@@ -21,17 +24,26 @@ export function GrammarView({ params }: ViewProps) {
   const p = Number(params[0]);
   const level = p >= 1 && p <= 6 ? p : studyLevel();
   const [filter, setFilter] = useState("");
-  const [quiz, setQuiz] = useState(false);
+  const [quiz, setQuiz] = useState<"mix" | "form" | null>(null);
+  const [details, setDetails] = useState<DetailMap>({});
+  useEffect(() => {
+    let alive = true;
+    loadGrammarDetail(level).then(d => { if (alive) setDetails(d); }).catch(err => console.error("Gagal memuat penjelasan grammar", err));
+    return () => { alive = false; };
+  }, [level]);
   const s = S(), list = grammarList(level), done = list.filter(g => s.grammar[g.id]).length;
+  const drillCount = Object.values(details).reduce((n, d) => n + d.drills.length, 0);
 
-  if (quiz) return <Quiz make={() => genGrammarQuiz(level, 12)} title={`Kuis grammar TOPIK ${level}`} backHash={`#/grammar/${level}`} />;
+  if (quiz === "mix") return <Quiz make={() => genGrammarMix(level, 12, details)} title={`Kuis grammar TOPIK ${level}`} backHash={`#/grammar/${level}`} />;
+  if (quiz === "form") return <Quiz make={() => genFormQuiz(details, 10)} title={`Kuis bentuk · TOPIK ${level}`} backHash={`#/grammar/${level}`} />;
 
   const f = filter.toLowerCase();
   const shown = list.filter(g => !f || (g.pat + g.mean + g.ex + g.tr + g.note).toLowerCase().includes(f));
   return (
     <>
       <TopBar title="🧩 Grammar" sub={`${allGrammar().length} pola · level 1–6`}>
-        <button class="btn grad" onClick={() => setQuiz(true)}>🎯 Kuis level {level}</button>
+        <button class="btn grad" onClick={() => setQuiz("mix")}>🎯 Kuis level {level}</button>
+        {drillCount >= 4 && <button class="btn soft" onClick={() => setQuiz("form")}>✍️ Kuis bentuk</button>}
         <button class="btn soft" onClick={() => go(`#/games/susun/${level}`)}>🧱 Susun kalimat</button>
       </TopBar>
       <div class="tabs" role="tablist">
@@ -57,6 +69,7 @@ export function GrammarView({ params }: ViewProps) {
               <div class="ex ko"><Ex ex={g.ex} /> <SpeakBtn text={g.ex} /></div>
               <div class="muted">{g.tr}</div>
               {g.note && <div class="small" style="margin-top:6px">💡 {g.note}</div>}
+              {details[g.id] && <button class="btn soft sm" style="margin-top:10px" onClick={() => openModal(<GrammarDetailView g={g} d={details[g.id]} />)}>📖 Penjelasan lengkap</button>}
             </div>
           );
         }) : <p class="muted">Tidak ditemukan.</p>}

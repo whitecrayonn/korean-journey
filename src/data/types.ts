@@ -68,3 +68,25 @@ export interface AgencyData {
 export interface ResourceGroup { cat: string; items: [string, string, string][] }
 /** [korean, indonesian] */
 export type Quote = [string, string];
+
+/**
+ * Full explanation for one grammar pattern, keyed by its progress ID "level:pattern".
+ * Examples mark the grammar part with {braces}, like the base grammar rows.
+ */
+export interface GrammarDetail {
+  /** how to form / conjugate it, one rule per line */
+  form: string[];
+  /** 4–5 [korean with {grammar}, indonesian] from daily life, office and K-pop contexts */
+  examples: [string, string][];
+  /** [similar pattern, how it differs] */
+  compare: [string, string][];
+  /** [wrong sentence, corrected sentence, why] — typical mistakes of Indonesian learners */
+  mistakes: [string, string, string][];
+  /** where it shows up in TOPIK */
+  topik: string;
+  /**
+   * "Pilih bentuk yang benar" items: [sentence with ___ (and the base word in brackets),
+   * correct form, three wrong forms, explanation]. Wrong forms must be clearly ungrammatical.
+   */
+  drills: [string, string, [string, string, string], string][];
+}

@@ -223,7 +223,8 @@ Ini estimasi kasar dari patokan 200 jam/level; aplikasi menghitung ulang setiap 
 | M5 Halaman sisa | Dashboard, Peta, TOPIK Center, Agency, Sumber, Pengaturan | ✅ Selesai |
 | M6 QA | Uji headless Chrome: 33 rute × desktop & mobile, tanpa error JS; alur kuis, flashcard, boss, game, menulis diuji | ✅ Dasar selesai. Belum diuji di Safari iOS & perangkat Android asli |
 | M7 Stack v2 | Migrasi ke Vite + TypeScript + Preact; data materi jadi modul TS bertipe; core (state, SRS, gamifikasi, progres, TTS, generator soal) dipisah dari UI; 34 tes Vitest; uji browser 50 rute tanpa error JS, alur flashcard/kuis/boss/menulis, muat state v1, mobile 375px | ✅ Selesai 5 Des 2026 |
-| Fase A–E | Pendalaman grammar, perluasan kosakata, bank soal, speaking, PWA | ⏳ Lihat §16 & PROMPT.md |
+| Fase A | Penjelasan grammar lengkap (`src/data/grammar-detail/`, dimuat per level): cara membentuk, 4–5 contoh, perbandingan, kesalahan umum, kaitan TOPIK, drill konjugasi. Modal "📖 Penjelasan lengkap" + "✍️ Kuis bentuk" + drill dicampur ke kuis grammar | 🔄 Infrastruktur selesai + 3 contoh entri (1:이에요/예요, 1:-아요/어요, 2:-아서/어서) menunggu review pemilik. Sisa L1–2: 94 pola, lalu L3–6 |
+| Fase B–E | Perluasan kosakata, bank soal, speaking, PWA | ⏳ Lihat §16 & PROMPT.md |
 
 ## 12. Status file dalam paket
 | File | Isi |

@@ -1,7 +1,7 @@
 // Question generators: grammar, vocabulary, Hangul, boss, practice bank.
 import { hangul } from "../data/hangul";
 import { practice } from "../data/topik";
-import type { PracticeRow } from "../data/types";
+import type { GrammarDetail, PracticeRow } from "../data/types";
 import { allWords, grammarList, type Grammar, type Word } from "./content";
 import { exPlain, pick, sample, shuffle } from "./util";
 
@@ -108,4 +108,27 @@ export function genListening(words: Word[], level: number): Question[] {
     return { q: "Apa arti kalimat yang kamu dengar?", say: g.ex, listen: true, ...o, explain: exPlain(g.ex) };
   });
   return shuffle([...wq, ...sents]);
+}
+
+/**
+ * "Pilih bentuk yang benar": conjugation items from grammar details.
+ * details: grammar ID → its drills (only patterns that have them).
+ */
+export function genFormQuiz(details: Record<string, GrammarDetail>, n: number): Question[] {
+  const items = Object.entries(details).flatMap(([id, d]) =>
+    d.drills.map(([sentence, correct, wrong, why]) => ({ id, sentence, correct, wrong, why })));
+  return sample(items, Math.min(n, items.length)).map(it => {
+    const options = shuffle([it.correct, ...it.wrong]);
+    const pat = it.id.slice(it.id.indexOf(":") + 1);
+    return {
+      q: it.sentence, sub: "Pilih bentuk yang benar", options, answer: options.indexOf(it.correct),
+      explain: `${it.why} (Pola: ${pat})`, speakAfter: it.sentence.replace(/\s*\([^)]*\)\s*$/, "").replace("___", it.correct),
+    };
+  });
+}
+
+/** Grammar quiz mixing meaning/recognition items with conjugation drills when available. */
+export function genGrammarMix(level: number, n: number, details: Record<string, GrammarDetail>): Question[] {
+  const forms = genFormQuiz(details, Math.floor(n / 3));
+  return shuffle([...genGrammarQuiz(level, n - forms.length), ...forms]);
 }
