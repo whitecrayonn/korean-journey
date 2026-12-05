@@ -1,3 +1,4 @@
+import type { GrammarRow, LevelInfo } from "./types";
 // =============================================================
 // DATA GRAMMAR (문법) — Level 1–6, disusun mengikuti urutan umum
 // kurikulum standar internasional (국제 통용 한국어 표준 교육과정)
@@ -5,8 +6,7 @@
 // berbeda antar buku — itu normal.
 // Format: [pola, arti (ID), contoh KO (bagian grammar dalam {}), terjemahan, catatan opsional]
 // =============================================================
-window.KJ = window.KJ || {};
-KJ.grammar = {
+export const grammar: Record<number, GrammarRow[]> = {
 1: [
 ["이에요/예요", "adalah (sopan, sehari-hari)", "저는 {학생이에요}.", "Saya pelajar.", "Batchim → 이에요, tanpa batchim → 예요"],
 ["입니다/입니까?", "adalah (formal)", "저는 인도네시아 {사람입니다}.", "Saya orang Indonesia.", "Dipakai saat presentasi, berita, kantor"],
@@ -324,7 +324,7 @@ KJ.grammar = {
 };
 
 // Info level — target & jumlah item di kurikulum standar NIKL (referensi)
-KJ.levelInfo = {
+export const levelInfo: Record<number, LevelInfo> = {
   0: { name: "Hangul", color: "#ff7eb6", desc: "Membaca & menulis aksara Korea + aturan bunyi" },
   1: { name: "TOPIK 1", color: "#7c5cff", desc: "Perkenalan, angka, belanja, kegiatan harian. Kurikulum standar: ±735 kata, 45 grammar." },
   2: { name: "TOPIK 2", color: "#4f8cff", desc: "Fasilitas umum, rencana, pengalaman. Kurikulum standar: ±1.100 kata, 45 grammar." },

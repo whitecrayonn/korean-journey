@@ -1,9 +1,9 @@
+import type { HangulData } from "./types";
 // =============================================================
 // DATA HANGUL — huruf, batchim, dan aturan pelafalan
 // Format jamo: [huruf, romanisasi, nama Korea, catatan bunyi (ID), contoh kata, arti]
 // =============================================================
-window.KJ = window.KJ || {};
-KJ.hangul = {
+export const hangul: HangulData = {
   consonants: [
     ["ㄱ", "g/k", "기역", "Seperti 'g' di awal, jadi 'k' di akhir suku kata", "가방", "tas"],
     ["ㄴ", "n", "니은", "Seperti 'n'", "나무", "pohon"],

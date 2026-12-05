@@ -3,10 +3,10 @@
 
 | | |
 |---|---|
-| Versi | 1.1 — 5 Desember 2026 |
+| Versi | 2.0 — 5 Desember 2026 (migrasi stack ke Vite + TypeScript + Preact) |
 | Pemilik | (kamu) |
-| Status | v1 sudah bisa dijalankan (buka `index.html`). Pendalaman materi = fase berikutnya (lihat §16 & PROMPT.md) |
-| Platform | Web statis (bisa di-host di GitHub Pages / Vercel / Netlify), mobile-first |
+| Status | v2 berjalan di Vite + TypeScript + Preact (`npm run dev`). Fitur & data sama dengan v1, progres v1 tetap terbaca. Pendalaman materi = fase berikutnya (lihat §16 & PROMPT.md) |
+| Platform | Web statis hasil build (`dist/`, bisa di-host di GitHub Pages / Vercel / Netlify), mobile-first |
 
 ---
 
@@ -192,7 +192,10 @@ Kata yang dipakai menyesuaikan level pengguna saat ini, dengan prioritas kata ya
 - Soal latihan: `[level, "L"|"R", instruksi, teks/script, [4 pilihan], indexJawaban, penjelasan]`.
 
 ## 9. Kebutuhan non-fungsional
-- **Tanpa build step:** HTML + CSS + JavaScript biasa (classic script dengan namespace `window.KJ`), sehingga bisa dibuka langsung dari file dan di-deploy ke hosting statis mana pun.
+- **Stack (sejak v2):** Vite 8 + TypeScript 7 (strict) + Preact 11 + `@preact/signals`, tes dengan Vitest 5. Hasil build tetap situs statis (`dist/`) tanpa server. Router hash (`#/grammar/3`) dan format URL sama dengan v1.
+- **Kontrak data v1 dipertahankan:** key `localStorage` `kj_state_v1`, bentuk state, format backup JSON, dan ID progres (`level:pola`, `deckId:kata`, ID misi & badge). Dikunci oleh tes `tests/ids.test.ts` + fixture `tests/fixtures/ids-v1.json`.
+- **Gerbang kualitas:** `npm run check` = typecheck + tes + build; wajib lolos sebelum commit.
+- Konsekuensi: `index.html` tidak bisa lagi dibuka dengan klik dua kali (module script diblokir di `file://`). Pakai `npm run dev`, `npm run preview`, atau versi online.
 - **Mobile-first:** responsif sampai lebar 360px; target sentuh minimal 36px.
 - Mendukung mode gelap (otomatis/manual) dan `prefers-reduced-motion` (confetti dimatikan).
 - Font: Pretendard (CDN) dengan cadangan font sistem Korea.
@@ -219,24 +222,23 @@ Ini estimasi kasar dari patokan 200 jam/level; aplikasi menghitung ulang setiap 
 | M4 Shell | `index.html`, router hash, sidebar/bottom nav, onboarding | ✅ Selesai |
 | M5 Halaman sisa | Dashboard, Peta, TOPIK Center, Agency, Sumber, Pengaturan | ✅ Selesai |
 | M6 QA | Uji headless Chrome: 33 rute × desktop & mobile, tanpa error JS; alur kuis, flashcard, boss, game, menulis diuji | ✅ Dasar selesai. Belum diuji di Safari iOS & perangkat Android asli |
+| M7 Stack v2 | Migrasi ke Vite + TypeScript + Preact; data materi jadi modul TS bertipe; core (state, SRS, gamifikasi, progres, TTS, generator soal) dipisah dari UI; 34 tes Vitest; uji browser 50 rute tanpa error JS, alur flashcard/kuis/boss/menulis, muat state v1, mobile 375px | ✅ Selesai 5 Des 2026 |
 | Fase A–E | Pendalaman grammar, perluasan kosakata, bank soal, speaking, PWA | ⏳ Lihat §16 & PROMPT.md |
 
 ## 12. Status file dalam paket
 | File | Isi |
 |---|---|
-| `index.html` | Shell + urutan script |
+| `index.html` | Entry Vite (`<div id="root">` + `src/main.tsx`) |
 | `PRD.md`, `README.md`, `PROMPT.md` | Dokumen produk, cara menjalankan, prompt lanjutan |
-| `data/hangul.js` | 40 huruf, batchim, 8 aturan bunyi, 45 kata latihan |
-| `data/grammar.js` | 302 grammar L1–6 + info level |
-| `data/vocab.js` | 43 dek, 1.225 kata |
-| `data/topik.js` | Struktur, skor, jadwal 2027, strategi soal, panduan menulis, 4 prompt menulis, 23 soal latihan |
-| `data/roadmap.js` | 8 tahap + misi, rank, badge, panduan agensi, sumber, kutipan |
-| `css/style.css` | Seluruh desain |
-| `js/core.js`, `js/quiz.js` | Engine: state, gamifikasi, SRS, TTS, kuis |
-| `js/views-learn.js`, `js/views-games.js`, `js/views-main.js`, `js/views-topik.js` | Halaman-halaman |
-| `js/app.js` | Router & onboarding |
+| `src/data/*.ts` | MATERI bertipe (`types.ts`): hangul, grammar (302), vocab (1.225 kata/43 dek), topik (23 soal), roadmap |
+| `src/core/` | Logika tanpa DOM: `state` (simpan/merge/impor), `srs` (fungsi murni), `cards`, `gamify`, `progress`, `content`, `quizgen`, `tts`, `events` |
+| `src/ui/`, `src/components/Quiz.tsx` | Toast/modal/confetti, komponen kecil, mesin kuis |
+| `src/views/*.tsx` | Satu file per halaman |
+| `src/app.tsx`, `src/main.tsx` | Router hash, navigasi, onboarding, pelacak waktu, tema |
+| `src/styles/style.css` | Seluruh desain (CSS v1 + tambahan fokus/aksesibilitas) |
+| `tests/` | Vitest: ID progres, integritas konten, SRS, state/backup, gamifikasi, penguncian level, generator soal |
 
-**Kontrak router:** setiap halaman = `KJ.views[nama](rootElement, paramsArray)`, misalnya `#/grammar/3` → `KJ.views.grammar(root, ["3"])`. Router memanggil `KJ.cleanup()` (timer game), mengosongkan `KJ.keyHandler`, dan menghentikan TTS setiap kali pindah halaman.
+**Kontrak router:** `#/nama/param…` → komponen `VIEWS[nama]` dengan prop `params`, misalnya `#/grammar/3` → `<GrammarView params={["3"]} />`. Setiap pindah rute, komponen di-mount ulang (timer game dibersihkan lewat `useEffect`), TTS dihentikan, dan modal ditutup.
 
 ## 13. Kriteria penerimaan (contoh)
 - Pengguna baru membuka situs → Dashboard menyarankan "Mulai Hangul"; level 1 terkunci sampai kuis Hangul ≥ 80%.

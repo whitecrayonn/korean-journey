@@ -1,10 +1,10 @@
+import type { PracticeRow, TopikData } from "./types";
 // =============================================================
 // DATA TOPIK — struktur ujian, skor, jadwal, tipe soal, panduan menulis,
 // dan soal latihan ORIGINAL (bukan salinan soal resmi).
 // Cek jadwal & biaya terbaru di www.topik.go.kr dan penyelenggara lokal.
 // =============================================================
-window.KJ = window.KJ || {};
-KJ.topik = {
+export const topik: TopikData = {
   updated: "Riset per 5 Desember 2026",
   structure: [
     { name: "TOPIK I (PBT)", levels: "Level 1–2", parts: "Mendengar 30 soal (40 menit) + Membaca 40 soal (60 menit)", score: "200 poin", pass: "Level 1: 80+ · Level 2: 140+" },
@@ -122,7 +122,7 @@ KJ.topik = {
 // ---------------- SOAL LATIHAN ORIGINAL ----------------
 // type: L = listening (dibacakan TTS), R = reading
 // [level, type, instruksi, teks/script, [pilihan], indexJawaban(0-3), penjelasan]
-KJ.practice = [
+export const practice: PracticeRow[] = [
 // TOPIK I – reading
 [1, "R", "무엇에 대한 이야기입니까?", "저는 매일 아침 공원에서 달리기를 합니다. 주말에는 친구와 테니스를 칩니다.", ["운동", "쇼핑", "요리", "여행"], 0, "달리기 & 테니스 = olahraga (운동)."],
 [1, "R", "( )에 들어갈 가장 알맞은 것을 고르십시오.", "배가 고픕니다. 그래서 ( )을/를 먹습니다.", ["우산", "밥", "가방", "시계"], 1, "Lapar → makan nasi (밥)."],

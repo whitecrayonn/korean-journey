@@ -1,14 +1,14 @@
+import type { AgencyData, BadgeRow, Quote, RankRow, ResourceGroup, Stage } from "./types";
 // =============================================================
 // ROADMAP — tahapan perjalanan, misi skill, rank, badge, panduan agensi
 // & sumber belajar. Semua bisa kamu edit sesuai kebutuhan.
 // =============================================================
-window.KJ = window.KJ || {};
 
 // Patokan umum: lembaga bahasa kampus di Korea memakai ±200 jam per level
 // (10 minggu × 20 jam). Belajar mandiri biasanya butuh lebih lama.
-KJ.hoursPerLevel = { 0: 15, 1: 200, 2: 200, 3: 200, 4: 200, 5: 200, 6: 200, 7: 80 };
+export const hoursPerLevel: Record<number, number> = { 0: 15, 1: 200, 2: 200, 3: 200, 4: 200, 5: 200, 6: 200, 7: 80 };
 
-KJ.stages = [
+export const stages: Stage[] = [
   { level: 0, title: "Hangul & Bunyi", emoji: "🔤",
     goals: ["Membaca semua huruf & suku kata", "Memahami 7 bunyi batchim", "Mengenali aturan perubahan bunyi", "Mengetik dengan keyboard Korea"],
     tasks: [
@@ -85,7 +85,7 @@ KJ.stages = [
 ];
 
 // Rank bertema K-pop (berdasarkan total XP)
-KJ.ranks = [
+export const ranks: RankRow[] = [
   [0, "연습생", "Trainee"],
   [400, "데뷔", "Debut"],
   [1500, "신인", "Rookie"],
@@ -95,7 +95,7 @@ KJ.ranks = [
   [32000, "레전드", "Legend"]
 ];
 
-KJ.badges = [
+export const badges: BadgeRow[] = [
   ["first-step", "🐣", "Langkah Pertama", "Dapatkan XP pertamamu"],
   ["hangul-master", "🔤", "Hangul Master", "Skor 90%+ di kuis Hangul"],
   ["streak-3", "🔥", "Panas!", "Streak 3 hari"],
@@ -120,7 +120,7 @@ KJ.badges = [
 ];
 
 // ---------------- PANDUAN KARIER AGENSI ----------------
-KJ.agency = {
+export const agency: AgencyData = {
   reality: [
     "Untuk posisi staf (bukan idol), HYBE menyatakan orang asing boleh melamar jika memenuhi syarat posisi dan punya status tinggal yang mengizinkan bekerja; wawancara HYBE secara default berbahasa Korea.",
     "Lowongan & situs karier agensi besar umumnya berbahasa Korea. Kamu bersaing dengan pelamar Korea, jadi CV & 자기소개서 ditulis dalam bahasa Korea.",
@@ -162,7 +162,7 @@ KJ.agency = {
 };
 
 // ---------------- SUMBER BELAJAR ----------------
-KJ.resources = [
+export const resources: ResourceGroup[] = [
   { cat: "Resmi & gratis", items: [
     ["TOPIK (situs resmi)", "https://www.topik.go.kr", "Pendaftaran, pengumuman, soal yang dipublikasikan"],
     ["한국어기초사전 (KRDict)", "https://krdict.korean.go.kr", "Kamus resmi NIKL untuk pembelajar — ada terjemahan bahasa Indonesia"],
@@ -187,7 +187,7 @@ KJ.resources = [
 ];
 
 // Kutipan motivasi harian
-KJ.quotes = [
+export const quotes: Quote[] = [
   ["시작이 반이다.", "Memulai adalah setengah dari pekerjaan."],
   ["천 리 길도 한 걸음부터.", "Perjalanan seribu li dimulai dari satu langkah."],
   ["티끌 모아 태산.", "Sedikit demi sedikit, lama-lama jadi bukit."],

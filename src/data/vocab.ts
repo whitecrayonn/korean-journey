@@ -1,10 +1,10 @@
+import type { VocabDeck } from "./types";
 // =============================================================
 // DATA KOSAKATA (어휘) — dek tematik per level
 // Format kata: "korea|arti" dipisah ";" (biar ringkas & gampang ditambah)
 // Tambah dek baru? Cukup copy satu objek dan ganti id-nya (id harus unik).
 // =============================================================
-window.KJ = window.KJ || {};
-KJ.vocabDecks = [
+export const vocabDecks: VocabDeck[] = [
 // ---------------- LEVEL 1 ----------------
 { id: "l1-greet", level: 1, icon: "👋", title: "Salam & ungkapan dasar", words:
 "안녕하세요|halo (sopan);안녕히 가세요|selamat jalan (ke yang pergi);안녕히 계세요|selamat tinggal (ke yang tinggal);감사합니다|terima kasih (formal);고마워요|terima kasih;죄송합니다|mohon maaf (formal);미안해요|maaf;괜찮아요|tidak apa-apa;네|ya;아니요|tidak;잘 먹겠습니다|selamat makan (sebelum makan);잘 먹었습니다|terima kasih atas makanannya;처음 뵙겠습니다|senang berkenalan (pertama kali);만나서 반가워요|senang bertemu;잠깐만요|sebentar;실례합니다|permisi;축하해요|selamat;화이팅|semangat!;수고하셨습니다|terima kasih atas kerja kerasnya;또 봐요|sampai jumpa lagi;잘 자요|selamat tidur;생일 축하해요|selamat ulang tahun;어서 오세요|selamat datang;알겠습니다|saya mengerti;모르겠어요|saya tidak tahu" },
