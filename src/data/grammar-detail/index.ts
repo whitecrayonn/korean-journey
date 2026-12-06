@@ -8,6 +8,7 @@ const loaders: Record<number, () => Promise<{ detail: DetailMap }>> = {
   1: () => import("./l1"),
   2: () => import("./l2"),
   3: () => import("./l3"),
+  4: () => import("./l4"),
 };
 
 const cache = new Map<number, DetailMap>();
