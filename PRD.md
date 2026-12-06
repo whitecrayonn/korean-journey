@@ -223,7 +223,7 @@ Ini estimasi kasar dari patokan 200 jam/level; aplikasi menghitung ulang setiap 
 | M5 Halaman sisa | Dashboard, Peta, TOPIK Center, Agency, Sumber, Pengaturan | ✅ Selesai |
 | M6 QA | Uji headless Chrome: 33 rute × desktop & mobile, tanpa error JS; alur kuis, flashcard, boss, game, menulis diuji | ✅ Dasar selesai. Belum diuji di Safari iOS & perangkat Android asli |
 | M7 Stack v2 | Migrasi ke Vite + TypeScript + Preact; data materi jadi modul TS bertipe; core (state, SRS, gamifikasi, progres, TTS, generator soal) dipisah dari UI; 34 tes Vitest; uji browser 50 rute tanpa error JS, alur flashcard/kuis/boss/menulis, muat state v1, mobile 375px | ✅ Selesai 5 Des 2026 |
-| Fase A | Penjelasan grammar lengkap (`src/data/grammar-detail/`, dimuat per level): cara membentuk, 4–5 contoh, perbandingan, kesalahan umum, kaitan TOPIK, drill konjugasi. Modal "📖 Penjelasan lengkap" + "✍️ Kuis bentuk" + drill dicampur ke kuis grammar | 🔄 L1–2 selesai 5 Des 2026: 97/97 pola (48 + 49), 228 drill konjugasi, setiap entri 4–5 contoh + perbandingan + kesalahan umum. Pengecoh drill sudah ditinjau manual. L3–4 selesai 6 Des 2026: 64 + 56 pola, 240 drill. Total L1–4: 217/302 pola, 468 drill. L5 selesai: 45/45 pola, 90 drill. Berikutnya: L6 (40 pola) |
+| Fase A | Penjelasan grammar lengkap untuk semua 302 pola (`src/data/grammar-detail/l1–l6.ts`, dimuat per level): cara membentuk, 4–5 contoh, perbandingan, kesalahan umum, kaitan TOPIK, 2–4 drill konjugasi per pola (640 drill). Modal "📖 Penjelasan lengkap", "✍️ Kuis bentuk", drill dicampur ke kuis grammar. Tes mengunci cakupan 302/302 | ✅ Selesai 6 Des 2026. Semua pengecoh drill ditinjau manual; akurasi bahasa tetap disarankan dicek sesekali oleh penutur asli |
 | Fase B–E | Perluasan kosakata, bank soal, speaking, PWA | ⏳ Lihat §16 & PROMPT.md |
 
 ## 12. Status file dalam paket
@@ -266,7 +266,7 @@ Ini estimasi kasar dari patokan 200 jam/level; aplikasi menghitung ulang setiap 
 ## 16. Kekurangan v1 & target v2 (urutan prioritas)
 | # | Kekurangan | Target | Fase di PROMPT.md |
 |---|---|---|---|
-| 1 | Penjelasan grammar hanya 1 baris + 1 contoh (L1–4 sudah lengkap sejak v2) | Tiap pola: cara konjugasi, 4–5 contoh, perbandingan grammar mirip, kesalahan umum, kaitan soal TOPIK | A |
+| 1 | ~~Penjelasan grammar hanya 1 baris + 1 contoh~~ ✅ Selesai (Fase A, 302/302 pola) | Tiap pola: cara konjugasi, 4–5 contoh, perbandingan grammar mirip, kesalahan umum, kaitan soal TOPIK | A |
 | 2 | Kosakata 1.225 dari ±10.635 | Bertahap mendekati target per level (L1 735 → L6 2.580) | B |
 | 3 | Soal latihan hanya 23 | 40 soal original per level + mode simulasi TOPIK II dengan timer | C |
 | 4 | Belum ada latihan berbicara | Shadowing + rekam suara + mock wawancara | D |

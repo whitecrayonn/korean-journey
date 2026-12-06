@@ -22,6 +22,12 @@ describe("grammar details", () => {
       expect(keys.filter(k => !k.startsWith(`${l}:`))).toEqual([]);
     }
   });
+  it("cover every grammar pattern in the curriculum (Fase A complete)", async () => {
+    const covered = new Set(Object.keys(await all()));
+    const missing = allGrammar().map(g => g.id).filter(id => !covered.has(id));
+    expect(levels).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(missing).toEqual([]);
+  });
   it("have every required part", async () => {
     for (const [id, d] of Object.entries(await all())) {
       const ctx = `${id}`;
