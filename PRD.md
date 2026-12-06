@@ -112,7 +112,7 @@ Navigasi: sidebar di desktop, bottom nav 5 item di HP (Home, Peta, Kosakata, Arc
 - Game susun kalimat dari contoh grammar.
 
 ### F4. Kosakata + SRS
-- 1.225 kata dalam 43 dek (L1: 327, L2: 259, L3: 180, L4: 140, L5: 80, L6: 60, Agency: 179).
+- v1: 1.225 kata dalam 43 dek (L1: 327, L2: 259, L3: 180, L4: 140, L5: 80, L6: 60, Agency: 179). Sejak Fase B bertambah lewat dek baru (dek lama tidak diubah); angka terkini: `npm run vocab:stats`.
 - **Algoritma SRS (SM-2 ringan):** rating Lagi / Sulit / Bagus / Mudah.
   - Kartu baru: Lagi → ulang 1 menit; Sulit/Bagus → 1 hari; Mudah → 4 hari.
   - Kartu review: Sulit → interval × 1,2 (ease −0,15); Bagus → interval × ease; Mudah → interval × ease × 1,3 (ease +0,15); Lagi → reset, ease −0,2. Ease minimum 1,3; interval maksimum 365 hari.
@@ -224,7 +224,8 @@ Ini estimasi kasar dari patokan 200 jam/level; aplikasi menghitung ulang setiap 
 | M6 QA | Uji headless Chrome: 33 rute × desktop & mobile, tanpa error JS; alur kuis, flashcard, boss, game, menulis diuji | ✅ Dasar selesai. Belum diuji di Safari iOS & perangkat Android asli |
 | M7 Stack v2 | Migrasi ke Vite + TypeScript + Preact; data materi jadi modul TS bertipe; core (state, SRS, gamifikasi, progres, TTS, generator soal) dipisah dari UI; 34 tes Vitest; uji browser 50 rute tanpa error JS, alur flashcard/kuis/boss/menulis, muat state v1, mobile 375px | ✅ Selesai 5 Des 2026 |
 | Fase A | Penjelasan grammar lengkap untuk semua 302 pola (`src/data/grammar-detail/l1–l6.ts`, dimuat per level): cara membentuk, 4–5 contoh, perbandingan, kesalahan umum, kaitan TOPIK, 2–4 drill konjugasi per pola (640 drill). Modal "📖 Penjelasan lengkap", "✍️ Kuis bentuk", drill dicampur ke kuis grammar. Tes mengunci cakupan 302/302 | ✅ Selesai 6 Des 2026. Semua pengecoh drill ditinjau manual; akurasi bahasa tetap disarankan dicek sesekali oleh penutur asli |
-| Fase B–E | Perluasan kosakata, bank soal, speaking, PWA | ⏳ Lihat §16 & PROMPT.md |
+| Fase B | Perluasan kosakata menuju target NIKL. Alat: `npm run vocab:stats` (jumlah per level vs target + duplikat lintas dek); tes melarang duplikat baru kecuali homonim yang didaftarkan | 🔄 L1 selesai 6 Des 2026: +18 dek tematik, +453 kata → L1 780/735 (106%), total 1.678 kata. Berikutnya: L2 (259 → ±1.100) |
+| Fase C–E | Bank soal, speaking, PWA | ⏳ Lihat §16 & PROMPT.md |
 
 ## 12. Status file dalam paket
 | File | Isi |
@@ -267,7 +268,7 @@ Ini estimasi kasar dari patokan 200 jam/level; aplikasi menghitung ulang setiap 
 | # | Kekurangan | Target | Fase di PROMPT.md |
 |---|---|---|---|
 | 1 | ~~Penjelasan grammar hanya 1 baris + 1 contoh~~ ✅ Selesai (Fase A, 302/302 pola) | Tiap pola: cara konjugasi, 4–5 contoh, perbandingan grammar mirip, kesalahan umum, kaitan soal TOPIK | A |
-| 2 | Kosakata 1.225 dari ±10.635 | Bertahap mendekati target per level (L1 735 → L6 2.580) | B |
+| 2 | Kosakata 1.225 dari ±10.635 (L1 sudah 780/735 sejak Fase B) | Bertahap mendekati target per level (L1 735 → L6 2.580) | B |
 | 3 | Soal latihan hanya 23 | 40 soal original per level + mode simulasi TOPIK II dengan timer | C |
 | 4 | Belum ada latihan berbicara | Shadowing + rekam suara + mock wawancara | D |
 | 5 | Belum bisa di-install/offline di HP | PWA + panduan deploy | E |
