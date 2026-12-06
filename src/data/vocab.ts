@@ -402,6 +402,23 @@ export const vocabDecks: VocabDeck[] = [
 "에너지 자원|sumber daya energi;석유|minyak bumi;석탄|batu bara;천연가스|gas alam;수력|tenaga air;전력|tenaga listrik;전력 수요|permintaan listrik;정전|pemadaman listrik;에너지 절약|penghematan energi;전기 요금|tarif listrik;탄소 배출|emisi karbon;지하자원|sumber daya bawah tanah;고갈되다|habis, terkuras;매장량|cadangan (tambang)" },
 { id: "l4-medicine", level: 4, icon: "🩺", title: "Penyakit & layanan medis", words:
 "만성 질환|penyakit kronis;심장병|penyakit jantung;뇌졸중|stroke;치매|demensia;예방 접종|vaksinasi;퇴원|keluar dari rumah sakit;호흡기|saluran pernapasan;전염되다|menular;완치|sembuh total" },
+// ---- LEVEL 4 · tambahan Fase B batch 8 ----
+{ id: "l4-belief", level: 4, icon: "🛕", title: "Agama, adat & ritual", words:
+"불교|agama Buddha;기독교|agama Kristen;천주교|agama Katolik;이슬람교|agama Islam;신앙|iman, kepercayaan;신자|penganut;사찰|vihara;금기|tabu;의례|ritual;기도하다|berdoa;성지|tempat suci;종교의 자유|kebebasan beragama;무교|tidak beragama;명상하다|bermeditasi" },
+{ id: "l4-office2", level: 4, icon: "🗂️", title: "Struktur & sistem kantor", words:
+"사내|di dalam perusahaan;결재를 올리다|mengajukan dokumen untuk disetujui;보고 체계|alur pelaporan;업무 효율|efisiensi kerja;영업팀|tim penjualan;총무팀|tim urusan umum;기획팀|tim perencanaan;부서 이동|pindah departemen;인사 발령|pengumuman mutasi;반차|cuti setengah hari;출산 휴가|cuti melahirkan;유연 근무제|sistem jam kerja fleksibel;근태|catatan kehadiran;사원증|kartu karyawan;외근|tugas di luar kantor;내근|kerja di dalam kantor;당직|piket jaga" },
+{ id: "l4-eshop", level: 4, icon: "📦", title: "Belanja daring", words:
+"배송 조회|lacak pengiriman;재입고|stok kembali tersedia;결제 수단|metode pembayaran;무통장 입금|transfer bank manual;적립금|saldo poin;별점|rating bintang;해외 배송|pengiriman internasional;새벽 배송|pengiriman dini hari;중고 거래|jual beli barang bekas;무료 배송|gratis ongkir;주문 취소|pembatalan pesanan;구매 확정|konfirmasi pembelian;상품 문의|pertanyaan produk;최저가|harga terendah" },
+{ id: "l4-nature-sci", level: 4, icon: "🔭", title: "Sains alam", words:
+"자연 현상|fenomena alam;대기|atmosfer;이산화탄소|karbon dioksida;기압|tekanan udara;증발|penguapan;미생물|mikroorganisme;세균|bakteri;먹이 사슬|rantai makanan;천체|benda langit;은하|galaksi;궤도|orbit;광합성|fotosintesis;분자|molekul;원자|atom" },
+{ id: "l4-housing2", level: 4, icon: "🏢", title: "Perumahan & properti", words:
+"아파트 단지|kompleks apartemen;이웃 갈등|konflik antartetangga;세입자|penyewa;부동산 중개소|kantor agen properti;매매|jual beli;시세|harga pasar;입주|mulai menempati;분양|penjualan unit baru;청약|pendaftaran pembelian rumah;리모델링|renovasi;계약 기간|masa kontrak;재계약|perpanjangan kontrak;역세권|kawasan dekat stasiun;학군|zona sekolah" },
+{ id: "l4-adj4", level: 4, icon: "🌗", title: "Kata sifat perasaan & kesan", words:
+"알뜰하다|hemat dan cermat;덤덤하다|datar, tenang saja;든든하다|merasa aman, terjamin;생소하다|asing, belum dikenal;번거롭다|merepotkan;수월하다|mudah, lancar;만만하다|gampang diremehkan;버겁다|terlalu berat (untuk ditangani);끔찍하다|mengerikan;지긋지긋하다|muak;쑥스럽다|malu-malu;기막히다|tak habis pikir, luar biasa;아늑하다|nyaman, hangat;한적하다|sepi dan tenang;삭막하다|gersang, tanpa kehangatan" },
+{ id: "l4-numbers", level: 4, icon: "🔢", title: "Angka, rasio & statistik", words:
+"백분율|persentase;소수점|titik desimal;증감|kenaikan dan penurunan;수치|angka, nilai;지표|indikator;과반수|mayoritas (lebih dari separuh);소수 의견|pendapat minoritas;상위권|peringkat atas;하위권|peringkat bawah;중위권|peringkat tengah;평균치|nilai rata-rata;오차|selisih kesalahan;추정치|nilai perkiraan" },
+{ id: "l4-comm2", level: 4, icon: "💬", title: "Kata kerja komunikasi", words:
+"당부하다|berpesan sungguh-sungguh;호소하다|memohon, mengimbau;건의하다|menyampaikan usul;변명하다|berdalih;털어내다|menepis, mengibaskan;부인하다|menyangkal;시인하다|mengakui;답변하다|menjawab (formal);문의하다|menanyakan (formal);통보하다|memberitahukan (resmi);공지하다|mengumumkan;토로하다|mencurahkan (keluh kesah)" },
 // ---------------- LEVEL 5–6 ----------------
 { id: "l5-academic", level: 5, icon: "🎓", title: "Kosakata akademik (esai 54)", words:
 "현대 사회|masyarakat modern;측면|aspek/sisi;관점|sudut pandang;요인|faktor;근거|dasar/alasan;논리|logika;타당하다|masuk akal/valid;견해|pandangan;입장|posisi/sikap;장점|kelebihan;단점|kekurangan;우려|kekhawatiran;대안|alternatif;방안|cara/rencana;해결책|solusi;과제|tantangan/tugas;필요성|kebutuhan;중요성|kepentingan;역할|peran;가치|nilai;인식|kesadaran/persepsi;태도|sikap;바람직하다|sebaiknya/ideal;불가피하다|tak terhindarkan;지속 가능하다|berkelanjutan;균형|keseimbangan;조화|harmoni;공동체|komunitas;개인|individu;결론적으로|kesimpulannya" },
