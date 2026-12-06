@@ -7,6 +7,7 @@ import { formatStats, vocabStats } from "../src/core/vocabStats";
 const KNOWN_DUPLICATES = ["감사합니다", "일", "이", "열", "병", "회사", "시장", "아침", "좋다", "아프다",
   // Fase B: intentional homonyms (different meaning, same spelling)
   "팔", // 8 (l1-num-sino) vs lengan (l1-body2)
+  "고소하다", // gurih (l3-cuisine) vs menuntut secara pidana (l4-law)
 ];
 
 describe("vocabulary", () => {
