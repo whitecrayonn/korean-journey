@@ -16,7 +16,11 @@ export default defineConfig({
         // parallel and keeps the data cached across code-only releases. The
         // import stays static, so the core keeps its synchronous API.
         codeSplitting: {
-          groups: [{ name: "vocab", test: /[\\/]src[\\/]data[\\/]vocab\.ts$/ }],
+          groups: [
+            { name: "vocab", test: /[\\/]src[\\/]data[\\/]vocab\.ts$/ },
+            // TOPIK info, 240-item practice bank and writing prompts (Fase C).
+            { name: "topik", test: /[\\/]src[\\/]data[\\/]topik\.ts$/ },
+          ],
         },
       },
     },
