@@ -37,14 +37,14 @@ Jalankan `npm run build`, lalu upload isi folder `dist/`:
 ## Struktur
 ```
 index.html            entry Vite
-src/data/*.ts         MATERI bertipe: hangul, grammar (302), vocab (10.035 kata/392 dek, cek `npm run vocab:stats`), topik, roadmap
+src/data/*.ts         MATERI bertipe: hangul, grammar (302), vocab (10.035 kata/392 dek, cek `npm run vocab:stats`), topik (240 soal, 16 prompt menulis), roadmap
 src/data/types.ts     bentuk data materi
 src/core/             logika tanpa DOM: state, srs, cards, gamify, progress, content, quizgen, tts
 src/components/       mesin kuis
 src/views/            satu file per halaman
 src/app.tsx           router hash (#/home, #/grammar/3, ...), navigasi, onboarding
 src/styles/style.css  semua tampilan (terang/gelap, responsif)
-tests/                Vitest: ID progres, SRS, backup, gamifikasi, level, generator soal
+tests/                Vitest: ID progres, SRS, backup, gamifikasi, level, generator soal, bank soal & simulasi TOPIK
 ```
 
 ## Menambah materi sendiri

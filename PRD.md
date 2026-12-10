@@ -84,7 +84,7 @@ Patokan umum lembaga bahasa di kampus Korea: ±200 jam per level.
 4. **Grammar** — per level, pencarian, tandai dikuasai, kuis, susun kalimat.
 5. **Kosakata** — dek tematik, flashcard SRS, kuis, listening, "Kosakata Saya" + impor CSV.
 6. **Arcade** — Speed Quiz, Match, Susun Kalimat, Ketik Hangul, Listening Challenge.
-7. **TOPIK Center** — struktur & skor, jadwal 2027, strategi per nomor soal, latihan menulis (51–54) dengan penghitung huruf 원고지, bank soal latihan.
+7. **TOPIK Center** — struktur & skor, jadwal 2027, strategi per nomor soal, latihan menulis (51–54) dengan penghitung huruf 원고지, bank soal latihan, simulasi TOPIK II dengan timer.
 8. **Agency Track** — realita kerja, visa, situs lowongan, 8 pertanyaan wawancara + contoh jawaban, template 자기소개서, contoh email bisnis.
 9. **Sumber Belajar** — situs resmi gratis (TOPIK, KRDict yang punya terjemahan Indonesia, Nuri-Sejong Hakdang), grammar, latihan bicara, imersi.
 10. **Pengaturan** — nama, mode Kilat/Serius, target level & tanggal, tema terang/gelap, suara TTS & kecepatan, buka semua level, ekspor/impor/reset.
@@ -139,8 +139,9 @@ Kata yang dipakai menyesuaikan level pengguna saat ini, dengan prioritas kata ya
 ### F7. TOPIK Center
 - Tabel struktur & skor, catatan penting, jadwal 2027 (PBT, IBT, Speaking) disertai catatan bahwa pendaftaran di Indonesia lewat penyelenggara lokal.
 - Strategi per nomor soal Listening & Reading TOPIK II.
-- **Latihan menulis:** panduan 51–54, frasa template untuk 53 & 54, aturan 원고지, 4 soal latihan original + contoh jawaban/kerangka. Editor dengan **penghitung huruf** (termasuk spasi) dan warna (kurang / pas / lebih) sesuai batas soal. Tulisan disimpan (+40 XP).
-- **Bank soal latihan:** 23 soal original (reading + listening yang dibacakan TTS dengan suara pria/wanita berbeda pitch), bisa difilter per level, plus mode "mock mini" 10 soal acak.
+- **Latihan menulis:** panduan 51–54, frasa template untuk 53 & 54, aturan 원고지, 16 soal latihan original (1 untuk 51, 1 untuk 52, 7 untuk 53, 7 untuk 54) + contoh jawaban/kerangka; tiap prompt punya ID dan draf sendiri. Editor dengan **penghitung huruf** (termasuk spasi) dan warna (kurang / pas / lebih) sesuai batas soal. Tulisan disimpan (+40 XP).
+- **Bank soal latihan:** 240 soal original, 40 per level (TOPIK I: 15 listening + 25 reading; TOPIK II: 18 + 22), menyebar ke semua tipe soal; listening dibacakan TTS dengan label 여자:/남자: (pitch berbeda); tiap soal punya penjelasan bahasa Indonesia berisi kata/grammar kunci. Bisa difilter per level, plus mode "mock mini" 10 soal acak.
+- **Simulasi TOPIK II:** 25 listening (30 menit) + 25 reading (35 menit) dari level 3–6, urut mudah → sulit, audio otomatis sekali + 1× ulang, lembar jawaban, tanpa umpan balik sampai selesai. Hasil: skor per bagian (skala 100), perkiraan level dari batas resmi yang diskalakan ke 200 poin (L3 80, L4 100, L5 127, L6 153 — menulis tidak dinilai), pembahasan soal salah, riwayat tersimpan (+2 XP per jawaban benar).
 
 ### F8. Agency Track
 - Konten lengkap ada di `data/roadmap.js → KJ.agency`: realita rekrutmen, jalur visa, situs lowongan, 8 pertanyaan wawancara (Korea + Indonesia + contoh/tips jawaban, bisa diputar TTS), 4 bagian 자기소개서 dengan kalimat pembuka, dan contoh email bisnis Korea.
@@ -225,7 +226,8 @@ Ini estimasi kasar dari patokan 200 jam/level; aplikasi menghitung ulang setiap 
 | M7 Stack v2 | Migrasi ke Vite + TypeScript + Preact; data materi jadi modul TS bertipe; core (state, SRS, gamifikasi, progres, TTS, generator soal) dipisah dari UI; 34 tes Vitest; uji browser 50 rute tanpa error JS, alur flashcard/kuis/boss/menulis, muat state v1, mobile 375px | ✅ Selesai 5 Des 2026 |
 | Fase A | Penjelasan grammar lengkap untuk semua 302 pola (`src/data/grammar-detail/l1–l6.ts`, dimuat per level): cara membentuk, 4–5 contoh, perbandingan, kesalahan umum, kaitan TOPIK, 2–4 drill konjugasi per pola (640 drill). Modal "📖 Penjelasan lengkap", "✍️ Kuis bentuk", drill dicampur ke kuis grammar. Tes mengunci cakupan 302/302 | ✅ Selesai 6 Des 2026. Semua pengecoh drill ditinjau manual; akurasi bahasa tetap disarankan dicek sesekali oleh penutur asli |
 | Fase B | Perluasan kosakata menuju target NIKL. Alat: `npm run vocab:stats` (jumlah per level vs target + duplikat lintas dek); tes melarang duplikat baru kecuali homonim yang didaftarkan | ✅ 10 Des 2026: 392 dek, 10.035 kata. L1 780/735 (106%), L2 1.086/1.100 (99%), L3 1.535/1.655 (93%), L4 2.034/2.200 (92%), L5 2.118/2.365 (90%), L6 2.303/2.580 (89%), Agency 179. Dek lama tidak diubah; kata yang sudah ada di dek lain dibuang otomatis sebelum disisipkan. Vocab dipisah ke chunk sendiri (kode utama 187KB/73KB gzip, vocab 302KB/138KB gzip). Review isi oleh penutur asli KO/ID dijadwalkan di Fase E |
-| Fase C–E | Bank soal, speaking, PWA | ⏳ Lihat §16 & PROMPT.md |
+| Fase C | Bank soal 40/level, simulasi TOPIK II, prompt menulis 53/54 | ✅ 11 Des 2026: 240 soal (217 baru), simulasi 25+25 dengan timer & perkiraan level, +12 prompt menulis (6×53 dengan contoh lengkap 212–244 huruf, 6×54 dengan kerangka). Data TOPIK dipisah ke chunk sendiri; kode utama 176KB/67KB gzip. 61 tes Vitest. Diuji di browser: alur simulasi penuh, simpan tulisan per prompt, layar 375px. Review penutur asli di Fase E |
+| Fase D–E | Speaking, PWA | ⏳ Lihat §16 & PROMPT.md |
 
 ## 12. Status file dalam paket
 | File | Isi |
@@ -238,7 +240,7 @@ Ini estimasi kasar dari patokan 200 jam/level; aplikasi menghitung ulang setiap 
 | `src/views/*.tsx` | Satu file per halaman |
 | `src/app.tsx`, `src/main.tsx` | Router hash, navigasi, onboarding, pelacak waktu, tema |
 | `src/styles/style.css` | Seluruh desain (CSS v1 + tambahan fokus/aksesibilitas) |
-| `tests/` | Vitest: ID progres, integritas konten, SRS, state/backup, gamifikasi, penguncian level, generator soal |
+| `tests/` | Vitest: ID progres, integritas konten, SRS, state/backup, gamifikasi, penguncian level, generator soal, bank soal & simulasi TOPIK |
 
 **Kontrak router:** `#/nama/param…` → komponen `VIEWS[nama]` dengan prop `params`, misalnya `#/grammar/3` → `<GrammarView params={["3"]} />`. Setiap pindah rute, komponen di-mount ulang (timer game dibersihkan lewat `useEffect`), TTS dihentikan, dan modal ditutup.
 
@@ -269,7 +271,7 @@ Ini estimasi kasar dari patokan 200 jam/level; aplikasi menghitung ulang setiap 
 |---|---|---|---|
 | 1 | ~~Penjelasan grammar hanya 1 baris + 1 contoh~~ ✅ Selesai (Fase A, 302/302 pola) | Tiap pola: cara konjugasi, 4–5 contoh, perbandingan grammar mirip, kesalahan umum, kaitan soal TOPIK | A |
 | 2 | ~~Kosakata 1.225 dari ±10.635~~ → 10.035 kata (±94% target NIKL total) sejak Fase B | Selesai; sisa celah per level 1–11% | B ✅ |
-| 3 | Soal latihan hanya 23 | 40 soal original per level + mode simulasi TOPIK II dengan timer | C |
+| 3 | ~~Soal latihan hanya 23~~ ✅ 240 soal + simulasi TOPIK II (Fase C) | 40 soal original per level + mode simulasi TOPIK II dengan timer | C ✅ |
 | 4 | Belum ada latihan berbicara | Shadowing + rekam suara + mock wawancara | D |
 | 5 | Belum bisa di-install/offline di HP | PWA + panduan deploy | E |
 | 6 | Sinkron antar perangkat masih manual (ekspor/impor) | Login + database (diskusikan dulu) | E (opsional) |
