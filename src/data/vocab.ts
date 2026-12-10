@@ -443,6 +443,19 @@ export const vocabDecks: VocabDeck[] = [
 "향후|ke depannya;추후|di kemudian hari;기존|yang sudah ada;종전|sebelumnya (formal);근래|belakangan ini;예로부터|sejak zaman dulu;머지않아|tak lama lagi;조만간|cepat atau lambat;여태|sampai sekarang;그간|selama ini;중장기|jangka menengah-panjang;연중|sepanjang tahun;이따금|sesekali;번번이|setiap kali (selalu);시시각각|dari waktu ke waktu" },
 { id: "l4-human-traits", level: 4, icon: "🧑‍🤝‍🧑", title: "Watak & kepribadian", words:
 "성품|budi pekerti;인품|kepribadian luhur;기질|watak bawaan;됨됨이|watak, perangai;싹싹하다|ramah dan cekatan;무뚝뚝하다|kaku, tidak ramah;고지식하다|kaku, terlalu lurus;변덕스럽다|plin-plan;까칠하다|ketus;뻔뻔하다|tak tahu malu;의젓하다|dewasa, berwibawa;철없다|kekanak-kanakan;야무지다|cekatan dan tegas;눈치 없다|tidak peka;오지랖이 넓다|suka ikut campur;허세|lagak sok;겸손|kerendahan hati" },
+// ---- LEVEL 4 · tambahan Fase B batch 11 ----
+{ id: "l4-literature", level: 4, icon: "📖", title: "Sastra, seni rupa & musik", words:
+"소설가|novelis;시인|penyair;수필|esai, prosa;희곡|naskah drama;장편 소설|novel;단편 소설|cerita pendek;문체|gaya tulisan;비유|kiasan;은유|metafora;화자|narator;독자층|segmen pembaca;출판사|penerbit;베스트셀러|buku terlaris;번역서|buku terjemahan;원서|buku edisi asli;서예|kaligrafi;도예|seni keramik;공예|kerajinan tangan;관현악단|orkestra" },
+{ id: "l4-mind", level: 4, icon: "🧠", title: "Kognisi & rasa batin", words:
+"인지|kognisi;직관|intuisi;통찰|wawasan mendalam;선입견|prasangka awal;착시|ilusi optik;망각|kelupaan;회상|mengenang kembali;집단 심리|psikologi kelompok;동조|ikut-ikutan (konformitas);군중 심리|psikologi massa;자기 효능감|efikasi diri;우월감|rasa unggul;수치심|rasa malu;소속감|rasa memiliki;좌절감|rasa frustrasi;무력감|rasa tak berdaya;허탈감|rasa hampa dan lemas;해방감|rasa bebas lepas;안도감|rasa lega;책임 회피|menghindari tanggung jawab" },
+{ id: "l4-jobhunt", level: 4, icon: "🧑‍💼", title: "Mencari kerja & karier", words:
+"구인|mencari pekerja;채용 공고|pengumuman lowongan;면접관|pewawancara;합격 통보|pemberitahuan lulus seleksi;인턴십|program magang;스펙|kualifikasi (spek);복리후생|tunjangan kesejahteraan;상여금|bonus;퇴사|keluar dari perusahaan;사직서|surat pengunduran diri;N잡러|orang dengan banyak pekerjaan;직무|bidang tugas" },
+{ id: "l4-forecast", level: 4, icon: "🌦️", title: "Prakiraan cuaca", words:
+"기상청|badan meteorologi;강수량|curah hujan;강수 확률|peluang hujan;기온 차|selisih suhu;체감 온도|suhu yang terasa;장마철|musim hujan monsun;열대야|malam tropis (panas);초미세 먼지|debu ultrahalus;꽃샘추위|dingin di awal musim semi;일교차|selisih suhu siang-malam;우박|hujan es;서리|embun beku;호우|hujan lebat;대설 주의보|peringatan salju lebat;맑음|cerah;흐림|berawan" },
+{ id: "l4-civil", level: 4, icon: "🏛️", title: "Layanan publik & administrasi", words:
+"주민 센터|kantor layanan warga;민원|permohonan layanan publik;민원실|loket layanan publik;서류 발급|penerbitan dokumen;등본|salinan data registrasi;체류 기간|masa tinggal;비자 연장|perpanjangan visa;출입국 관리 사무소|kantor imigrasi;신고서|formulir laporan;위임장|surat kuasa;인감|stempel resmi terdaftar;접수 번호|nomor antrean;처리 기간|lama pemrosesan;공공 기관|lembaga publik;세무서|kantor pajak;건강 보험 공단|badan asuransi kesehatan nasional;본인 확인|verifikasi identitas;주소 이전|pindah alamat" },
+{ id: "l4-adverb3", level: 4, icon: "🎯", title: "Kata keterangan L4 (sikap & cara)", words:
+"선뜻|dengan sigap (tanpa ragu);기꺼이|dengan senang hati;마지못해|dengan terpaksa;고스란히|utuh apa adanya;가까스로|nyaris tidak (dengan susah payah);도무지|sama sekali (tidak);좀처럼|jarang sekali;애초에|sejak awal;오죽|betapa (sangat);제법|lumayan;꽤나|cukup banyak;무작정|tanpa rencana;덩달아|ikut-ikutan" },
 // ---------------- LEVEL 5–6 ----------------
 { id: "l5-academic", level: 5, icon: "🎓", title: "Kosakata akademik (esai 54)", words:
 "현대 사회|masyarakat modern;측면|aspek/sisi;관점|sudut pandang;요인|faktor;근거|dasar/alasan;논리|logika;타당하다|masuk akal/valid;견해|pandangan;입장|posisi/sikap;장점|kelebihan;단점|kekurangan;우려|kekhawatiran;대안|alternatif;방안|cara/rencana;해결책|solusi;과제|tantangan/tugas;필요성|kebutuhan;중요성|kepentingan;역할|peran;가치|nilai;인식|kesadaran/persepsi;태도|sikap;바람직하다|sebaiknya/ideal;불가피하다|tak terhindarkan;지속 가능하다|berkelanjutan;균형|keseimbangan;조화|harmoni;공동체|komunitas;개인|individu;결론적으로|kesimpulannya" },
