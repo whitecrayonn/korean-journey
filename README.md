@@ -37,7 +37,7 @@ Jalankan `npm run build`, lalu upload isi folder `dist/`:
 ## Struktur
 ```
 index.html            entry Vite
-src/data/*.ts         MATERI bertipe: hangul, grammar (302), vocab (1.678 kata/61 dek, cek `npm run vocab:stats`), topik, roadmap
+src/data/*.ts         MATERI bertipe: hangul, grammar (302), vocab (10.035 kata/392 dek, cek `npm run vocab:stats`), topik, roadmap
 src/data/types.ts     bentuk data materi
 src/core/             logika tanpa DOM: state, srs, cards, gamify, progress, content, quizgen, tts
 src/components/       mesin kuis
