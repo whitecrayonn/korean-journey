@@ -1,6 +1,6 @@
 // Fase C: practice bank coverage, TOPIK II mock-exam assembly and scoring.
 import { describe, expect, it } from "vitest";
-import { practice } from "../src/data/topik";
+import { practice, topik } from "../src/data/topik";
 import { LEVEL_CUTS, SIM, buildPaper, countRight, estimateLevel, formatClock, pickSection, sectionScore } from "../src/core/topikSim";
 
 /** Small deterministic PRNG so paper assembly is reproducible in tests. */
@@ -104,5 +104,31 @@ describe("TOPIK II mock exam", () => {
     expect(formatClock(SIM.listenSec)).toBe("30:00");
     expect(formatClock(61)).toBe("01:01");
     expect(formatClock(-5)).toBe("00:00");
+  });
+});
+
+describe("writing prompts", () => {
+  const P = topik.writingPrompts;
+  const pid = (p: (typeof P)[number]) => p.id ?? p.no;
+
+  it("has unique prompt ids that never collide with an item number", () => {
+    const ids = P.map(pid);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(P.filter(p => p.id && ["51", "52", "53", "54"].includes(p.id))).toEqual([]);
+  });
+
+  it("offers at least 7 prompts each for items 53 and 54", () => {
+    expect(P.filter(p => p.no === "53").length).toBeGreaterThanOrEqual(7);
+    expect(P.filter(p => p.no === "54").length).toBeGreaterThanOrEqual(7);
+  });
+
+  it("keeps every 53 model answer inside the 200–300 character target", () => {
+    const bad = P.filter(p => p.no === "53").map(p => [pid(p), p.model.replace(/\n/g, "").length] as const)
+      .filter(([, n]) => n < 200 || n > 300);
+    expect(bad).toEqual([]);
+  });
+
+  it("gives every prompt a title and a model or outline", () => {
+    expect(P.filter(p => !p.title || p.model.trim().length < 30).map(pid)).toEqual([]);
   });
 });

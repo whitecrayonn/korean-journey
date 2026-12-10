@@ -10,12 +10,14 @@ import { Quiz } from "../components/Quiz";
 import { SimExam } from "../components/SimExam";
 import { Tabs, TopBar, go } from "../ui/bits";
 import type { ViewProps } from "../app";
-import type { PracticeRow } from "../data/types";
+import type { PracticeRow, WritingPrompt } from "../data/types";
 
 const TABS: [string, string][] = [["info", "Info & skor"], ["jadwal", "Jadwal 2027"], ["strategi", "Strategi soal"], ["menulis", "Latihan menulis"], ["latihan", "Bank soal"], ["simulasi", "Simulasi TOPIK II"]];
 /** Character targets per writing item (spaces count, as on 원고지). */
 export const LIMITS: Record<string, [number, number]> = { "51": [0, 0], "52": [0, 0], "53": [200, 300], "54": [600, 700] };
 export const countChars = (text: string) => text.replace(/\n/g, "").length;
+/** Route/draft id of a writing prompt: its own id, or the item number for the original prompts. */
+export const promptId = (p: WritingPrompt) => p.id ?? p.no;
 
 export function Topik({ params }: ViewProps) {
   const tab = TABS.some(t => t[0] === params[0]) ? params[0] : "info";
@@ -26,7 +28,7 @@ export function Topik({ params }: ViewProps) {
       {tab === "info" && <Info />}
       {tab === "jadwal" && <Jadwal />}
       {tab === "strategi" && <Strategi />}
-      {tab === "menulis" && (params[1] ? <WritingEditor no={params[1]} /> : <WritingHome />)}
+      {tab === "menulis" && (params[1] ? <WritingEditor id={params[1]} /> : <WritingHome />)}
       {tab === "latihan" && <Latihan />}
       {tab === "simulasi" && <SimExam backHash="#/topik/latihan" />}
     </>
@@ -83,14 +85,16 @@ function WritingHome() {
           <div key={w.no} class="card"><div class="row between"><h2>Soal {w.no}</h2><span class="chip">{w.pts} poin</span></div><h3>{w.title}</h3>
             <ul class="small" style="padding-left:18px">{w.tips.map(t => <li key={t}>{t}</li>)}</ul>
             {w.phrases && <details class="acc"><summary>Frasa template</summary>{w.phrases.map(p => <div key={p} class="ko small" style="margin-top:6px">• {p}</div>)}</details>}
-            <a class="btn grad sm" href={`#/topik/menulis/${w.no}`} style="margin-top:12px">✍️ Latihan soal {w.no}</a></div>
+            <div class="row" style="margin-top:12px">{T.writingPrompts.filter(p => p.no === w.no).map((p, k) => (
+              <a key={promptId(p)} class={`btn ${k === 0 ? "grad" : "soft"} sm`} href={`#/topik/menulis/${promptId(p)}`}>✍️ {p.title ?? `Latihan soal ${w.no}`}</a>
+            ))}</div></div>
         ))}
       </div>
       <div class="card" style="margin-top:14px"><h2>Aturan 원고지 (kertas kotak)</h2>{T.wongojiRules.map(r => <p key={r} class="small" style="margin:4px 0">• {r}</p>)}</div>
       {writings.length > 0 && <>
         <h3 class="section-title">📂 Tulisan tersimpan ({writings.length})</h3>
         {writings.slice().reverse().map(w => (
-          <details key={w.ts} class="acc"><summary>Soal {w.no} · {w.chars} huruf · {new Date(w.ts).toLocaleDateString("id-ID")}</summary><div class="model ko" style="margin-top:8px">{w.text}</div></details>
+          <details key={w.ts} class="acc"><summary>Soal {w.no}{w.pid ? ` · ${T.writingPrompts.find(p => p.id === w.pid)?.title ?? w.pid}` : ""} · {w.chars} huruf · {new Date(w.ts).toLocaleDateString("id-ID")}</summary><div class="model ko" style="margin-top:8px">{w.text}</div></details>
         ))}
       </>}
     </>
@@ -99,9 +103,10 @@ function WritingHome() {
 
 const CHECKLIST = ["Semua bagian/pertanyaan dalam soal sudah dijawab", "Gaya -다 konsisten (untuk 52–54)", "Tidak ada bahasa lisan (진짜, 너무, 그래서 di awal kalimat)", "Jumlah huruf sesuai target", "Ada penghubung antarparagraf (먼저, 또한, 따라서, 결론적으로)"];
 
-function WritingEditor({ no }: { no: string }) {
-  const p = T.writingPrompts.find(x => x.no === no);
-  const draftKey = `kj_draft_${no}`;
+function WritingEditor({ id }: { id: string }) {
+  const p = T.writingPrompts.find(x => promptId(x) === id);
+  const no = p?.no ?? id;
+  const draftKey = `kj_draft_${id}`;
   const [text, setText] = useState(() => { try { return getStorage()?.getItem(draftKey) ?? ""; } catch { return ""; } });
   const [model, setModel] = useState(false);
   useEffect(() => { try { getStorage()?.setItem(draftKey, text); } catch { /* storage full or blocked */ } }, [text]);
@@ -111,14 +116,14 @@ function WritingEditor({ no }: { no: string }) {
   const saveWriting = () => {
     const t = text.trim();
     if (t.length < 10) return toast("Tulisanmu masih terlalu pendek");
-    S().writings.push({ no, text: t, chars: countChars(t), ts: Date.now() });
+    S().writings.push({ no, text: t, chars: countChars(t), ts: Date.now(), ...(id !== no ? { pid: id } : {}) });
     try { getStorage()?.removeItem(draftKey); } catch { /* ignore */ }
     save(); addXP(40, "Tulisan disimpan"); checkBadges(); go("#/topik/menulis");
   };
   return (
     <>
       <a href="#/topik/menulis" class="small">← Semua soal menulis</a>
-      <div class="card" style="margin-top:8px"><h2>Soal {no}</h2><div class="passage ko" style="white-space:pre-line">{p.prompt}</div></div>
+      <div class="card" style="margin-top:8px"><h2>Soal {no}{p.title ? ` · ${p.title}` : ""}</h2><div class="passage ko" style="white-space:pre-line">{p.prompt}</div></div>
       <div class="card" style="margin-top:14px">
         <div class="row between"><label for="wt"><b>Jawabanmu</b></label><span class={`counter ${state}`} aria-live="polite">{n} huruf</span></div>
         <textarea id="wt" class="ko" placeholder={no === "51" || no === "52" ? "ㄱ: …\nㄴ: …" : "Tulis dengan gaya -다 …"} style="margin-top:8px" value={text} onInput={e => setText(e.currentTarget.value)} />

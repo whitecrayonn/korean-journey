@@ -42,7 +42,8 @@ export interface TopikData {
   questionTypes: { listening: [string, string, string][]; reading: [string, string, string][] };
   writing: { no: string; pts: number; title: string; tips: string[]; phrases?: string[] }[];
   wongojiRules: string[];
-  writingPrompts: { no: string; prompt: string; model: string }[];
+  /** id: unique prompt id ("53-2"); the original one-per-item prompts have none and use `no`. */
+  writingPrompts: WritingPrompt[];
 }
 
 /** tasks: [taskId, label] — taskId is a progress ID. */
@@ -90,3 +91,5 @@ export interface GrammarDetail {
    */
   drills: [string, string, [string, string, string], string][];
 }
+
+export interface WritingPrompt { id?: string; no: string; title?: string; prompt: string; model: string }
