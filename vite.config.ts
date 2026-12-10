@@ -6,6 +6,20 @@ import preact from "@preact/preset-vite";
 export default defineConfig({
   base: "./",
   plugins: [preact()],
-  build: { target: "es2022", sourcemap: true },
+  build: {
+    target: "es2022",
+    sourcemap: true,
+    rolldownOptions: {
+      output: {
+        // Vocabulary data (~10k words) changes on a different rhythm than app
+        // code, so it ships as its own chunk: the browser fetches both in
+        // parallel and keeps the data cached across code-only releases. The
+        // import stays static, so the core keeps its synchronous API.
+        codeSplitting: {
+          groups: [{ name: "vocab", test: /[\\/]src[\\/]data[\\/]vocab\.ts$/ }],
+        },
+      },
+    },
+  },
   test: { environment: "node", include: ["tests/**/*.test.ts"] },
 });

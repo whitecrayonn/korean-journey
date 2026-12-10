@@ -199,7 +199,7 @@ Kata yang dipakai menyesuaikan level pengguna saat ini, dengan prioritas kata ya
 - **Mobile-first:** responsif sampai lebar 360px; target sentuh minimal 36px.
 - Mendukung mode gelap (otomatis/manual) dan `prefers-reduced-motion` (confetti dimatikan).
 - Font: Pretendard (CDN) dengan cadangan font sistem Korea.
-- Tampilan pertama di bawah 2 detik; total ukuran data di bawah 300KB. (Status 10 Des 2026: terlampaui — bundle utama 489KB/210KB gzip setelah Fase B; lihat opsi lazy-load vocab.)
+- Tampilan pertama di bawah 2 detik; total ukuran data di bawah 300KB. (Status 10 Des 2026: kode utama 187KB/73KB gzip; data vocab dipisah ke chunk sendiri 302KB/138KB gzip, dimuat paralel dan di-cache terpisah. Total unduhan pertama tetap ±211KB gzip; muat-per-level baru dipertimbangkan bila waktu muat terasa lambat.)
 - Aksesibilitas: kontras AA, navigasi keyboard di flashcard & kuis.
 
 ## 10. Rencana belajar yang dibentuk produk
@@ -224,7 +224,7 @@ Ini estimasi kasar dari patokan 200 jam/level; aplikasi menghitung ulang setiap 
 | M6 QA | Uji headless Chrome: 33 rute × desktop & mobile, tanpa error JS; alur kuis, flashcard, boss, game, menulis diuji | ✅ Dasar selesai. Belum diuji di Safari iOS & perangkat Android asli |
 | M7 Stack v2 | Migrasi ke Vite + TypeScript + Preact; data materi jadi modul TS bertipe; core (state, SRS, gamifikasi, progres, TTS, generator soal) dipisah dari UI; 34 tes Vitest; uji browser 50 rute tanpa error JS, alur flashcard/kuis/boss/menulis, muat state v1, mobile 375px | ✅ Selesai 5 Des 2026 |
 | Fase A | Penjelasan grammar lengkap untuk semua 302 pola (`src/data/grammar-detail/l1–l6.ts`, dimuat per level): cara membentuk, 4–5 contoh, perbandingan, kesalahan umum, kaitan TOPIK, 2–4 drill konjugasi per pola (640 drill). Modal "📖 Penjelasan lengkap", "✍️ Kuis bentuk", drill dicampur ke kuis grammar. Tes mengunci cakupan 302/302 | ✅ Selesai 6 Des 2026. Semua pengecoh drill ditinjau manual; akurasi bahasa tetap disarankan dicek sesekali oleh penutur asli |
-| Fase B | Perluasan kosakata menuju target NIKL. Alat: `npm run vocab:stats` (jumlah per level vs target + duplikat lintas dek); tes melarang duplikat baru kecuali homonim yang didaftarkan | ✅ 10 Des 2026: 392 dek, 10.035 kata. L1 780/735 (106%), L2 1.086/1.100 (99%), L3 1.535/1.655 (93%), L4 2.034/2.200 (92%), L5 2.118/2.365 (90%), L6 2.303/2.580 (89%), Agency 179. Dek lama tidak diubah; kata yang sudah ada di dek lain dibuang otomatis sebelum disisipkan. Catatan: bundle utama naik ke 489KB (210KB gzip) karena seluruh vocab ikut bundle; keputusan lazy-load menunggu pemilik. Review isi oleh penutur asli KO/ID dijadwalkan di Fase E |
+| Fase B | Perluasan kosakata menuju target NIKL. Alat: `npm run vocab:stats` (jumlah per level vs target + duplikat lintas dek); tes melarang duplikat baru kecuali homonim yang didaftarkan | ✅ 10 Des 2026: 392 dek, 10.035 kata. L1 780/735 (106%), L2 1.086/1.100 (99%), L3 1.535/1.655 (93%), L4 2.034/2.200 (92%), L5 2.118/2.365 (90%), L6 2.303/2.580 (89%), Agency 179. Dek lama tidak diubah; kata yang sudah ada di dek lain dibuang otomatis sebelum disisipkan. Vocab dipisah ke chunk sendiri (kode utama 187KB/73KB gzip, vocab 302KB/138KB gzip). Review isi oleh penutur asli KO/ID dijadwalkan di Fase E |
 | Fase C–E | Bank soal, speaking, PWA | ⏳ Lihat §16 & PROMPT.md |
 
 ## 12. Status file dalam paket
