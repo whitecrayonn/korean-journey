@@ -283,6 +283,12 @@ details.acc summary { cursor: pointer; font-weight: 700; }
 /* ---- v2 additions ---- */
 .opt:disabled { cursor: default; color: var(--text); opacity: 1; }
 .opt .kbd { margin-right: 6px; font-weight: 600; }
+/* Mock exam: picked (not graded) option + answer sheet */
+.opt.picked { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 12%, var(--card)); }
+.sim-sheet { display: grid; grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); gap: 6px; margin-top: 12px; }
+.sim-cell { min-height: 36px; border: 1.5px solid var(--line); border-radius: 9px; background: var(--card); color: var(--text); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; font-variant-numeric: tabular-nums; }
+.sim-cell.done { background: color-mix(in srgb, var(--primary) 16%, var(--card)); border-color: color-mix(in srgb, var(--primary) 45%, var(--line)); }
+.sim-cell.cur { outline: 2px solid var(--primary); outline-offset: 1px; }
 :focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 button.jamo { font: inherit; color: inherit; width: 100%; }

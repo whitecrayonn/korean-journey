@@ -6,7 +6,9 @@ export const STORAGE_KEY = "kj_state_v1";
 
 export interface Card { ivl: number; ease: number; reps: number; lapses: number; due: number; lo?: 1 }
 export interface CustomWord { ko: string; id: string; ex?: string }
-export interface Writing { no: string; text: string; chars: number; ts: number }
+export interface Writing { no: string; text: string; chars: number; ts: number; /** Prompt id ("53-2"); absent for the original one-per-item prompts. */ pid?: string }
+/** One finished TOPIK II mock exam (scores on the 100-point section scale). */
+export interface SimRecord { ts: number; listen: number; read: number; level: number }
 export interface DayStat {
   date: string | null; newCards: number; reviews: number; grammar: number;
   quiz: number; listen: number; task: number; questBonus: boolean;
@@ -30,6 +32,7 @@ export interface State {
   badges: Record<string, number>;
   stats: Stats;
   writings: Writing[];
+  sims: SimRecord[];
   day: DayStat;
 }
 
@@ -44,7 +47,7 @@ export const defaults = (): State => ({
   settings: { name: "", mode: "kilat", targetLevel: 5, targetDate: "", theme: "auto", rate: 0.9, unlockAll: false, voice: "" },
   grammar: {}, cards: {}, custom: [], tasks: {}, boss: {}, badges: {},
   stats: { quizRight: 0, quizTotal: 0, listenRight: 0, speedBest: 0, matchBest: 0, hangulBest: 0 },
-  writings: [], day: emptyDay(),
+  writings: [], sims: [], day: emptyDay(),
 });
 
 const isObj = (x: unknown): x is Record<string, unknown> => !!x && typeof x === "object" && !Array.isArray(x);
@@ -62,7 +65,7 @@ export function mergeState(raw: unknown): State {
     s[k] = isObj(s[k]) ? { ...(d[k] as object), ...(s[k] as object) } : d[k];
   }
   for (const k of ["xpLog", "secLog", "grammar", "cards", "tasks", "boss", "badges"] as const) if (!isObj(s[k])) s[k] = {};
-  for (const k of ["custom", "writings"] as const) if (!Array.isArray(s[k])) s[k] = [];
+  for (const k of ["custom", "writings", "sims"] as const) if (!Array.isArray(s[k])) s[k] = [];
   if (typeof s.xp !== "number" || !Number.isFinite(s.xp)) s.xp = 0;
   return s as unknown as State;
 }

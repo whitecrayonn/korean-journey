@@ -7,11 +7,12 @@ import { S, getStorage, save, useRev } from "../core/state";
 import { toast } from "../core/events";
 import { sample, shuffle } from "../core/util";
 import { Quiz } from "../components/Quiz";
+import { SimExam } from "../components/SimExam";
 import { Tabs, TopBar, go } from "../ui/bits";
 import type { ViewProps } from "../app";
 import type { PracticeRow } from "../data/types";
 
-const TABS: [string, string][] = [["info", "Info & skor"], ["jadwal", "Jadwal 2027"], ["strategi", "Strategi soal"], ["menulis", "Latihan menulis"], ["latihan", "Bank soal"]];
+const TABS: [string, string][] = [["info", "Info & skor"], ["jadwal", "Jadwal 2027"], ["strategi", "Strategi soal"], ["menulis", "Latihan menulis"], ["latihan", "Bank soal"], ["simulasi", "Simulasi TOPIK II"]];
 /** Character targets per writing item (spaces count, as on 원고지). */
 export const LIMITS: Record<string, [number, number]> = { "51": [0, 0], "52": [0, 0], "53": [200, 300], "54": [600, 700] };
 export const countChars = (text: string) => text.replace(/\n/g, "").length;
@@ -27,6 +28,7 @@ export function Topik({ params }: ViewProps) {
       {tab === "strategi" && <Strategi />}
       {tab === "menulis" && (params[1] ? <WritingEditor no={params[1]} /> : <WritingHome />)}
       {tab === "latihan" && <Latihan />}
+      {tab === "simulasi" && <SimExam backHash="#/topik/latihan" />}
     </>
   );
 }
@@ -136,7 +138,7 @@ function Latihan() {
   if (run) return <Quiz make={() => shuffle(run.rows()).map(practiceToQ)} title={run.title} backHash="#/topik/latihan" onFinish={r => { addXP(r * 2, run.title); }} />;
   return (
     <>
-      <div class="banner info">Soal latihan ini buatan sendiri dengan gaya TOPIK. Soal listening dibacakan suara browser (pria/wanita dibedakan nadanya). Untuk simulasi asli, kerjakan juga paket soal resmi yang dipublikasikan di topik.go.kr.</div>
+      <div class="banner info">Mau latihan dengan timer? Coba <a href="#/topik/simulasi">Simulasi TOPIK II</a> (25 mendengar + 25 membaca). Soal latihan ini buatan sendiri dengan gaya TOPIK. Soal listening dibacakan suara browser (pria/wanita dibedakan nadanya). Untuk simulasi asli, kerjakan juga paket soal resmi yang dipublikasikan di topik.go.kr.</div>
       <div class="grid g3">
         <div class="card"><h2>🎲 Mock mini</h2><p class="muted small">10 soal acak dari semua level</p><button class="btn grad" onClick={() => setRun({ rows: () => sample(practice, 10), title: "Mock mini" })}>Mulai</button></div>
         {[1, 2, 3, 4, 5, 6].filter(counts).map(l => (
