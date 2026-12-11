@@ -581,13 +581,14 @@ export const detail: Record<string, GrammarDetail> = {
       "Batang + -지요? / disingkat -죠?: 덥죠?, 맛있죠?",
       "Kata benda: -(이)지요/죠 (학생이죠?, 가수죠?)",
       "Konfirmasi: '… kan?'; juga menyatakan hal yang wajar (그럼요, 좋죠)",
+      "-(으)시죠 = ajakan atau saran sopan (커피 한잔하시죠, 이쪽으로 오시죠)",
       "Lampau: -았/었지요 (갔죠?)",
     ],
     examples: [
       ["이 노래 {좋죠}?", "Lagu ini bagus, kan?"],
       ["회의는 세 시{죠}?", "Rapatnya jam tiga, kan?"],
       ["어제 콘서트 {갔죠}?", "Kemarin kamu ke konser, kan?"],
-      ["커피 한잔 {하시죠}.", "Mari minum kopi dulu."],
+      ["커피 {한잔하시죠}.", "Mari minum kopi dulu."],
       ["오늘 날씨가 {덥죠}?", "Hari ini panas, kan?"],
     ],
     compare: [
@@ -945,7 +946,7 @@ export const detail: Record<string, GrammarDetail> = {
     topik: "Bacaan TOPIK (ulasan produk atau tempat) dan menulis 51–52.",
     drills: [
       ["이 책은 글씨가 커서 ___. (읽다, mudah)", "읽기 쉬워요", ["읽기 쉽어요", "읽는 쉬워요", "읽어기 쉬워요"], "Batang + 기 쉬워요."],
-      ["한국어 발음은 ___. (하다, sulit)", "하기 어려워요", ["하기 어렵어요", "해기 어려워요", "하는 어려워요"], "Batang + 기 어려워요."],
+      ["이 단어는 ___. (발음하다, sulit)", "발음하기 어려워요", ["발음하기 어렵어요", "발음해기 어려워요", "발음하는 어려워요"], "Batang + 기 어려워요."],
     ],
   },
 
@@ -1070,7 +1071,7 @@ export const detail: Record<string, GrammarDetail> = {
     ],
     examples: [
       ["시험까지 일주일{밖에} 안 남았어요.", "Ujiannya tinggal seminggu lagi."],
-      ["저는 한국어를 조금{밖에} 못 해요.", "Saya cuma bisa sedikit bahasa Korea."],
+      ["저는 한국어를 조금{밖에} 못해요.", "Saya cuma bisa sedikit bahasa Korea."],
       ["회의에 세 명{밖에} 안 왔어요.", "Yang datang rapat cuma tiga orang."],
       ["이 가수의 노래는 한 곡{밖에} 몰라요.", "Lagu penyanyi ini yang saya tahu cuma satu."],
       ["지갑에 천 원{밖에} 없어요.", "Di dompet cuma ada seribu won."],
@@ -1080,11 +1081,11 @@ export const detail: Record<string, GrammarDetail> = {
     ],
     mistakes: [
       ["천 원밖에 있어요.", "천 원밖에 없어요. / 천 원만 있어요.", "밖에 harus diikuti kalimat negatif."],
-      ["저는 한국어를 조금밖에 해요.", "저는 한국어를 조금밖에 못 해요.", "Butuh kata negatif: 못, 안, atau 없다."],
+      ["저는 한국어를 조금밖에 해요.", "저는 한국어를 조금밖에 못해요.", "Butuh kata negatif: 못, 안, atau 없다 (못해요 ditulis rapat untuk kemampuan)."],
     ],
     topik: "Soal tata bahasa TOPIK II (만 vs 밖에) dan bacaan.",
     drills: [
-      ["냉장고에 우유가 한 병___ 없어요.", "밖에", ["만", "을", "까지"], "'Cuma' + 없어요 → 밖에."],
+      ["냉장고에 우유가 한 병___ 없어요. (cuma ada satu botol)", "밖에", ["만", "을", "까지"], "'Cuma' + 없어요 → 밖에."],
       ["시간이 10분밖에 ___.", "안 남았어요", ["남았어요", "남아요", "많이 남았어요"], "밖에 harus diikuti kalimat negatif."],
     ],
   },

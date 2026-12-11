@@ -8,7 +8,7 @@ export const hangul: HangulData = {
     ["ㄱ", "g/k", "기역", "Seperti 'g' di awal, jadi 'k' di akhir suku kata", "가방", "tas"],
     ["ㄴ", "n", "니은", "Seperti 'n'", "나무", "pohon"],
     ["ㄷ", "d/t", "디귿", "Seperti 'd' (lunak), 't' di akhir", "다리", "kaki / jembatan"],
-    ["ㄹ", "r/l", "리을", "'r' di antara vokal, 'l' di akhir", "라면", "ramyeon"],
+    ["ㄹ", "r/l", "리을", "'r' di awal kata dan di antara vokal, 'l' di akhir suku kata; ㄹㄹ dibaca 'll' (빨리)", "라면", "ramyeon"],
     ["ㅁ", "m", "미음", "Seperti 'm'", "마음", "hati"],
     ["ㅂ", "b/p", "비읍", "Seperti 'b' (lunak), 'p' di akhir", "바다", "laut"],
     ["ㅅ", "s", "시옷", "Seperti 's'; sebelum ㅣ terdengar 'sy'", "사람", "orang"],
@@ -30,7 +30,7 @@ export const hangul: HangulData = {
   vowels: [
     ["ㅏ", "a", "아", "Seperti 'a' di 'apa'", "아빠", "ayah"],
     ["ㅑ", "ya", "야", "Seperti 'ya'", "야구", "bisbol"],
-    ["ㅓ", "eo", "어", "Antara 'o' dan 'e' pepet, mulut terbuka (seperti 'aw' pendek)", "어머니", "ibu"],
+    ["ㅓ", "eo", "어", "Seperti 'o' dengan mulut terbuka lebar tanpa membulatkan bibir (bukan 'o' bulat seperti ㅗ)", "어머니", "ibu"],
     ["ㅕ", "yeo", "여", "'y' + ㅓ", "여자", "perempuan"],
     ["ㅗ", "o", "오", "'o' bulat, bibir maju", "오이", "mentimun"],
     ["ㅛ", "yo", "요", "'yo'", "요리", "masakan"],
@@ -50,7 +50,7 @@ export const hangul: HangulData = {
     ["ㅝ", "wo", "워", "ㅜ+ㅓ = 'wo'", "더워요", "panas (cuaca)"],
     ["ㅞ", "we", "웨", "ㅜ+ㅔ = 'we'", "웨이터", "pelayan"],
     ["ㅟ", "wi", "위", "ㅜ+ㅣ = 'wi'", "귀", "telinga"],
-    ["ㅢ", "ui", "의", "ㅡ+ㅣ; di tengah kata sering 'i', partikel 의 sering 'e'", "의사", "dokter"]
+    ["ㅢ", "ui", "의", "ㅡ+ㅣ; setelah konsonan selalu 'i' (희망 [히망]), di tengah kata sering 'i', partikel 의 sering 'e'", "의사", "dokter"]
   ],
   batchim: [
     { sound: "ㄱ [k]", letters: "ㄱ ㅋ ㄲ ㄳ ㄺ*", ex: "부엌 → [부억]" },
@@ -65,13 +65,13 @@ export const hangul: HangulData = {
   // Aturan perubahan bunyi — wajib untuk listening TOPIK
   rules: [
     { name: "Liaison (연음)", desc: "Batchim pindah ke suku kata berikutnya jika suku kata itu diawali ㅇ.", ex: [["음악", "[으막]", "musik"], ["한국어", "[한구거]", "bahasa Korea"], ["옷이", "[오시]", "baju (subjek)"]] },
-    { name: "Nasalisasi (비음화)", desc: "Batchim ㄱ/ㄷ/ㅂ bertemu ㄴ atau ㅁ → berubah jadi ㅇ/ㄴ/ㅁ.", ex: [["감사합니다", "[감사함니다]", "terima kasih"], ["작년", "[장년]", "tahun lalu"], ["거짓말", "[거진말]", "bohong"]] },
+    { name: "Nasalisasi (비음화)", desc: "Bunyi batchim [ㄱ]/[ㄷ]/[ㅂ] (termasuk ㅅ ㅈ ㅊ ㅌ ㅍ ㅋ ㄲ yang dibaca begitu) bertemu ㄴ atau ㅁ → berubah jadi ㅇ/ㄴ/ㅁ.", ex: [["감사합니다", "[감사함니다]", "terima kasih"], ["작년", "[장년]", "tahun lalu"], ["거짓말", "[거진말]", "bohong"]] },
     { name: "Aspirasi (격음화)", desc: "ㄱ/ㄷ/ㅂ/ㅈ bertemu ㅎ (atau sebaliknya) → ㅋ/ㅌ/ㅍ/ㅊ.", ex: [["축하", "[추카]", "selamat"], ["좋다", "[조타]", "bagus"], ["입학", "[이팍]", "masuk sekolah"]] },
     { name: "Penegangan (경음화)", desc: "Setelah batchim ㄱ/ㄷ/ㅂ, konsonan ㄱㄷㅂㅅㅈ berikutnya jadi tegang (ㄲㄸㅃㅆㅉ).", ex: [["학교", "[학꾜]", "sekolah"], ["식당", "[식땅]", "restoran"], ["잡지", "[잡찌]", "majalah"]] },
     { name: "Lateralisasi (유음화)", desc: "ㄴ bertemu ㄹ (atau ㄹ bertemu ㄴ) → keduanya jadi ㄹ.", ex: [["신라", "[실라]", "Silla"], ["연락", "[열락]", "kontak"], ["설날", "[설랄]", "Tahun Baru Imlek Korea"]] },
     { name: "Palatalisasi (구개음화)", desc: "Batchim ㄷ/ㅌ diikuti 이 → dibaca ㅈ/ㅊ.", ex: [["같이", "[가치]", "bersama"], ["굳이", "[구지]", "repot-repot"], ["해돋이", "[해도지]", "matahari terbit"]] },
     { name: "ㅎ melemah/hilang (ㅎ 탈락)", desc: "Batchim ㅎ diikuti vokal → ㅎ tidak dibaca.", ex: [["좋아요", "[조아요]", "suka/bagus"], ["놓아", "[노아]", "letakkan"], ["싫어요", "[시러요]", "tidak suka"]] },
-    { name: "Tambahan ㄴ (ㄴ 첨가)", desc: "Kata majemuk: suku kata kedua diawali 이/야/여/요/유 → muncul bunyi ㄴ.", ex: [["한여름", "[한녀름]", "puncak musim panas"], ["색연필", "[생년필]", "pensil warna"], ["무슨 일", "[무슨닐]", "ada apa"]] }
+    { name: "Tambahan ㄴ (ㄴ 첨가)", desc: "Jika unsur pertama berakhiran batchim dan unsur berikutnya diawali 이/야/여/요/유 (kata majemuk atau dua kata yang dibaca bersambung) → muncul bunyi ㄴ.", ex: [["한여름", "[한녀름]", "puncak musim panas"], ["색연필", "[생년필]", "pensil warna"], ["무슨 일", "[무슨닐]", "ada apa"]] }
   ],
   // Kata latihan membaca (diurutkan dari mudah ke sulit)
   readingWords: [

@@ -430,7 +430,7 @@ export const detail: Record<string, GrammarDetail> = {
     form: [
       "Batang kata kerja + -고 싶다, tanpa peduli batchim: 가고 싶어요, 먹고 싶어요",
       "Lampau: -고 싶었어요; formal: -고 싶습니다",
-      "Untuk orang ketiga: -고 싶어하다 (동생이 가고 싶어해요)",
+      "Untuk orang ketiga: -고 싶어 하다 (동생이 가고 싶어 해요)",
       "Objek boleh memakai 을/를 atau 이/가: 물을/물이 마시고 싶어요",
     ],
     examples: [
@@ -438,20 +438,20 @@ export const detail: Record<string, GrammarDetail> = {
       ["언젠가 이 그룹의 콘서트에 {가고 싶어요}.", "Suatu hari saya ingin pergi ke konser grup ini."],
       ["저는 해외 마케팅 일을 {하고 싶습니다}.", "Saya ingin mengerjakan marketing global."],
       ["어렸을 때 가수가 {되고 싶었어요}.", "Waktu kecil saya ingin menjadi penyanyi."],
-      ["동생은 한국에 {가고 싶어해요}.", "Adik saya ingin pergi ke Korea."],
+      ["동생은 한국에 {가고 싶어 해요}.", "Adik saya ingin pergi ke Korea."],
     ],
     compare: [
       ["-(으)려고 하다", "Niat atau rencana yang lebih konkret, bukan sekadar keinginan."],
       ["-(으)ㄹ래요", "Keinginan atau pilihan saat itu, santai tapi sopan: 저는 커피 마실래요."],
     ],
     mistakes: [
-      ["제 친구는 한국에 가고 싶어요.", "제 친구는 한국에 가고 싶어해요.", "Untuk keinginan orang ketiga pakai -고 싶어하다."],
+      ["제 친구는 한국에 가고 싶어요.", "제 친구는 한국에 가고 싶어 해요.", "Untuk keinginan orang ketiga pakai -고 싶어 하다 (ditulis terpisah)."],
       ["저는 한국어를 잘하고 싶다요.", "저는 한국어를 잘하고 싶어요.", "싶다 dikonjugasi seperti kata sifat biasa: 싶어요, 싶습니다."],
     ],
     topik: "Soal membaca TOPIK I tentang harapan dan rencana, juga menulis 51–52. Penting untuk menjawab pertanyaan wawancara seperti 'Kenapa ingin bekerja di perusahaan kami?'.",
     drills: [
       ["시원한 물을 ___. (마시다)", "마시고 싶어요", ["마셔고 싶어요", "마시고 싶아요", "마시고 싶다요"], "Batang + 고 싶어요."],
-      ["동생은 고양이를 ___. (키우다)", "키우고 싶어해요", ["키우고 싶어요해요", "키워고 싶어해요", "키우고 싶해요"], "Orang ketiga → -고 싶어해요."],
+      ["동생은 고양이를 ___. (키우다)", "키우고 싶어 해요", ["키우고 싶어요 해요", "키워고 싶어 해요", "키우고 싶 해요"], "Orang ketiga → -고 싶어 해요 (ditulis terpisah)."],
       ["저는 나중에 한국 회사에서 ___. (일하다)", "일하고 싶어요", ["일해고 싶어요", "일하고 싶아요", "일하고 싶다요"], "Batang + 고 싶어요."],
     ],
   },
@@ -490,7 +490,7 @@ export const detail: Record<string, GrammarDetail> = {
     form: [
       "못 + kata kerja: 못 가요, 못 먹어요",
       "Batang + -지 못하다: 가지 못해요 (lebih formal)",
-      "Kata benda + 하다: 수영 못 해요 (못 diletakkan sebelum 하다)",
+      "Kata benda + 하다 (terhalang keadaan): 운동을 못 해요 (못 sebelum 하다); arti 'tidak punya kemampuan' ditulis rapat: 수영을 못해요, 운전을 못해요",
       "Pengucapan: 못 해요 [모태요], 못 먹어요 [몬머거요]",
       "Pada umumnya hanya untuk kata kerja, tidak untuk kata sifat",
     ],
@@ -499,19 +499,19 @@ export const detail: Record<string, GrammarDetail> = {
       ["어제 너무 바빠서 {못 잤어요}.", "Kemarin terlalu sibuk sampai tidak bisa tidur."],
       ["죄송하지만 그날은 회의에 {참석하지 못합니다}.", "Mohon maaf, hari itu saya tidak bisa menghadiri rapat."],
       ["표가 없어서 콘서트를 {못 봤어요}.", "Karena tidak ada tiket, saya tidak bisa menonton konsernya."],
-      ["저는 운전을 {못 해요}.", "Saya tidak bisa menyetir."],
+      ["저는 운전을 {못해요}.", "Saya tidak bisa menyetir."],
     ],
     compare: [
       ["안 / -지 않다", "안 = memilih untuk tidak melakukan; 못 = ingin, tetapi tidak bisa."],
       ["-(으)ㄹ 수 있다/없다", "-(으)ㄹ 수 없다 juga 'tidak bisa', lebih menekankan kemampuan atau kemungkinan: 지금은 갈 수 없어요."],
     ],
     mistakes: [
-      ["저는 못 수영해요.", "저는 수영 못 해요.", "Untuk kata benda + 하다, 못 diletakkan sebelum 하다."],
+      ["저는 못 운동해요.", "저는 운동을 못 해요.", "Untuk kata benda + 하다, 못 diletakkan sebelum 하다 (untuk ketidakmampuan seperti 수영 못해요 ditulis rapat)."],
       ["오늘은 못 바빠요.", "오늘은 안 바빠요.", "못 tidak dipakai dengan kata sifat. Untuk 'tidak sibuk' pakai 안."],
     ],
     topik: "Listening TOPIK I: alasan tidak bisa datang atau membeli sesuatu. Membedakan 안 dan 못 sering menentukan jawaban.",
     drills: [
-      ["저는 운전을 ___. (운전하다, tidak bisa)", "못 해요", ["안 못 해요", "못 운전해요", "모 해요"], "Benda + 하다 → (운전을) 못 해요."],
+      ["오늘은 시간이 없어서 운동을 ___. (운동하다, tidak bisa)", "못 해요", ["안 못 해요", "못 운동해요", "모 해요"], "Terhalang keadaan + benda-하다 → (운동을) 못 해요."],
       ["감기 때문에 어제 학교에 ___. (가다, tidak bisa)", "못 갔어요", ["못 갔었요", "못 가었어요", "안 못 갔어요"], "못 + lampau 갔어요."],
       ["저는 한자를 하나도 ___. (읽다, tidak bisa)", "못 읽어요", ["읽 못 해요", "못 읽아요", "못이 읽어요"], "못 + 읽어요."],
     ],
