@@ -7,6 +7,7 @@ import { S, loadFrom, rev, save } from "./core/state";
 import { initTTS } from "./core/tts";
 import { RankUp } from "./views/RankUp";
 import { fireConfetti, openModal, showToast } from "./ui/overlay";
+import { initPWA } from "./ui/pwa";
 
 loadFrom(typeof localStorage !== "undefined" ? localStorage : null);
 
@@ -36,3 +37,4 @@ setInterval(() => {
 
 initTTS(() => { rev.value++; });
 render(<App />, document.getElementById("root")!);
+initPWA();

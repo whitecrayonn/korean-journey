@@ -20,6 +20,7 @@ import { Agency } from "./views/Agency";
 import { Resources } from "./views/Resources";
 import { SettingsView } from "./views/SettingsView";
 import { Speak } from "./views/Speak";
+import { UpdateBanner } from "./ui/pwa";
 
 export type ViewProps = { params: string[] };
 
@@ -109,6 +110,7 @@ export function App() {
 
   return (
     <>
+      <UpdateBanner />
       <div class="app">
         <aside class="sidebar">
           <a class="brand" href="#/home" style="text-decoration:none;color:inherit">

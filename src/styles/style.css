@@ -310,3 +310,7 @@ button.deck { font: inherit; color: inherit; text-align: left; width: 100%; }
 .interview-clock { font-size: 44px; font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
 .interview-clock.low { color: var(--bad); }
 @media (prefers-reduced-motion: reduce) { .rec-dot { animation: none; } }
+
+/* PWA update prompt (Fase E) */
+.update-bar { position: fixed; left: 50%; bottom: calc(76px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 90; display: flex; gap: 8px; align-items: center; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 14px; padding: 8px 10px 8px 14px; font-size: 14px; font-weight: 700; max-width: calc(100vw - 24px); }
+@media (min-width: 761px) { .update-bar { bottom: 20px; } }
