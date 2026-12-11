@@ -1,7 +1,7 @@
 # Review materi oleh "penutur ahli" (Fase E)
 
 Tujuh laporan, dikerjakan paralel oleh subagent reviewer (KO/ID/EN) pada 11 Des 2026, lalu disaring oleh agen utama.
-**Tahap 1 dan Tahap 2 + cek-kamus/cek-fakta (non-ID) sudah diterapkan (11 Des 2026).** Yang tersisa hanya **Tahap 3 (perubahan ID kartu/pindah dek)** yang menunggu keputusan pemilik. Status per laporan ada di bawah.
+**Seluruh 3 tahap (Tahap 1, Tahap 2 + cek-kamus/cek-fakta, dan Tahap 3 dengan migrasi ID kartu) sudah diterapkan (11 Des 2026).** Status per tahap tercatat di bawah.
 
 | Laporan | Cakupan | Temuan |
 |---|---|---|
@@ -68,8 +68,9 @@ Diterapkan dalam 5 commit lokal (`Review A … E-G (stage 2)`). `npm run check` 
 | F | #37 (`인연`), arti `국가대표`/`국가 대표` (`atlet/pemain tim nasional`) | 표준국어대사전: **`학기말` dan `분리배출` terdaftar satu kata** (bukan kesalahan, batal ubah ID!). `조회 수` baku terpisah; peribahasa baku `말 한마디에 천 냥 빚도 갚는다`. |
 | G | #38, #39 (`영 포티`), #48–#50, #53–#56 (label kelas kata di arti tanpa ubah ID) | 표준국어대사전: **`연원하다` (동사) dan `팬미팅` terdaftar sebagai lema baku** (`l6-verb-a:연원하다` & `ag-industry:팬미팅` sudah benar; batal ubah ID!). `공유드립니다` dibolehkan 온라인가나다; `수고 많으십니다` hindari ke atasan; `영포티` 2025–26 bernada mengejek. |
 
-## Tahap berikutnya (menunggu keputusan pemilik)
-- **Tahap 3 (perubahan ID kartu / pindah dek):** tersisa butir yang mengubah teks Korea atau memindahkan dek (setelah 3 false-positive gugur lewat cek kamus: `학기말`, `분리배출`, `연원하다`).
-  - **Masuk fixture v1 (`ids-v1.json`, terkunci di `tests/ids.test.ts`):** `l1-greet:화이팅` (→ `파이팅`), `l2-transport:여권` (pindah dek), `l4-media:조회수` (→ `조회 수`), `l4-verb:미치다 (영향을)` (→ `영향을 미치다`), `ag-concert:사전녹화` (→ `사전 녹화`), `l5-politics:공공기관` (vs `l4-civil:공공 기관`). *(Catatan: `ag-industry:팬미팅` sudah baku; duplikat non-baku ada di `l5-stage:팬 미팅` yang bukan v1.)*
-  - **Pasca-v1 (tidak di `ids-v1.json`, tetap memengaruhi progres live jika sudah dipelajari):** `l6-startup:락인 효과` (→ `록인 효과`), `l5-justice:묻지마 범죄` (→ `묻지 마 범죄`), `l4-proverb:말 한마디로 천 냥 빚을 갚는다` (→ `말 한마디에 천 냥 빚도 갚는다`), duplikat spasi (`l4-sportbiz:국가 대표`, `l4-broadcast:기자 회견`, `l5-stage:팬 미팅`, `l5-stage:사전 녹화`, `l4-civil:공공 기관`, `l5-foodsecurity:유통 기한`), serta pindah dek (`l1-adj2:늙다`, `l2-household:컵라면`, `l1-place2:출입국관리사무소`, `l3-honorific:대하다`/`상대하다`, `l4-comm2:털어내다`, dan butir G #53/#54/#57/#58).
-  - **Keputusan:** buat peta migrasi ID (`CARD_ID_MIGRATIONS`) di `mergeState` + perbarui `ids.test.ts`, atau biarkan ID lama tetap beku (cukup catatan di arti).
+## Status penerapan tahap 3 — migrasi ID kartu (11 Des 2026)
+Disetujui pemilik (Opsi A: `CARD_ID_MIGRATIONS` di `mergeState` pada `src/core/state.ts`). Total **40 migrasi ID kartu** diterapkan sekaligus tes migrasi + resolusi tabrakan di `tests/state.test.ts` dan penjaga integritas di `tests/ids.test.ts`:
+- **Perbaikan ejaan/spasi/format (7 kartu):** `l1-greet:화이팅 → 파이팅`, `l4-media:조회수 → 조회 수`, `l4-verb:미치다 (영향을) → 영향을 미치다`, `ag-concert:사전녹화 → 사전 녹화`, `l6-startup:락인 효과 → 록인 효과`, `l5-justice:묻지마 범죄 → 묻지 마 범죄`, `l4-proverb:말 한마디로 천 냥 빚을 갚는다 → 말 한마디에 천 냥 빚도 갚는다`.
+- **Konsolidasi duplikat spasi (7 kartu duplikat dihapus & dimigrasi ke kartu baku):** `l4-broadcast:조회 수 → l4-media:조회 수`, `l5-stage:사전 녹화 → ag-concert:사전 녹화`, `l5-stage:팬 미팅 → ag-industry:팬미팅`, `l4-sportbiz:국가 대표 → l3-sport:국가대표`, `l4-broadcast:기자 회견 → l3-news:기자회견`, `l4-civil:공공 기관 → l5-politics:공공기관`, `l5-foodsecurity:유통 기한 → l2-shop2:유통기한`.
+- **Pemindahan dek sesuai kelas kata/topik (26 kartu):** `늙다` (`l1-adj2→l1-verb2`), `여권` (`l2-transport→l2-travel`), `컵라면` (`l2-household→l2-cooking`), `대하다`/`상대하다` (`l3-honorific→l3-verb2`), `털어내다` (`l4-comm2→l4-verb6`), `해이하다` (`l5-verb-b→l5-adj3`), `무색하다`/`분분하다`/`다감하다`/`처량하다`/`사려 깊다`/`몽롱하다` (`→l6-adj-c`), `수모`/`일파만파`/`탈맥락화`/`탈정치화`/`등용문`/`각고`/`가타부타` (`→l6-hanja-e`), `견주다`/`해체하다` (`→l6-verb-j`), `획득하다`/`신설하다`/`둔갑하다`/`활발해지다` (`l5-verb-i→l5-verb-g`).
+- **Verifikasi:** `npm run check` lolos (typecheck, 75 tes termasuk tes migrasi v1 & resolusi tabrakan, build produksi PWA). Total kosakata: 10.028 entri bersih.
