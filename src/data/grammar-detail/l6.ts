@@ -544,10 +544,10 @@ export const detail: Record<string, GrammarDetail> = {
       "Bagian kedua memakai 도 atau 까지",
     ],
     examples: [
-      ["{한국어는 물론이고} 영어와 일본어도 잘한다.", "Tentu saja bahasa Korea, ia juga mahir Inggris dan Jepang."],
+      ["{한국어는 물론이고} 영어와 일본어도 잘한다.", "Bahasa Korea sudah pasti, bahkan bahasa Inggris dan Jepang pun ia kuasai."],
       ["그는 {노래하는 것은 물론} 작곡까지 한다.", "Tentu saja dia bernyanyi, bahkan dia juga menciptakan lagu."],
-      ["{국내는 물론} 해외에서도 인기가 많다.", "Tentu saja di dalam negeri, di luar negeri pun populer."],
-      ["이 제품은 {디자인은 물론이고} 성능도 뛰어나다.", "Produk ini tentu saja desainnya, performanya pun unggul."],
+      ["{국내는 물론} 해외에서도 인기가 많다.", "Bukan hanya di dalam negeri, di luar negeri pun populer."],
+      ["이 제품은 {디자인은 물론이고} 성능도 뛰어나다.", "Desainnya jelas bagus, performanya pun unggul."],
     ],
     compare: [
       ["-(으)ㄹ 뿐만 아니라", "Makna mirip; -는 것은 물론 menekankan bahwa hal pertama sudah jelas/pasti."],
@@ -956,7 +956,7 @@ export const detail: Record<string, GrammarDetail> = {
       "Arti: sebaliknya / di sisi lain (gaya esai)",
     ],
     examples: [
-      ["온라인 교육은 {편리한 반면} 집중하기 어렵다는 단점이 있다.", "Pendidikan online praktis, sebaliknya punya kelemahan sulit fokus."],
+      ["온라인 교육은 {편리한 반면} 집중하기 어렵다는 단점이 있다.", "Pendidikan online memang praktis, namun di sisi lain punya kelemahan: sulit fokus."],
       ["SNS는 정보를 빠르게 {전달하는 반면에} 가짜 뉴스도 쉽게 퍼진다.", "SNS menyampaikan informasi dengan cepat, sebaliknya berita palsu juga mudah menyebar."],
       ["도시 생활은 {편리한 반면} 스트레스가 많다.", "Hidup di kota praktis, tetapi stresnya banyak."],
       ["재택근무는 시간을 {절약할 수 있는 반면에} 소통이 어려울 수 있다.", "Kerja dari rumah bisa menghemat waktu, sebaliknya komunikasi bisa sulit."],
@@ -1010,7 +1010,7 @@ export const detail: Record<string, GrammarDetail> = {
     examples: [
       ["이는 긍정적인 {변화라고 볼 수 있다}.", "Ini dapat dikatakan sebagai perubahan positif."],
       ["케이팝의 성공은 SNS 덕분이{라고 볼 수 있다}.", "Kesuksesan K-pop dapat dikatakan berkat SNS."],
-      ["이 결과는 노력이 {중요하다고 볼 수 있다}.", "Hasil ini menunjukkan bahwa usaha itu penting."],
+      ["이 결과를 보면 노력이 {중요하다고 볼 수 있다}.", "Melihat hasil ini, dapat dikatakan bahwa usaha itu penting."],
       ["두 나라의 관계가 {개선되었다고 볼 수 있다}.", "Dapat dikatakan bahwa hubungan kedua negara membaik."],
     ],
     compare: [

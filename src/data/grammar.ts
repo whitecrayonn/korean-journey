@@ -285,7 +285,7 @@ export const grammar: Record<number, GrammarRow[]> = {
 ["-건대", "(menurut) yang saya …", "{생각하건대} 이번 결정은 옳았다.", "Menurut pemikiran saya, keputusan kali ini benar."],
 ["-기로서니", "sekalipun …, masa sampai", "아무리 {바쁘기로서니} 연락 한 번 못 하니?", "Sesibuk-sibuknya, masa sekali menghubungi pun tidak bisa?"],
 ["-(으)ㄴ즉", "kalau soal … (penjelasan)", "그의 말을 {들은즉} 사정이 딱했다.", "Setelah mendengar ceritanya, keadaannya memprihatinkan."],
-["-노라고", "katanya (sudah berusaha)", "{하노라고} 했는데 결과가 좋지 않네요.", "Saya sudah berusaha, tapi hasilnya kurang baik."],
+["-노라고", "sudah berusaha … (tapi hasilnya kurang)", "{하노라고} 했는데 결과가 좋지 않네요.", "Saya sudah berusaha, tapi hasilnya kurang baik."],
 ["-(으)ㄹ라치면", "setiap kali hendak …", "공부를 {할라치면} 꼭 전화가 온다.", "Setiap kali mau belajar, pasti ada telepon."],
 ["-는 마당에", "dalam situasi (di mana)", "회사가 {어려운 마당에} 보너스는 기대하기 어렵다.", "Dalam situasi perusahaan sulit, bonus sulit diharapkan."],
 ["-는 법이다", "memang begitulah", "노력하면 결과가 {따르는 법이다}.", "Kalau berusaha, hasil memang akan mengikuti."],
@@ -301,7 +301,7 @@ export const grammar: Record<number, GrammarRow[]> = {
 ["을/를 계기로", "sebagai momentum / dengan peristiwa … sebagai titik awal", "{이번 수상을 계기로} 더 성장하겠습니다.", "Dengan penghargaan ini sebagai momentum, saya akan semakin berkembang."],
 ["에 비추어 (보다)", "mengingat / jika dilihat dari", "{지난 경험에 비추어 보면} 이번에도 성공할 것이다.", "Jika dilihat dari pengalaman lalu, kali ini pun akan berhasil."],
 ["을/를 차치하고", "mengesampingkan", "{비용 문제는 차치하고} 시간이 부족하다.", "Mengesampingkan masalah biaya, waktunya pun kurang."],
-["-는 것은 물론(이고)", "tentu saja … dan juga", "{한국어는 물론이고} 영어와 일본어도 잘한다.", "Tentu saja bahasa Korea, ia juga mahir Inggris dan Jepang."],
+["-는 것은 물론(이고)", "tentu saja … dan juga", "{한국어는 물론이고} 영어와 일본어도 잘한다.", "Bahasa Korea sudah pasti, bahkan bahasa Inggris dan Jepang pun ia kuasai."],
 ["-(으)ㄴ/는 것도 무리가 아니다", "wajar saja", "그가 {화가 난 것도 무리가 아니다}.", "Wajar saja dia marah."],
 ["에 지나지 않다", "tidak lebih dari", "그것은 개인적인 {의견에 지나지 않는다}.", "Itu tidak lebih dari pendapat pribadi."],
 ["-(으)ㄹ 여지가 없다", "tidak ada ruang untuk", "그의 실력은 {의심할 여지가 없다}.", "Kemampuannya tidak perlu diragukan."],
@@ -317,7 +317,7 @@ export const grammar: Record<number, GrammarRow[]> = {
 ["-(으)ㄹ 수 없는 노릇이다", "tidak bisa dibiarkan / tak bisa", "이대로 {포기할 수는 없는 노릇이다}.", "Tidak bisa begitu saja menyerah seperti ini."],
 ["-기 위함이다", "adalah untuk (tujuan, formal)", "이 제도를 만든 것은 소비자를 {보호하기 위함이다}.", "Sistem ini dibuat untuk melindungi konsumen."],
 ["-다는 것은 말할 것도 없다", "tidak perlu dikatakan lagi", "건강이 {중요하다는 것은 말할 것도 없다}.", "Tak perlu dikatakan lagi bahwa kesehatan itu penting."],
-["-는 반면(에) (tulisan)", "sebaliknya (esai)", "온라인 교육은 {편리한 반면} 집중하기 어렵다는 단점이 있다.", "Pendidikan online praktis, sebaliknya punya kelemahan sulit fokus."],
+["-는 반면(에) (tulisan)", "sebaliknya (esai)", "온라인 교육은 {편리한 반면} 집중하기 어렵다는 단점이 있다.", "Pendidikan online memang praktis, namun di sisi lain punya kelemahan: sulit fokus."],
 ["-(으)ㄹ 필요가 있다", "perlu (esai)", "이 문제에 대해 사회 전체가 {고민할 필요가 있다}.", "Seluruh masyarakat perlu memikirkan masalah ini."],
 ["-다고 볼 수 있다", "dapat dikatakan bahwa", "이는 긍정적인 {변화라고 볼 수 있다}.", "Ini dapat dikatakan sebagai perubahan positif."]
 ]

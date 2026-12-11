@@ -197,7 +197,7 @@ export const detail: Record<string, GrammarDetail> = {
       "Santai: -고말고; ditulis menempel",
     ],
     examples: [
-      ["도와 줄 수 있어요? — {도와 드리고말고요}.", "Bisa bantu? — Tentu saja saya bantu."],
+      ["도와줄 수 있어요? — {도와 드리고말고요}.", "Bisa bantu? — Tentu saja saya bantu."],
       ["같이 가실래요? — {가고말고요}!", "Mau ikut? — Tentu saja!"],
       ["이 노래 좋아해요? — {좋아하고말고요}.", "Suka lagu ini? — Tentu saja suka."],
       ["그 사람을 알아요? — {알고말고요}. 제 친구예요.", "Kenal orang itu? — Tentu saja kenal. Dia teman saya."],
@@ -224,7 +224,7 @@ export const detail: Record<string, GrammarDetail> = {
     examples: [
       ["응원해 주셔서 {감사할 따름입니다}.", "Saya hanya bisa berterima kasih atas dukungannya."],
       ["저는 맡은 일을 {했을 따름입니다}.", "Saya hanya melakukan pekerjaan yang ditugaskan."],
-      ["이렇게 큰 상을 받게 되어 {영광일 따름입니다}.", "Menerima penghargaan sebesar ini adalah suatu kehormatan."],
+      ["이렇게 큰 상을 받게 되어 {영광일 따름입니다}.", "Menerima penghargaan sebesar ini, saya hanya bisa merasa sangat terhormat."],
       ["결과를 {기다릴 따름이에요}.", "Sekarang saya hanya bisa menunggu hasilnya."],
     ],
     compare: [
@@ -503,7 +503,7 @@ export const detail: Record<string, GrammarDetail> = {
     ],
     examples: [
       ["시험 기간에는 도서관에서 {살다시피 했어요}.", "Selama ujian saya praktis tinggal di perpustakaan."],
-      ["다이어트한다고 한 달 동안 {굶다시피 했어요}.", "Katanya diet, sebulan dia hampir tidak makan."],
+      ["다이어트한다고 한 달 동안 {굶다시피 했어요}.", "Karena diet, sebulan saya hampir tidak makan sama sekali."],
       ["그 카페에 매일 {출근하다시피 해요}.", "Saya hampir setiap hari 'masuk kerja' ke kafe itu."],
       ["컴백 준비 때문에 연습실에서 {먹고 자다시피 했다}.", "Karena persiapan comeback, mereka praktis makan dan tidur di ruang latihan."],
     ],
