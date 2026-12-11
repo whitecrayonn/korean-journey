@@ -23,16 +23,37 @@ npm run dev        # buka http://localhost:5173 (auto-reload saat file diubah)
 
 `index.html` **tidak bisa** lagi dibuka dengan klik dua kali, karena browser memblokir module script di `file://`. Pakai `npm run dev`, atau deploy hasil build.
 
-## Online (supaya bisa dibuka di HP/iPhone)
-Jalankan `npm run build`, lalu upload isi folder `dist/`:
-- **Netlify / Vercel:** hubungkan repo dengan build command `npm run build` dan output `dist`, atau drag-and-drop folder `dist/`.
-- **GitHub Pages:** upload isi `dist/` ke branch `gh-pages`. Path aset sudah relatif (`base: "./"`), jadi bisa jalan di sub-path.
+## Online & install di HP
+
+### Deploy otomatis ke GitHub Pages
+Repo ini punya workflow `.github/workflows/deploy.yml`. Setiap push ke `master` atau `main`:
+1. GitHub Actions menjalankan `npm ci` lalu `npm run check` (typecheck, semua tes, build). Kalau ada yang gagal, situs **tidak** diperbarui.
+2. Folder `dist/` dipublikasikan ke GitHub Pages.
+
+Pengaturan sekali saja setelah repo dibuat:
+1. Push repo ke GitHub (`git remote add origin …` lalu `git push -u origin master`).
+2. Di GitHub: **Settings › Pages › Build and deployment › Source: GitHub Actions**.
+3. Buka tab **Actions**, tunggu workflow "Deploy to GitHub Pages" hijau. Alamat situs: `https://<username>.github.io/<nama-repo>/`.
+4. Deploy ulang manual: tab **Actions › Deploy to GitHub Pages › Run workflow**.
+
+Pages gratis butuh repo **publik**: isi repo dan riwayat commit (termasuk nama/email author) bisa dilihat siapa saja.
+Path aset relatif (`base: "./"`) dan routing memakai `#/`, jadi situs jalan di sub-path tanpa konfigurasi tambahan.
+
+### Hosting lain
+`npm run build`, lalu upload isi `dist/` ke Netlify / Vercel / Cloudflare Pages (build command `npm run build`, output `dist`).
+
+### Install sebagai aplikasi (PWA)
+- **Android (Chrome):** buka situsnya › menu ⋮ › **Instal aplikasi / Tambahkan ke layar utama**.
+- **iPhone (Safari):** tombol Bagikan › **Tambah ke Layar Utama**.
+- **Desktop (Chrome/Edge):** ikon instal di address bar.
+
+Setelah kunjungan pertama semua halaman dan materi tersimpan untuk offline (muncul toast "Siap dipakai offline"). Kalau ada versi baru, muncul bar **"Versi baru tersedia"**. Tekan **Muat ulang** saat sedang tidak ujian. Ikon dibuat ulang dengan `python scripts/make-icons.py public`.
 
 ## Penting
 - Progres disimpan di **browser yang kamu pakai** (localStorage, key `kj_state_v1`, sama dengan v1). Progres dan backup dari versi lama langsung terbaca.
 - Untuk pindah laptop ↔ PC ↔ HP: **Pengaturan › Ekspor backup**, lalu **Impor backup** di perangkat lain.
 - Suara Korea memakai text-to-speech bawaan browser. Kalau tidak ada suara, ikuti panduan di **Pengaturan › Suara**.
-- Font Pretendard dimuat dari CDN. Kalau offline, otomatis memakai font sistem.
+- Font Pretendard dimuat dari CDN dan ikut di-cache setelah kunjungan pertama. Kalau belum pernah dimuat, otomatis memakai font sistem.
 
 ## Struktur
 ```
