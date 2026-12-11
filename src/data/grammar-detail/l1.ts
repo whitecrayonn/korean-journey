@@ -983,7 +983,7 @@ export const detail: Record<string, GrammarDetail> = {
       "Batang berbatchim ㄹ: ㄹ hilang + -세요: 만들다 → 만드세요",
       "Batang berbatchim lain + -으세요: 앉다 → 앉으세요, 읽다 → 읽으세요",
       "Arti: perintah atau permintaan sopan, atau bentuk hormat untuk pernyataan dan pertanyaan (어디 가세요?)",
-      "Kata khusus: 먹다/마시다 → 드세요, 자다 → 주무세요, 있다 → 계세요",
+      "Kata khusus: 먹다/마시다 → 드세요, 자다 → 주무세요, 있다 (berada) → 계세요, 있다 (punya) → 있으세요 (시간 있으세요?)",
     ],
     examples: [
       ["이쪽으로 {오세요}.", "Silakan ke sini."],
@@ -1351,7 +1351,7 @@ export const detail: Record<string, GrammarDetail> = {
     drills: [
       ["이 떡볶이는 너무 ___. (맵다)", "매워요", ["맵어요", "매와요", "맵아요"], "ㅂ → 우 + 어요 → 매워요."],
       ["시험이 ___. (어렵다)", "어려워요", ["어렵어요", "어려와요", "어렵워요"], "ㅂ → 우 + 어요 → 어려워요."],
-      ["숙제 좀 ___ 주세요. (돕다)", "도와", ["도워", "돕아", "돕어"], "Pengecualian: 돕다 → 도와."],
+      ["숙제 좀 ___. (돕다, minta tolong)", "도와주세요", ["도워주세요", "돕아주세요", "돕어주세요"], "Pengecualian: 돕다 → 도와 (도와주세요 ditulis satu kata)."],
     ],
   },
 

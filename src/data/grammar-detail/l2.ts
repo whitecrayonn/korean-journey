@@ -152,7 +152,7 @@ export const detail: Record<string, GrammarDetail> = {
   "2:-기 전에": {
     form: [
       "Batang + -기 전에, tanpa peduli batchim: 가기 전에, 먹기 전에",
-      "Kata benda + 전에: 수업 전에, 3년 전에",
+      "Kata benda + 전에: 수업 전에 (sebelum pelajaran). Jangka waktu + 전에 berarti '… yang lalu': 3년 전에 (tiga tahun lalu)",
       "Tidak memakai lampau sebelum -기: 가기 전에 (bukan 갔기 전에)",
     ],
     examples: [
@@ -609,13 +609,13 @@ export const detail: Record<string, GrammarDetail> = {
       "Batang tanpa batchim atau berbatchim ㄹ + -ㄹ 때: 갈 때, 만들 때",
       "Batang berbatchim lain + -을 때: 먹을 때",
       "Lampau: -았/었을 때 (어렸을 때, 한국에 갔을 때)",
-      "Kata benda + 때: 방학 때, 점심 때",
+      "Kata benda + 때: 방학 때, 시험 때 (khusus 점심때 dan 저녁때 ditulis satu kata)",
     ],
     examples: [
       ["{피곤할 때} 이 노래를 들어요.", "Saat capek saya mendengarkan lagu ini."],
       ["한국에 {갔을 때} 친구를 많이 사귀었어요.", "Waktu ke Korea saya mendapat banyak teman."],
       ["{시간이 있을 때} 연락 주세요.", "Hubungi saya kalau sedang ada waktu."],
-      ["{점심 때} 같이 밥 먹어요.", "Ayo makan bareng waktu makan siang."],
+      ["{점심때} 같이 밥 먹어요.", "Ayo makan bareng waktu makan siang."],
       ["{어렸을 때} 피아노를 배웠어요.", "Waktu kecil saya belajar piano."],
     ],
     compare: [
@@ -623,7 +623,7 @@ export const detail: Record<string, GrammarDetail> = {
       ["동안 / -는 동안", "-는 동안 = selama (durasi)."],
     ],
     mistakes: [
-      ["어린 때 서울에 살았어요.", "어렸을 때 서울에 살았어요.", "Masa kecil memakai bentuk lampau 어렸을 때."],
+      ["어린 때 서울에 살았어요.", "어렸을 때 서울에 살았어요.", "Bentuk yang benar: 어렸을 때 atau 어릴 때. 어린 때 tidak dipakai."],
       ["밥을 먹ㄹ 때 이야기하지 마세요.", "밥을 먹을 때 이야기하지 마세요.", "Batang berbatchim + -을 때."],
     ],
     topik: "Bacaan dan listening TOPIK tentang pengalaman; menulis 52–54 (… 할 때 …).",
@@ -913,7 +913,7 @@ export const detail: Record<string, GrammarDetail> = {
     ],
     mistakes: [
       ["(maksud: besok akan hujan) 내일 비가 오는 것 같아요.", "내일 비가 올 것 같아요.", "Masa depan memakai -(으)ㄹ 것 같다."],
-      ["사람이 많을 거 같어요.", "사람이 많을 것 같아요.", "같다 → 같아요 (bukan 같어요)."],
+      ["사람이 많을 거 같어요.", "사람이 많을 거 같아요.", "같다 → 같아요 (bukan 같어요). 거 adalah bentuk lisan dari 것 dan boleh dipakai."],
     ],
     topik: "Listening TOPIK II: prediksi pembicara dan cara halus menolak ajakan (못 갈 것 같아요).",
     drills: [
@@ -990,7 +990,7 @@ export const detail: Record<string, GrammarDetail> = {
       ["이 회사에서 {일한 지} 3년이 넘었어요.", "Sudah lebih dari tiga tahun saya bekerja di perusahaan ini."],
       ["{데뷔한 지} 벌써 10년이 됐어요.", "Sudah sepuluh tahun sejak debut."],
       ["밥을 {먹은 지} 한 시간밖에 안 됐어요.", "Baru satu jam sejak makan."],
-      ["한국어를 {배운 지} 1년이 됐어요.", "Sudah setahun sejak saya belajar bahasa Korea."],
+      ["한국어를 {배운 지} 1년이 됐어요.", "Sudah setahun saya belajar bahasa Korea."],
     ],
     compare: [
       ["동안 / -는 동안", "동안 = selama (durasi kegiatan); -(으)ㄴ 지 = sejak (waktu yang berlalu setelah kejadian)."],
@@ -1013,7 +1013,7 @@ export const detail: Record<string, GrammarDetail> = {
       "Untuk kata benda pakai (이)나",
     ],
     examples: [
-      ["모르는 게 있으면 {전화하거나} 메일을 보내세요.", "Kalau ada yang tidak tahu, telepon atau kirim email."],
+      ["모르는 게 있으면 {전화하거나} 메일을 보내세요.", "Kalau ada yang belum dimengerti, telepon atau kirim email."],
       ["스트레스를 받으면 노래를 {부르거나} 춤을 춰요.", "Kalau stres, saya bernyanyi atau menari."],
       ["점심에는 김밥을 {먹거나} 라면을 먹어요.", "Makan siang saya makan kimbap atau ramyeon."],
       ["주말에 {쉬거나} 친구를 만나요.", "Akhir pekan saya istirahat atau bertemu teman."],
@@ -1100,7 +1100,7 @@ export const detail: Record<string, GrammarDetail> = {
       ["선생님{께서} 내일 {오세요}.", "Bapak/Ibu guru datang besok."],
       ["사장님{께서는} 지금 회의 {중이세요}.", "Direktur sedang rapat sekarang."],
       ["어머니{께서} 저에게 선물을 {주셨어요}.", "Ibu memberi saya hadiah."],
-      ["손님, 어떤 걸로 {하시겠어요}?", "Pelanggan, Anda mau yang mana?"],
+      ["손님, 어떤 걸로 {하시겠어요}?", "Mau pilih yang mana, Kak?"],
       ["할아버지{께서} 신문을 {읽으세요}.", "Kakek sedang membaca koran."],
     ],
     compare: [
@@ -1308,7 +1308,7 @@ export const detail: Record<string, GrammarDetail> = {
     ],
     mistakes: [
       ["음악을 듣어요.", "음악을 들어요.", "듣다 tak beraturan: ㄷ → ㄹ sebelum vokal."],
-      ["문을 달아요.", "문을 닫아요.", "닫다 adalah kata beraturan; ㄷ tidak berubah."],
+      ["선물을 발아요.", "선물을 받아요.", "받다 adalah kata beraturan; ㄷ tidak berubah."],
     ],
     topik: "듣다, 걷다, 묻다 sangat sering di TOPIK. Ejaan 들어요/걸어요 dinilai di menulis.",
     drills: [
