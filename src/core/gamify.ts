@@ -56,7 +56,7 @@ export function questList(): Quest[] {
   const q: [string, string, number, number][] = serius
     ? [["🔁", "Review 30 kartu", d.reviews, 30], ["✨", "Pelajari 15 kata baru", d.newCards, 15],
        ["🧩", "Pelajari 2 grammar", d.grammar, 2], ["🎯", "Jawab 20 soal kuis", d.quiz, 20],
-       ["🎧", "Jawab 10 soal listening", d.listen, 10]]
+       ["🎧", "Jawab 10 soal listening", d.listen, 10], ["🎙️", "Shadowing 5 kalimat", d.shadow, 5]]
     : [["🔁", "Review 10 kartu", d.reviews, 10], ["✨", "Pelajari 5 kata baru", d.newCards, 5],
        ["🎯", "Jawab 10 soal kuis", d.quiz, 10]];
   return q.map(([ico, label, have, need]) => ({ ico, label, have: Math.min(have, need), need, done: have >= need }));
@@ -94,9 +94,25 @@ export function checkBadges(): void {
     ["writer", s.writings.length >= 5], ["speed-20", s.stats.speedBest >= 20],
     ["matcher", !!s.stats.matchBest && s.stats.matchBest <= 30],
     ["listener", s.stats.listenRight >= 50], ["hangul-master", s.stats.hangulBest >= 90],
+    ["shadow-50", s.stats.shadowTotal >= 50], ["interviewer", s.stats.interviews >= 8],
   ];
   for (let l = 1; l <= 6; l++) rules.push([`boss-${l}`, !!s.boss[l]?.passed]);
   const ag = stages.find(x => x.level === 7);
   rules.push(["agency", !!ag && ag.tasks.every(t => s.tasks[t[0]])]);
   for (const [id, ok] of rules) if (ok) unlockBadge(id);
+}
+
+/** One shadowed sentence (Fase D): daily counter, total, +2 XP. */
+export function recordShadow(): void {
+  S().stats.shadowTotal++;
+  addXP(2);
+  bump("shadow");
+  checkBadges();
+}
+
+/** One answered mock-interview question (Fase D): total, +10 XP. */
+export function recordInterview(): void {
+  S().stats.interviews++;
+  addXP(10, "Latihan wawancara");
+  checkBadges();
 }

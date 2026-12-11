@@ -12,13 +12,21 @@ export interface SimRecord { ts: number; listen: number; read: number; level: nu
 export interface DayStat {
   date: string | null; newCards: number; reviews: number; grammar: number;
   quiz: number; listen: number; task: number; questBonus: boolean;
+  /** Sentences shadowed today (Fase D). */
+  shadow: number;
 }
 export type DayField = Exclude<keyof DayStat, "date" | "questBonus">;
 export interface Settings {
   name: string; mode: "kilat" | "serius"; targetLevel: number; targetDate: string;
   theme: "auto" | "light" | "dark"; rate: number; unlockAll: boolean; voice: string; onboarded?: boolean;
+  /** Opt-in: show a speech-recognition transcript (audio goes to the browser vendor). */
+  speechRec?: boolean;
 }
-export interface Stats { quizRight: number; quizTotal: number; listenRight: number; speedBest: number; matchBest: number; hangulBest: number }
+export interface Stats {
+  quizRight: number; quizTotal: number; listenRight: number; speedBest: number; matchBest: number; hangulBest: number;
+  /** Fase D speaking practice totals. */
+  shadowTotal: number; interviews: number;
+}
 export interface State {
   v: 1; created: number; xp: number;
   xpLog: Record<string, number>; secLog: Record<string, number>;
@@ -39,14 +47,14 @@ export interface State {
 export interface StorageLike { getItem(k: string): string | null; setItem(k: string, v: string): void; removeItem(k: string): void }
 
 export const emptyDay = (date: string | null = null): DayStat =>
-  ({ date, newCards: 0, reviews: 0, grammar: 0, quiz: 0, listen: 0, task: 0, questBonus: false });
+  ({ date, newCards: 0, reviews: 0, grammar: 0, quiz: 0, listen: 0, task: 0, questBonus: false, shadow: 0 });
 
 export const defaults = (): State => ({
   v: 1, created: Date.now(), xp: 0, xpLog: {}, secLog: {},
   streak: { count: 0, best: 0, last: null },
   settings: { name: "", mode: "kilat", targetLevel: 5, targetDate: "", theme: "auto", rate: 0.9, unlockAll: false, voice: "" },
   grammar: {}, cards: {}, custom: [], tasks: {}, boss: {}, badges: {},
-  stats: { quizRight: 0, quizTotal: 0, listenRight: 0, speedBest: 0, matchBest: 0, hangulBest: 0 },
+  stats: { quizRight: 0, quizTotal: 0, listenRight: 0, speedBest: 0, matchBest: 0, hangulBest: 0, shadowTotal: 0, interviews: 0 },
   writings: [], sims: [], day: emptyDay(),
 });
 

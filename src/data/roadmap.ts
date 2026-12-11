@@ -116,7 +116,9 @@ export const badges: BadgeRow[] = [
   ["speed-20", "⚡", "Kilat", "Skor 20+ di Speed Quiz"],
   ["matcher", "🎴", "Match Maker", "Selesaikan Match Game di bawah 30 detik"],
   ["listener", "🎧", "Telinga Emas", "Jawab benar 50 soal listening"],
-  ["agency", "🎤", "Calon Staf Agensi", "Selesaikan semua misi Agency Track"]
+  ["agency", "🎤", "Calon Staf Agensi", "Selesaikan semua misi Agency Track"],
+  ["shadow-50", "🎙️", "Bayangan Penutur", "Shadowing 50 kalimat"],
+  ["interviewer", "💼", "Siap Wawancara", "Jawab 8 pertanyaan latihan wawancara"]
 ];
 
 // ---------------- PANDUAN KARIER AGENSI ----------------
