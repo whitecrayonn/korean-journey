@@ -25,7 +25,7 @@ export const detail: Record<string, GrammarDetail> = {
     topik: "Hanya untuk pemahaman bacaan sastra/klasik di TOPIK II tingkat 6; tidak perlu dipakai saat menulis.",
     drills: [
       ["모두가 ___ 무엇을 두려워하겠는가. (함께하다)", "함께할진대", ["함께하는진대", "함께한진대", "함께하을진대"], "Tanpa batchim + ㄹ진대."],
-      ["진실이 ___ 언젠가는 밝혀질 것이다. (있다)", "있을진대", ["있는진대", "있ㄹ진대", "있은진대"], "Berbatchim + 을진대."],
+      ["뜻이 ___ 무엇이 두렵겠는가. (있다)", "있을진대", ["있는진대", "있ㄹ진대", "있은진대"], "Berbatchim + 을진대."],
     ],
   },
 
@@ -37,7 +37,7 @@ export const detail: Record<string, GrammarDetail> = {
       "Sering dengan 하물며 (apalagi) dan pertanyaan retoris",
     ],
     examples: [
-      ["부모님도 {이해하시거늘} 하물며 친구가 왜 못하겠어?", "Orang tua pun memahami, apalagi teman?"],
+      ["부모님도 {이해하시거늘} 하물며 친구가 이해하지 못하겠는가.", "Orang tua saja bisa memahami, apalagi teman—masa tidak bisa?"],
       ["어린아이도 {아는 일이거늘} 어른이 모르다니.", "Anak kecil saja tahu hal itu, masa orang dewasa tidak tahu."],
       ["그렇게 {말렸거늘} 결국 일을 저질렀다.", "Padahal sudah dicegah begitu, akhirnya dia berbuat juga."],
       ["동물도 은혜를 {알거늘} 사람이 은혜를 모른다면 되겠는가.", "Binatang saja tahu balas budi, masa manusia tidak?"],
@@ -63,7 +63,7 @@ export const detail: Record<string, GrammarDetail> = {
     ],
     examples: [
       ["{생각하건대} 이번 결정은 옳았다.", "Menurut pemikiran saya, keputusan kali ini benar."],
-      ["{바라건대} 모두 건강하시기를 바랍니다.", "Harapan saya, semoga semuanya sehat."],
+      ["{바라건대} 모두 늘 건강하시기를 빕니다.", "Harapan saya, semoga semuanya senantiasa sehat."],
       ["{듣건대} 그 회사가 곧 새 그룹을 데뷔시킨다고 한다.", "Yang saya dengar, perusahaan itu akan segera mendebutkan grup baru."],
       ["{보건대} 이 계획은 성공 가능성이 높다.", "Menurut pengamatan saya, rencana ini berpeluang besar berhasil."],
     ],
@@ -146,6 +146,7 @@ export const detail: Record<string, GrammarDetail> = {
     ],
     compare: [
       ["-(으)려고 하다", "-(으)려고 했는데 = tadinya mau; -노라고 했는데 = sudah berusaha keras."],
+      ["-느라고", "-느라고 = karena sedang melakukan (sebab, umum); -노라고 (했는데) = sudah berusaha …, gaya tulisan/kuno."],
     ],
     mistakes: [
       ["한노라고 했는데", "하노라고 했는데", "Batang langsung + -노라고."],
@@ -339,6 +340,7 @@ export const detail: Record<string, GrammarDetail> = {
       "Kata benda + 에 다름 아니다",
       "Arti: tidak lain adalah … (penegasan, gaya tulisan)",
       "Versi umum: 와/과 다름없다, (이)나 마찬가지이다",
+      "Catatan: sering dikritik sebagai gaya terjemahan Jepang (일본어 번역투); saat menulis esai lebih aman memakai 와/과 다름없다",
     ],
     examples: [
       ["그것은 {포기에 다름 아니다}.", "Itu tidak lain adalah menyerah."],
@@ -650,7 +652,7 @@ export const detail: Record<string, GrammarDetail> = {
       ["케이팝은 한국의 이미지를 {높이는 데 일조했다}.", "K-pop turut berkontribusi meningkatkan citra Korea."],
       ["이 캠페인은 환경 의식을 {높이는 데 일조했다}.", "Kampanye ini turut membantu meningkatkan kesadaran lingkungan."],
       ["작은 기부도 사회 {발전에 일조할} 수 있다.", "Donasi kecil pun bisa turut berkontribusi pada kemajuan masyarakat."],
-      ["저도 회사의 해외 진출을 {돕는 데 일조하고} 싶습니다.", "Saya juga ingin turut membantu ekspansi luar negeri perusahaan."],
+      ["저도 해외 시장을 {개척하는 데 일조하고} 싶습니다.", "Saya juga ingin turut berkontribusi merintis pasar luar negeri."],
     ],
     compare: [
       ["-는 데 (쓰다/좋다/걸리다)", "Struktur -는 데 + kata kerja yang sama (berspasi)."],
@@ -700,16 +702,16 @@ export const detail: Record<string, GrammarDetail> = {
     ],
     examples: [
       ["많은 비판이 {있었음에도 불구하고} 정책은 시행되었다.", "Meskipun banyak kritik, kebijakan tetap dijalankan."],
-      ["{바쁨에도 불구하고} 참석해 주셔서 감사합니다.", "Terima kasih telah hadir meskipun sibuk."],
+      ["{바쁘심에도 불구하고} 참석해 주셔서 감사합니다.", "Terima kasih telah hadir meskipun Anda sibuk."],
       ["{부상에도 불구하고} 그는 끝까지 무대를 마쳤다.", "Meskipun cedera, dia menyelesaikan panggung sampai akhir."],
-      ["노력했음에도 {불구하고} 결과는 좋지 않았다.", "Meskipun sudah berusaha, hasilnya tidak bagus."],
+      ["{노력했음에도 불구하고} 결과는 좋지 않았다.", "Meskipun sudah berusaha, hasilnya tidak bagus."],
     ],
     compare: [
       ["-(으)ㄴ/는데도", "Versi umum dan lisan."],
       ["-(으)ㅁ으로써", "Bentuk -(으)ㅁ yang lain: 'dengan (cara) …'."],
     ],
     mistakes: [
-      ["노력했는데도 불구하고 (dalam esai formal)", "노력했음에도 불구하고", "Di tulisan formal, pakai -(으)ㅁ에도 불구하고."],
+      ["노력했는데도 불구하고 (kurang padat di esai)", "노력했음에도 불구하고", "Bukan salah tata bahasa, tetapi di esai formal lebih padat memakai -(으)ㅁ에도 불구하고."],
       ["비판에 불구하고", "비판에도 불구하고", "Jangan lupa 도: 에도 불구하고."],
     ],
     topik: "Sangat sering di esai 54 dan bacaan berita TOPIK II.",

@@ -297,7 +297,7 @@ export const detail: Record<string, GrammarDetail> = {
       "Arti: hal yang … / sebagaimana (sangat formal)",
     ],
     examples: [
-      ["앞서 {말씀드린 바와 같이} 일정이 변경되었습니다.", "Sebagaimana telah saya sampaikan, jadwalnya berubah."],
+      ["이번 경험을 통해 {느낀 바가} 많습니다.", "Melalui pengalaman ini, banyak hal yang saya rasakan."],
       ["{조사한 바에 따르면} 응답자의 절반이 찬성했다.", "Menurut hasil penyelidikan, setengah responden setuju."],
       ["이는 우리가 {추구하는 바와} 일치한다.", "Ini sesuai dengan hal yang kita kejar."],
       ["여러분의 협조를 {부탁드리는 바입니다}.", "Kami memohon kerja sama Anda sekalian."],
@@ -318,8 +318,8 @@ export const detail: Record<string, GrammarDetail> = {
 
   "5:-(으)ㄴ/는 가운데": {
     form: [
-      "Kata kerja + -는 가운데; kata sifat + -(으)ㄴ 가운데",
-      "Kata benda + 가운데: 바쁜 가운데, 관심 속 → 관심 가운데",
+      "Kata kerja sekarang + -는 가운데; lampau + -(으)ㄴ 가운데 (참석한 가운데); kata sifat + -(으)ㄴ 가운데 (바쁜 가운데)",
+      "Kata benda + 가운데 = di antara (학생들 가운데) atau di tengah (관심 가운데)",
       "Arti: di tengah (situasi/keadaan yang sedang berlangsung)",
       "Gaya berita dan tulisan",
     ],
@@ -416,7 +416,7 @@ export const detail: Record<string, GrammarDetail> = {
     topik: "Bacaan berita dan esai TOPIK II (kalimat pasif formal).",
     drills: [
       ["이 그림은 유명한 화가___ 그려졌다.", "에 의해", ["에 의하면", "을 의해", "에서 의해"], "Pelaku pasif → 에 의해."],
-      ["대부분의 사고는 부주의___ 발생한다.", "에 의해서", ["에 의하면서", "를 의해서", "으로 의해서"], "Sebab dalam pasif → 에 의해서."],
+      ["이 법은 국회___ 통과되었다.", "에 의해서", ["에 의하면서", "를 의해서", "으로 의해서"], "Pelaku dalam kalimat pasif → 에 의해서."],
     ],
   },
 
@@ -529,7 +529,7 @@ export const detail: Record<string, GrammarDetail> = {
     examples: [
       ["이번 무대는 {더할 나위 없이} 완벽했다.", "Panggung kali ini sempurna tanpa cela."],
       ["건강이 중요하다는 것은 {말할 나위도 없다}.", "Tidak perlu dikatakan lagi bahwa kesehatan itu penting."],
-      ["이런 기회는 {더할 나위가 없어요}.", "Kesempatan seperti ini tidak ada duanya."],
+      ["이번 기회는 저에게 {더할 나위 없이} 좋은 기회예요.", "Kesempatan ini benar-benar sempurna bagi saya."],
       ["결과는 {더할 나위 없이} 좋았습니다.", "Hasilnya sangat baik, sempurna."],
     ],
     compare: [
@@ -653,7 +653,8 @@ export const detail: Record<string, GrammarDetail> = {
     form: [
       "Batang + -거니와: 뛰어나거니와, 좋거니와",
       "Lampau: -았/었거니와",
-      "Arti: selain …, (juga) … — mengakui hal pertama lalu menambahkan (formal)",
+      "Arti 1: selain …, (juga) … — mengakui hal pertama lalu menambahkan (formal)",
+      "Arti 2: (seperti) sudah …, (maka) — 앞서 말했거니와 / 거듭 말하거니와",
       "Bagian kedua biasanya memakai 도",
     ],
     examples: [
@@ -698,7 +699,7 @@ export const detail: Record<string, GrammarDetail> = {
     topik: "Bacaan pengumuman dan aturan TOPIK II.",
     drills: [
       ["휴대폰을 ___ 소리는 꺼 주세요. (사용하다)", "사용하되", ["사용한되", "사용하돼", "사용해되"], "Batang + 되. (Jangan tertukar dengan 돼 = 되어.)"],
-      ["음악을 ___ 작게 들으세요. (듣다)", "듣되", ["들되", "들으되", "듣돼"], "Batang + 되 (듣 tetap sebelum konsonan)."],
+      ["음악을 ___ 소리는 작게 해 주세요. (듣다)", "듣되", ["들되", "들으되", "듣돼"], "Batang + 되 (듣 tetap sebelum konsonan)."],
     ],
   },
 
@@ -750,7 +751,7 @@ export const detail: Record<string, GrammarDetail> = {
     topik: "Bacaan narasi TOPIK II (penyadaran yang terlambat).",
     drills: [
       ["새벽 3시가 ___ 잠이 들었다. (되다)", "되어서야", ["되야서", "됐어서야", "되서야"], "되 + 어서야 (bentuk baku 되어서야/돼서야)."],
-      ["직접 ___ 그 맛을 알았어요. (먹어 보다)", "먹어 봐서야", ["먹어 보야서", "먹어 봤어서야", "먹어 보서야"], "보 + 아서야 → 봐서야."],
+      ["회의가 다 ___ 결론이 났다. (끝나다)", "끝나서야", ["끝나야서", "끝났어서야", "끝나서야서"], "끝나 + 아서야 → 끝나서야."],
     ],
   },
 
@@ -764,7 +765,7 @@ export const detail: Record<string, GrammarDetail> = {
       ["직접 {겪어 보고서야} 그 어려움을 알았다.", "Baru setelah mengalaminya sendiri saya tahu sulitnya."],
       ["설명을 다 {듣고서야} 이해가 됐어요.", "Baru setelah mendengar seluruh penjelasan saya mengerti."],
       ["이렇게 {연습하고서야} 어떻게 무대에 서겠어요?", "Berlatih seperti ini, bagaimana bisa tampil di panggung?"],
-      ["잃어버리고 {나서야} 소중함을 깨달았다.", "Baru setelah kehilangan saya menyadari betapa berharganya."],
+      ["{잃어버리고서야} 소중함을 깨달았다.", "Baru setelah kehilangan saya menyadari betapa berharganya."],
     ],
     compare: [
       ["-아/어서야", "Makna mirip; lihat penjelasan di pola itu."],
@@ -812,7 +813,7 @@ export const detail: Record<string, GrammarDetail> = {
       "Arti: setelah (proses panjang dan berat), akhirnya …",
     ],
     examples: [
-      ["7년의 연습생 생활 {끝에} 데뷔했다.", "Setelah 7 tahun masa trainee, akhirnya debut."],
+      ["7년 동안 연습생 생활을 {한 끝에} 데뷔했다.", "Setelah 7 tahun masa trainee, akhirnya debut."],
       ["오랫동안 {고민한 끝에} 회사를 그만두기로 했다.", "Setelah lama berpikir, akhirnya saya memutuskan keluar dari perusahaan."],
       ["여러 번 {실패한 끝에} 드디어 성공했다.", "Setelah berkali-kali gagal, akhirnya berhasil."],
       ["긴 {회의 끝에} 결론이 났다.", "Setelah rapat panjang, kesimpulan pun didapat."],
@@ -833,6 +834,7 @@ export const detail: Record<string, GrammarDetail> = {
   "5:-는 둥 마는 둥": {
     form: [
       "Kata kerja + -는 둥 마는 둥 하다: 먹는 둥 마는 둥 했다",
+      "Varian -(으)ㄴ 둥 만 둥 (먹은 둥 만 둥, 본 둥 만 둥) juga baku di kamus",
       "Arti: setengah-setengah / asal-asalan (tidak sungguh-sungguh)",
       "Biasanya lampau",
     ],
@@ -846,12 +848,12 @@ export const detail: Record<string, GrammarDetail> = {
       ["-(으)ㄹ락 말락 하다", "-(으)ㄹ락 말락 = hampir-hampir; -는 둥 마는 둥 = setengah-setengah."],
     ],
     mistakes: [
-      ["먹은 둥 만 둥 했어요.", "먹는 둥 마는 둥 했어요.", "Bentuk bakunya -는 둥 마는 둥."],
+      ["먹는 등 마는 등 했어요.", "먹는 둥 마는 둥 했어요.", "Ejaan bakunya 둥, bukan 등 (varian -(으)ㄴ 둥 만 둥 juga sah di kamus)."],
     ],
     topik: "Bacaan narasi TOPIK II (ungkapan idiomatis).",
     drills: [
-      ["시험 때문에 밥을 ___ 했어요. (먹다)", "먹는 둥 마는 둥", ["먹은 둥 만 둥", "먹는 등 마는 등", "먹을 둥 말 둥"], "Ungkapan baku: -는 둥 마는 둥. Ejaannya 둥, bukan 등."],
-      ["친구는 내 이야기를 ___ 했다. (듣다)", "듣는 둥 마는 둥", ["들은 둥 만 둥", "듣는 등 마는 등", "들는 둥 마는 둥"], "듣다 + -는 둥 마는 둥."],
+      ["시험 때문에 밥을 ___ 했어요. (먹다)", "먹는 둥 마는 둥", ["먹는 둥 만는 둥", "먹는 등 마는 등", "먹은 둥 마는 등"], "Ungkapan baku: -는 둥 마는 둥 (ejaannya 둥, bukan 등)."],
+      ["친구는 내 이야기를 ___ 했다. (듣다)", "듣는 둥 마는 둥", ["듣는 둥 말는 둥", "듣는 등 마는 등", "들는 둥 마는 둥"], "듣다 + -는 둥 마는 둥."],
     ],
   },
 
