@@ -145,22 +145,22 @@ export const agency: AgencyData = {
     ["JYP / SM / YG / CJ ENM / Kakao Ent.", "Cari '[nama perusahaan] 채용' — rekrutmen dilakukan sewaktu-waktu (수시채용)"]
   ],
   interview: [
-    ["간단하게 자기소개 부탁드립니다.", "Tolong perkenalkan diri singkat.", "안녕하십니까. 인도네시아에서 온 ○○입니다. 저는 ○○을/를 전공했고, ○○ 경험을 통해 글로벌 팬과 소통하는 일에 큰 보람을 느꼈습니다. 이러한 경험을 바탕으로 귀사의 글로벌 사업에 기여하고 싶습니다."],
+    ["간단하게 자기소개 부탁드립니다.", "Tolong perkenalkan diri singkat.", "안녕하십니까. 인도네시아에서 온 ○○입니다. 저는 ○○을/를 전공했고, ○○ 경험을 통해 글로벌 팬과 소통하는 일에 큰 보람을 느꼈습니다. 이러한 경험을 바탕으로 ○○(회사명)의 글로벌 사업에 기여하고 싶습니다. (Catatan: '귀사' untuk tulisan, sebut nama perusahaan saat lisan.)"],
     ["왜 저희 회사에 지원하셨습니까?", "Kenapa melamar di perusahaan kami?", "Fokus pada strategi/nilai perusahaan & peranmu, BUKAN sekadar 'saya fans artis X'."],
     ["저희 회사 아티스트 중 좋아하는 아티스트가 있습니까?", "Ada artis kami yang kamu suka?", "Jawab profesional: sebutkan lalu analisis strategi/konten mereka. Tunjukkan kamu bisa bekerja objektif dengan semua artis."],
     ["본인의 강점과 약점은 무엇입니까?", "Apa kelebihan & kekuranganmu?", "제 강점은 꼼꼼함입니다… 약점은 ○○이지만 ○○(으)로 개선하고 있습니다."],
-    ["한국 회사 문화에 적응할 수 있겠습니까?", "Bisa beradaptasi dengan budaya kantor Korea?", "Contohkan pengalaman kerja tim, pemahaman 존댓말, sikap 보고·연락·상의 (lapor, kabari, konsultasi)."],
+    ["한국 회사 문화에 적응할 수 있겠습니까?", "Bisa beradaptasi dengan budaya kantor Korea?", "Contohkan pengalaman kerja tim, pemahaman 존댓말, sikap 보고·연락·상담 (lapor, kabari, konsultasi)."],
     ["야근이나 주말 근무가 많을 수 있는데 괜찮습니까?", "Bisa lembur/kerja akhir pekan?", "Jujur & positif: pahami sifat industri (jadwal comeback/konser) sambil menunjukkan manajemen waktu."],
     ["5년 후 자신의 모습은 어떨 것 같습니까?", "Bagaimana dirimu 5 tahun lagi?", "입사 후 5년 안에 동남아 시장을 잘 아는 글로벌 마케팅 전문가로 성장하고 싶습니다."],
     ["마지막으로 하고 싶은 말이 있습니까?", "Ada yang ingin disampaikan terakhir?", "Ringkas motivasi + terima kasih: 오늘 귀한 시간 내 주셔서 감사합니다. 기회를 주신다면…"]
   ],
   jasoseo: [
-    ["지원 동기", "Motivasi melamar", "저는 ○○을/를 계기로 K-pop이 문화를 넘어 산업이라는 점에 관심을 갖게 되었습니다. 특히 귀사의 ○○ 전략은…"],
-    ["직무 역량", "Kompetensi untuk posisi", "○○ 경험을 통해 ○○ 능력을 길렀습니다. 예를 들어 ○○ 프로젝트에서 ○○을/를 담당하여 ○○%의 성과를 얻었습니다."],
+    ["지원 동기", "Motivasi melamar", "저는 ○○을/를 계기로 K-pop이 단순한 문화를 넘어 하나의 산업으로 자리 잡았다는 점에 관심을 갖게 되었습니다. 특히 귀사의 ○○ 전략은…"],
+    ["직무 역량", "Kompetensi untuk posisi", "○○ 경험을 통해 ○○ 능력을 길렀습니다. 예를 들어 ○○ 프로젝트에서 ○○을/를 담당하여 ○○을/를 ○○% 높이는 성과를 거두었습니다."],
     ["경험 / 성장 과정", "Pengalaman & proses tumbuh", "어려움을 극복한 구체적 사례 1개 (STAR: 상황-과제-행동-결과)."],
     ["입사 후 포부", "Rencana setelah diterima", "입사 후 인도네시아·동남아 팬덤에 대한 이해를 바탕으로 현지화 콘텐츠를 기획하여…"]
   ],
-  emailSample: "제목: [협조 요청] 자카르타 팬미팅 현장 스태프 일정 확인\n\n안녕하십니까, 글로벌사업팀 ○○○입니다.\n다름이 아니라 다음 달 자카르타 팬미팅과 관련하여 현지 스태프 일정을 확인하고자 연락드립니다.\n\n첨부 파일의 일정표를 검토하신 후, 변경 사항이 있으시면 이번 주 금요일까지 회신 부탁드립니다.\n\n바쁘신 와중에 협조해 주셔서 감사합니다.\n좋은 하루 보내세요.\n\n○○○ 드림"
+  emailSample: "제목: [협조 요청] 자카르타 팬미팅 현장 스태프 일정 확인\n\n○○○ 매니저님께,\n\n안녕하십니까, 글로벌사업팀 ○○○입니다.\n다름이 아니라 다음 달 자카르타 팬미팅과 관련하여 현지 스태프 일정을 확인하고자 연락드립니다.\n\n첨부 파일의 일정표를 검토하신 후, 변경 사항이 있으시면 이번 주 금요일까지 회신 부탁드립니다.\n\n바쁘신 중에 번거롭게 해 드려 죄송합니다. 협조해 주시면 감사하겠습니다.\n\n○○○ 드림"
 };
 
 // ---------------- SUMBER BELAJAR ----------------
