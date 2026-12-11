@@ -44,7 +44,7 @@ src/components/       mesin kuis
 src/views/            satu file per halaman
 src/app.tsx           router hash (#/home, #/grammar/3, ...), navigasi, onboarding
 src/styles/style.css  semua tampilan (terang/gelap, responsif)
-tests/                Vitest: ID progres, SRS, backup, gamifikasi, level, generator soal, bank soal & simulasi TOPIK
+tests/                Vitest: ID progres, SRS, backup, gamifikasi, level, generator soal, bank soal & simulasi TOPIK, latihan berbicara
 ```
 
 ## Menambah materi sendiri

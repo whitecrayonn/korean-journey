@@ -227,7 +227,8 @@ Ini estimasi kasar dari patokan 200 jam/level; aplikasi menghitung ulang setiap 
 | Fase A | Penjelasan grammar lengkap untuk semua 302 pola (`src/data/grammar-detail/l1–l6.ts`, dimuat per level): cara membentuk, 4–5 contoh, perbandingan, kesalahan umum, kaitan TOPIK, 2–4 drill konjugasi per pola (640 drill). Modal "📖 Penjelasan lengkap", "✍️ Kuis bentuk", drill dicampur ke kuis grammar. Tes mengunci cakupan 302/302 | ✅ Selesai 6 Des 2026. Semua pengecoh drill ditinjau manual; akurasi bahasa tetap disarankan dicek sesekali oleh penutur asli |
 | Fase B | Perluasan kosakata menuju target NIKL. Alat: `npm run vocab:stats` (jumlah per level vs target + duplikat lintas dek); tes melarang duplikat baru kecuali homonim yang didaftarkan | ✅ 10 Des 2026: 392 dek, 10.035 kata. L1 780/735 (106%), L2 1.086/1.100 (99%), L3 1.535/1.655 (93%), L4 2.034/2.200 (92%), L5 2.118/2.365 (90%), L6 2.303/2.580 (89%), Agency 179. Dek lama tidak diubah; kata yang sudah ada di dek lain dibuang otomatis sebelum disisipkan. Vocab dipisah ke chunk sendiri (kode utama 187KB/73KB gzip, vocab 302KB/138KB gzip). Review isi oleh penutur asli KO/ID dijadwalkan di Fase E |
 | Fase C | Bank soal 40/level, simulasi TOPIK II, prompt menulis 53/54 | ✅ 11 Des 2026: 240 soal (217 baru), simulasi 25+25 dengan timer & perkiraan level, +12 prompt menulis (6×53 dengan contoh lengkap 212–244 huruf, 6×54 dengan kerangka). Data TOPIK dipisah ke chunk sendiri; kode utama 176KB/67KB gzip. 61 tes Vitest. Diuji di browser: alur simulasi penuh, simpan tulisan per prompt, layar 375px. Review penutur asli di Fase E |
-| Fase D–E | Speaking, PWA | ⏳ Lihat §16 & PROMPT.md |
+| Fase D | Latihan berbicara: shadowing, rekam suara, mock wawancara | ✅ 11 Des 2026: halaman 🎙️ Bicara (#/speak). Shadowing 5 kalimat contoh grammar per sesi (TTS normal & pelan, rekam & putar ulang, tombol cadangan tanpa mikrofon); wawancara 8 pertanyaan Agency dengan timer 60/90 detik yang ikut menghentikan rekaman, contoh/tips, checklist evaluasi diri. Transkrip pengenalan suara opsional & mati secara default (Chrome mengirim audio ke Google). Rekaman hanya di memori. Misi Serius "Shadowing 5 kalimat", badge "Bayangan Penutur" & "Siap Wawancara". 71 tes Vitest. Diuji di browser tanpa izin mikrofon; rekam dengan mikrofon asli belum diuji |
+| Fase E | PWA, deploy, review penutur asli | ⏳ Lihat §16 & PROMPT.md |
 
 ## 12. Status file dalam paket
 | File | Isi |
@@ -240,7 +241,7 @@ Ini estimasi kasar dari patokan 200 jam/level; aplikasi menghitung ulang setiap 
 | `src/views/*.tsx` | Satu file per halaman |
 | `src/app.tsx`, `src/main.tsx` | Router hash, navigasi, onboarding, pelacak waktu, tema |
 | `src/styles/style.css` | Seluruh desain (CSS v1 + tambahan fokus/aksesibilitas) |
-| `tests/` | Vitest: ID progres, integritas konten, SRS, state/backup, gamifikasi, penguncian level, generator soal, bank soal & simulasi TOPIK |
+| `tests/` | Vitest: ID progres, integritas konten, SRS, state/backup, gamifikasi, penguncian level, generator soal, bank soal & simulasi TOPIK, skor kemiripan & misi berbicara |
 
 **Kontrak router:** `#/nama/param…` → komponen `VIEWS[nama]` dengan prop `params`, misalnya `#/grammar/3` → `<GrammarView params={["3"]} />`. Setiap pindah rute, komponen di-mount ulang (timer game dibersihkan lewat `useEffect`), TTS dihentikan, dan modal ditutup.
 
@@ -272,6 +273,6 @@ Ini estimasi kasar dari patokan 200 jam/level; aplikasi menghitung ulang setiap 
 | 1 | ~~Penjelasan grammar hanya 1 baris + 1 contoh~~ ✅ Selesai (Fase A, 302/302 pola) | Tiap pola: cara konjugasi, 4–5 contoh, perbandingan grammar mirip, kesalahan umum, kaitan soal TOPIK | A |
 | 2 | ~~Kosakata 1.225 dari ±10.635~~ → 10.035 kata (±94% target NIKL total) sejak Fase B | Selesai; sisa celah per level 1–11% | B ✅ |
 | 3 | ~~Soal latihan hanya 23~~ ✅ 240 soal + simulasi TOPIK II (Fase C) | 40 soal original per level + mode simulasi TOPIK II dengan timer | C ✅ |
-| 4 | Belum ada latihan berbicara | Shadowing + rekam suara + mock wawancara | D |
+| 4 | ~~Belum ada latihan berbicara~~ ✅ halaman Bicara (Fase D) | Shadowing + rekam suara + mock wawancara | D ✅ |
 | 5 | Belum bisa di-install/offline di HP | PWA + panduan deploy | E |
 | 6 | Sinkron antar perangkat masih manual (ekspor/impor) | Login + database (diskusikan dulu) | E (opsional) |
