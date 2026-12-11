@@ -1,0 +1,38 @@
+# Review E — Kosakata L1–L2
+
+Cakupan: `src/data/vocab.ts` baris 8–147. Semua 29 dek level 1 dan 38 dek level 2 sudah dibaca lengkap: 67 dek, 1.866 kata. Cek otomatis juga sudah dijalankan: tidak ada kata ganda di dalam satu dek, tidak ada entri tanpa `|` atau dengan `|` lebih dari satu, dan tidak ada spasi ganda atau spasi di awal/akhir entri.
+
+Ringkasan: 22 temuan (SALAH 1, ARTI 12, SPASI 0, SARAN 9); cek-kamus 1
+
+Catatan umum: ejaan dan 띄어쓰기 L1–L2 rapi. Contoh yang sudah benar: `고장 나다`, `짜증 나다`, `화가 나다`, `알려 주다`/`도와주다`, `지난주`/`이번 주`, `남자 친구`, `해외여행`/`국내 여행`, `한번` (arti 'coba'), `입어 보다`. Tidak ditemukan kesalahan spasi yang pasti. Masalah utama ada di arti bahasa Indonesia: beberapa arti masih memakai kata Inggris, satu pasangan jabatan diberi arti yang sama, dan beberapa arti terlalu sempit atau kurang tepat.
+
+| # | Dek (id) + baris | Kata | Arti sekarang | Masalah (bahasa Indonesia) | Usulan | Jenis | Yakin | ID? |
+|---|---|---|---|---|---|---|---|---|
+| 1 | l2-job (L82) + l2-office (L110) | 부장님 / 과장님 | kepala bagian / kepala bagian | Dua jabatan yang berbeda diberi arti yang sama persis, jadi kuis pilihan ganda bisa punya dua jawaban benar. Urutannya: 부장 (kepala departemen/manajer umum) > 차장 > 과장 (manajer/kepala seksi) > 대리. | 부장님: "kepala departemen (manajer senior)"; 과장님: "manajer, kepala seksi" | ARTI | tinggi | tidak |
+| 2 | l1-greet (L10) | 화이팅 | semangat! | Ejaan baku menurut 외래어 표기법 dan 표준국어대사전 adalah **파이팅**; 화이팅 tidak baku. Padanan yang dianjurkan 국립국어원 adalah 힘내자/아자. Bentuk 화이팅 memang umum di media sosial, tetapi materi TOPIK memakai bentuk baku. | Ganti ke `파이팅` atau tambahkan catatan "(baku: 파이팅)" pada arti | SALAH | tinggi | ya (jika teks Korea diganti; catatan di arti = tidak) |
+| 3 | l1-adj2 (L59) | 늙다 | tua | 늙다 adalah **동사** (kata kerja: menua), bukan kata sifat. Karena itu "sudah tua" diucapkan 늙었다, bukan 늙다. Arti "tua" membuat pelajar salah mengonjugasi (늙어요 = sedang menua). Kata ini juga salah dek. | Arti: "menua, menjadi tua (kata kerja)"; boleh tetap di dek atau pindah ke dek kata kerja | ARTI | tinggi | tidak |
+| 4 | l2-hobby (L76) | 구독하다 | subscribe | Arti masih bahasa Inggris, padahal ada padanan baku. | "berlangganan (subscribe)" | ARTI | tinggi | tidak |
+| 5 | l2-shop (L72) | 환불하다 | refund | Arti masih bahasa Inggris dan berbentuk kata benda. | "mengembalikan uang (refund)" | ARTI | tinggi | tidak |
+| 6 | l2-shop (L72) | 티셔츠 | kaos | "kaos" tidak baku (KBBI: **kaus**). Dek l1-clothes sudah benar menulis "kaus kaki". | "kaus, kaus oblong" | ARTI | tinggi | tidak |
+| 7 | l2-road (L99) | 횡단보도 | penyeberangan zebra | Frasa "penyeberangan zebra" tidak lazim dalam bahasa Indonesia. | "zebra cross, tempat penyeberangan jalan" | ARTI | tinggi | tidak |
+| 8 | l1-place (L18) | 백화점 | mal/department store | "mal" = 쇼핑몰. 백화점 adalah toserba, yaitu satu gedung milik satu perusahaan (mis. Lotte, Sogo). Ini menyesatkan bila nanti muncul 쇼핑몰. | "toserba, department store" | ARTI | sedang | tidak |
+| 9 | l2-weather (L114) | 쌀쌀하다 | dingin menusuk | 쌀쌀하다 = agak dingin, sejuk-dingin (chilly, cuaca awal musim gugur/semi). "dingin menusuk" terlalu kuat, lebih cocok untuk 매섭다/살을 에는 듯하다. Kata ini juga berarti "dingin/ketus" untuk sikap orang. | "dingin (agak), sejuk menggigit; (sikap) ketus" | ARTI | sedang | tidak |
+| 10 | l2-adverb (L86) | 늦게 | larut | Arti utamanya "terlambat, lambat" (늦게 왔다 = datang terlambat). "larut" hanya cocok untuk 늦게까지/밤늦게. | "terlambat, lambat; sampai larut" | ARTI | sedang | tidak |
+| 11 | l2-city (L124) | 건널목 | perlintasan penyeberangan | Arti pertama di 표준국어대사전 adalah perlintasan rel kereta dengan jalan, lalu tempat menyeberang jalan. Frasa sekarang kabur. | "perlintasan kereta api; tempat penyeberangan" | ARTI | sedang | tidak |
+| 12 | l2-adj (L103) | 미안하다 | merasa bersalah | "merasa bersalah" lebih dekat ke 죄책감을 느끼다. 미안하다 = merasa tidak enak/menyesal kepada orang lain (rasa ingin minta maaf). | "merasa tidak enak, menyesal (minta maaf)" | ARTI | sedang | tidak |
+| 13 | l1-verb (L24) | 씻다 | mencuci (badan) | Terlalu sempit. 씻다 dipakai untuk tangan, muka, badan, sayur, beras. Mencuci pakaian memakai 빨다/빨래하다. | "membasuh, mencuci (tangan, badan, sayur)" | ARTI | tinggi | tidak |
+| 14 | l2-transport (L70), l1-place (L18) | 지하철 / 지하철역 / 호선 | subway / stasiun subway / jalur (subway) | "subway" adalah kata Inggris. | "kereta bawah tanah (subway)", "stasiun kereta bawah tanah", "jalur (kereta bawah tanah)" | SARAN | tinggi | tidak |
+| 15 | l1-adj2 (L59) | 졸리다 | mengantuk | Di 표준국어대사전, 졸리다 tercatat sebagai **동사**, bukan kata sifat. Arti sudah benar; masalahnya hanya penempatan di dek "kata sifat" (bentuk sekarangnya 졸린다/졸려요). | Tetap, atau beri label "(kata kerja)" | SARAN | cek-kamus (표준국어대사전 "졸리다") | tidak |
+| 16 | l1-adverb (L61) | 다음, 처음, 마지막, 정도, 쯤 | berikutnya, pertama kali, terakhir, kira-kira, kurang lebih | Dek berjudul "Kata keterangan & sambung", tetapi 다음/처음/마지막/정도 adalah kata benda dan 쯤 adalah sufiks (접미사). Hal yang sama berlaku untuk 아무것도/아무도 di l2-adverb2 (L120), yaitu pronomina + partikel. | Pindah dek, atau tambahkan label kelas kata di arti (mis. "kira-kira (kb.)") | SARAN | tinggi | tidak |
+| 17 | l1-body (L30), l1-leisure (L51), l2-noun (L137), l2-housing (L95) | 배 / 기타 / 예 / 수도 | perut / gitar / contoh / air ledeng | Homonim yang sangat umum belum diberi catatan. 배 = perut/perahu/pir; 기타 = gitar/lain-lain (其他, sering muncul di formulir TOPIK); 예 = contoh/ya (sopan); 수도 = air ledeng/ibu kota. | Tambahkan "(juga: ...)" pada arti | SARAN | tinggi | tidak |
+| 18 | l1-nature (L55) | 장마 | musim hujan | Bagi orang Indonesia, "musim hujan" berarti Oktober–Maret. 장마 adalah musim hujan monsun sekitar akhir Juni–Juli. | "musim hujan (Juni–Juli, monsun)" | SARAN | tinggi | tidak |
+| 19 | l1-things (L28) | 침대 | kasur | "kasur" secara harfiah = matras (매트리스). 침대 adalah tempat tidur atau ranjang. | "tempat tidur, ranjang" | SARAN | sedang | tidak |
+| 20 | l2-pop (L112), l2-hobby (L76) | 자막 / 팬 / 예능 | subtitle / fans / variety show | Arti masih bahasa Inggris (lanjutan dari #4–5 dan #14). | "teks terjemahan (subtitle)", "penggemar", "acara hiburan (variety show)" | SARAN | tinggi | tidak |
+| 21 | l1-service (L49) | 신청서 | formulir pendaftaran | 신청서 dipakai untuk permohonan apa saja (visa, kartu, cuti), tidak hanya pendaftaran. | "formulir permohonan/pengajuan" | SARAN | sedang | tidak |
+| 22 | l2-transport (L70), l2-household (L141), l1-place2 (L47) | 여권 / 컵라면 / 출입국관리사무소 | paspor / mi cup / kantor imigrasi | Penempatan atau level: 여권 tidak cocok di "Transportasi & arah" (lebih cocok di l2-travel/l2-holiday); 컵라면 di "Barang rumah tangga" sebaiknya di dek makanan; 출입국관리사무소 cukup berat untuk L1 (nama resmi sekarang 출입국·외국인청/사무소). | Pindah dek atau naikkan level jika perlu | SARAN | sedang | tidak (pindah dek mengubah deckId pada card id; tetap "ya" bila dipindah) |
+
+## Yang sengaja tidak dilaporkan (sudah benar atau dapat diterima)
+- Spasi yang benar sesuai 표준국어대사전/kaidah 보조용언: `고장 나다`, `짜증 나다`, `알려 주다` (prinsip dipisah) di samping `도와주다`/`빌려주다`/`돌려주다` (satu kata terdaftar), `점심시간`, `영업시간`, `공공장소`, `다음번`, `그동안`, `운전기사`, `해외여행`, `배낭여행`. Istilah majemuk seperti `일기 예보`, `건강 검진`, `편의 시설`, `단독 주택`, `미세먼지`, `유통기한`, `외국인 등록증`, `한국어능력시험` boleh ditulis rapat maupun dipisah (전문어/고유명사, 붙여 씀 허용).
+- `하얀색`, `거북이`, `피시방`, `리모컨`, `점퍼`, `설레다` adalah bentuk baku atau terdaftar.
+- Satu kata dengan arti berbeda di dek berbeda (mis. 아침 di l1-food dan l1-time) tidak menjadi masalah karena card id memuat deckId.
+- Beberapa kata kerja diberi arti berbentuk kata benda (입원하다 "rawat inap", 예약하다 "reservasi", 세수하다 "cuci muka"). Ini kecil, tetapi bisa dirapikan sekalian menjadi "dirawat inap", "memesan/membuat janji", "mencuci muka".
