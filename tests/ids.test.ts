@@ -4,6 +4,7 @@
 import { describe, expect, it } from "vitest";
 import fixture from "./fixtures/ids-v1.json";
 import { allGrammar, allWords } from "../src/core/content";
+import { CARD_ID_MIGRATIONS, resolveCardId } from "../src/core/state";
 import { badges, stages } from "../src/data/roadmap";
 import { practice } from "../src/data/topik";
 import { vocabDecks } from "../src/data/vocab";
@@ -15,10 +16,19 @@ describe("v1 progress IDs are preserved", () => {
     expect(missing).toEqual([]);
     expect(fixture.grammar.length).toBe(302);
   });
-  it("keeps all 1,225 card IDs (deckId:korean)", () => {
+  it("keeps all 1,225 card IDs (directly or via CARD_ID_MIGRATIONS)", () => {
     const ids = new Set(allWords().map(w => w.cid));
-    expect(fixture.cards.filter(id => !ids.has(id))).toEqual([]);
+    expect(fixture.cards.filter(id => !ids.has(resolveCardId(id)))).toEqual([]);
     expect(fixture.cards.length).toBe(1225);
+  });
+  it("keeps CARD_ID_MIGRATIONS valid, flat, and retired from live decks", () => {
+    const ids = new Set(allWords().map(w => w.cid));
+    for (const [oldId, newId] of Object.entries(CARD_ID_MIGRATIONS)) {
+      expect(oldId, "no self-migration").not.toBe(newId);
+      expect(ids.has(newId), `target must exist: ${oldId} -> ${newId}`).toBe(true);
+      expect(ids.has(oldId), `retired source must not remain in vocab: ${oldId}`).toBe(false);
+      expect(Object.prototype.hasOwnProperty.call(CARD_ID_MIGRATIONS, newId), `no multi-hop chain: ${newId}`).toBe(false);
+    }
   });
   it("keeps skill task and badge IDs", () => {
     const tasks = new Set(stages.flatMap(s => s.tasks.map(t => t[0])));

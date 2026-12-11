@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { MemStore } from "./memstore";
-import { STORAGE_KEY, S, defaults, exportState, importState, loadFrom, mergeState, parseBackup } from "../src/core/state";
+import { CARD_ID_MIGRATIONS, STORAGE_KEY, S, defaults, exportState, importState, loadFrom, mergeState, parseBackup, resolveCardId } from "../src/core/state";
 import { addXP, checkQuests, dayStat, questList, rank, streakAlive } from "../src/core/gamify";
 import { rateCard } from "../src/core/cards";
 import { DAY } from "../src/core/date";
@@ -67,6 +67,53 @@ describe("state persistence", () => {
   it("keeps unknown fields from a newer version", () => {
     const s = mergeState({ ...defaults(), futureField: 7 });
     expect((s as unknown as Record<string, unknown>).futureField).toBe(7);
+  });
+  it("migrates retired v1 and duplicate card IDs on load and backup import", () => {
+    const legacy = {
+      ...V1_BACKUP,
+      cards: {
+        ...V1_BACKUP.cards,
+        "l1-greet:화이팅": { ivl: 12, ease: 2.6, reps: 4, lapses: 0, due: 1766000000000, lo: 1 as const },
+        "l2-transport:여권": { ivl: 6, ease: 2.5, reps: 2, lapses: 1, due: 1765500000000 },
+        "l5-stage:팬 미팅": { ivl: 3, ease: 2.4, reps: 1, lapses: 0, due: 1765400000000 },
+        "future-deck:신조어": { ivl: 1, ease: 2.5, reps: 1, lapses: 0, due: 1765400000000 },
+      },
+    };
+    const s = parseBackup(JSON.stringify(legacy));
+    expect(s.cards["l1-greet:화이팅"]).toBeUndefined();
+    expect(s.cards["l1-greet:파이팅"]).toEqual(legacy.cards["l1-greet:화이팅"]);
+    expect(s.cards["l2-transport:여권"]).toBeUndefined();
+    expect(s.cards["l2-travel:여권"]).toEqual(legacy.cards["l2-transport:여권"]);
+    expect(s.cards["ag-industry:팬미팅"]).toEqual(legacy.cards["l5-stage:팬 미팅"]);
+    expect(s.cards["future-deck:신조어"]).toEqual(legacy.cards["future-deck:신조어"]);
+    expect(mergeState(s)).toEqual(s); // idempotent
+  });
+  it("resolves collisions on consolidated card IDs by keeping stronger progress regardless of key order", () => {
+    const stronger = { ivl: 20, ease: 2.6, reps: 6, lapses: 0, due: 1767000000000 };
+    const weaker = { ivl: 2, ease: 2.5, reps: 1, lapses: 0, due: 1765100000000 };
+    const a = mergeState({ ...defaults(), cards: { "l4-media:조회수": weaker, "l4-broadcast:조회 수": stronger } });
+    const b = mergeState({ ...defaults(), cards: { "l4-broadcast:조회 수": stronger, "l4-media:조회수": weaker } });
+    expect(a.cards["l4-media:조회 수"]).toEqual(stronger);
+    expect(b.cards["l4-media:조회 수"]).toEqual(stronger);
+    expect(a.cards["l4-media:조회수"]).toBeUndefined();
+    expect(a.cards["l4-broadcast:조회 수"]).toBeUndefined();
+  });
+  it("handles tie-breakers, malformed collision entries, and prototype-named keys safely", () => {
+    const sameRepsHigherIvl = { ivl: 10, ease: 2.5, reps: 3, lapses: 0, due: 1765100000000 };
+    const sameRepsLowerIvl = { ivl: 4, ease: 2.5, reps: 3, lapses: 0, due: 1769999999999 };
+    const s = mergeState({
+      ...defaults(),
+      cards: {
+        "ag-concert:사전녹화": sameRepsLowerIvl,
+        "l5-stage:사전 녹화": sameRepsHigherIvl,
+        "l4-civil:공공 기관": "corrupt",
+        "l5-politics:공공기관": sameRepsLowerIvl,
+      },
+    });
+    expect(s.cards["ag-concert:사전 녹화"]).toEqual(sameRepsHigherIvl);
+    expect(s.cards["l5-politics:공공기관"]).toEqual(sameRepsLowerIvl);
+    expect(resolveCardId("toString")).toBe("toString");
+    expect(Object.keys(CARD_ID_MIGRATIONS).length).toBeGreaterThanOrEqual(35);
   });
 });
 
