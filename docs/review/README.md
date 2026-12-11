@@ -1,7 +1,7 @@
 # Review materi oleh "penutur ahli" (Fase E)
 
 Tujuh laporan, dikerjakan paralel oleh subagent reviewer (KO/ID/EN) pada 11 Des 2026, lalu disaring oleh agen utama.
-**Tahap 1 sudah diterapkan (11 Des 2026, disetujui pemilik).** Tahap 2 dan 3 belum. Status per laporan ada di bagian "Status penerapan" di bawah.
+**Tahap 1 dan Tahap 2 + cek-kamus/cek-fakta (non-ID) sudah diterapkan (11 Des 2026).** Yang tersisa hanya **Tahap 3 (perubahan ID kartu/pindah dek)** yang menunggu keputusan pemilik. Status per laporan ada di bawah.
 
 | Laporan | Cakupan | Temuan |
 |---|---|---|
@@ -55,7 +55,21 @@ Diterapkan: 47 perubahan teks di grammar, drill, dan soal TOPIK, serta 104 arti 
 - **C #2 (-는 둥 마는 둥)**: bentuk -ㄴ 둥 만 둥 memang lazim; cek 표준국어대사전 entri 둥 sebelum menyebutnya salah.
 - **B #4**: daftar "ditulis berspasi" milik reviewer (이겨 내다, 버텨 내다) tidak diikuti karena 이겨내다 kemungkinan terdaftar rapat; hanya 만들어 내다 yang disebut.
 
-## Tahap berikutnya
-- **Tahap 2 (gaya):** TIDAK WAJAR dan SARAN yang disetujui: ±120 butir.
-- **Tahap 3 (ID):** ±16 temuan yang mengubah teks Korea. Perlu keputusan: migrasi ID kartu (peta lama → baru di `mergeState`) atau biarkan teks dan tambahkan catatan.
-- **Perlu dicek di kamus:** ±19 butir bertanda cek-kamus/cek-fakta.
+## Status penerapan tahap 2 & cek-kamus/fakta (11 Des 2026)
+Diterapkan dalam 5 commit lokal (`Review A … E-G (stage 2)`). `npm run check` lolos (typecheck, 71 tes, build PWA); ID progres tetap 100% utuh.
+
+| Laporan | Diterapkan di tahap 2 | Hasil cek-kamus/cek-fakta |
+|---|---|---|
+| A | #3 (`-고 싶어 하다` terpisah), #4 (`못하다` kemampuan rapat vs `못 하다` terhalang keadaan), #6, #7, #16–#19, #22, #23 (`한잔하시죠`) | 국립국어원: `싶어 하다` wajib terpisah; `수영/운전 못하다` (kemampuan) rapat; `한잔하다` satu kata. #1/#2 tetap ditolak (`enak` = e taling). |
+| B | #6–#13, #23–#27, #29–#35 | 국립국어원: `매 … 마다` = 겹말 (hindari di tulisan/TOPIK); `바쁜가 보다` baku utk adj.; `안 먹을 걸 그랬다` sah secara gramatikal (catatan dilunakkan). |
+| C | #2 (`-는 둥 마는 둥` + varian `-(으)ㄴ 둥 만 둥`), #5–#12, #17–#31 | 표준국어대사전: `먹은 둥 만 둥` baku & gramatikal (mistake & distraktor drill diperbaiki); `에 다름 아니다` dikritik sebagai 번역투 Jepang. |
+| D | #8 (`wongojiRules`), #9–#14, #15 (penyerbuk FAO), #17–#19 (`보고·연락·상담`) | TOPIK/NIIED: titik/koma tanpa kotak kosong sesudahnya, `?`/`!` +1 kotak, Latin kecil 2/kotak, kapital 1/kotak. FAO: ~1/3 pangan bergantung semua penyerbuk. RUU `연결되지 않을 권리` Korea per 2026 belum jadi UU wajib/pidana (soal #16 tetap akurat). |
+| E | #15 (`졸리다` label `ks./kk.`), #16 (label kelas kata di `l1-adverb`/`l2-adverb2`) | 표준국어대사전: `졸리다` terdaftar sbg 동사 sekaligus 형용사 (aman di `l1-adj2`). |
+| F | #37 (`인연`), arti `국가대표`/`국가 대표` (`atlet/pemain tim nasional`) | 표준국어대사전: **`학기말` dan `분리배출` terdaftar satu kata** (bukan kesalahan, batal ubah ID!). `조회 수` baku terpisah; peribahasa baku `말 한마디에 천 냥 빚도 갚는다`. |
+| G | #38, #39 (`영 포티`), #48–#50, #53–#56 (label kelas kata di arti tanpa ubah ID) | 표준국어대사전: **`연원하다` (동사) dan `팬미팅` terdaftar sebagai lema baku** (`l6-verb-a:연원하다` & `ag-industry:팬미팅` sudah benar; batal ubah ID!). `공유드립니다` dibolehkan 온라인가나다; `수고 많으십니다` hindari ke atasan; `영포티` 2025–26 bernada mengejek. |
+
+## Tahap berikutnya (menunggu keputusan pemilik)
+- **Tahap 3 (perubahan ID kartu / pindah dek):** tersisa butir yang mengubah teks Korea atau memindahkan dek (setelah 3 false-positive gugur lewat cek kamus: `학기말`, `분리배출`, `연원하다`).
+  - **Masuk fixture v1 (`ids-v1.json`, terkunci di `tests/ids.test.ts`):** `l1-greet:화이팅` (→ `파이팅`), `l2-transport:여권` (pindah dek), `l4-media:조회수` (→ `조회 수`), `l4-verb:미치다 (영향을)` (→ `영향을 미치다`), `ag-concert:사전녹화` (→ `사전 녹화`), `l5-politics:공공기관` (vs `l4-civil:공공 기관`). *(Catatan: `ag-industry:팬미팅` sudah baku; duplikat non-baku ada di `l5-stage:팬 미팅` yang bukan v1.)*
+  - **Pasca-v1 (tidak di `ids-v1.json`, tetap memengaruhi progres live jika sudah dipelajari):** `l6-startup:락인 효과` (→ `록인 효과`), `l5-justice:묻지마 범죄` (→ `묻지 마 범죄`), `l4-proverb:말 한마디로 천 냥 빚을 갚는다` (→ `말 한마디에 천 냥 빚도 갚는다`), duplikat spasi (`l4-sportbiz:국가 대표`, `l4-broadcast:기자 회견`, `l5-stage:팬 미팅`, `l5-stage:사전 녹화`, `l4-civil:공공 기관`, `l5-foodsecurity:유통 기한`), serta pindah dek (`l1-adj2:늙다`, `l2-household:컵라면`, `l1-place2:출입국관리사무소`, `l3-honorific:대하다`/`상대하다`, `l4-comm2:털어내다`, dan butir G #53/#54/#57/#58).
+  - **Keputusan:** buat peta migrasi ID (`CARD_ID_MIGRATIONS`) di `mergeState` + perbarui `ids.test.ts`, atau biarkan ID lama tetap beku (cukup catatan di arti).
