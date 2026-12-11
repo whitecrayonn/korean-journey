@@ -282,7 +282,7 @@ export const detail: Record<string, GrammarDetail> = {
   "3:-았/었던": {
     form: [
       "Batang + -았/었던 + kata benda: 갔던 곳, 먹었던 음식",
-      "Kejadian lampau yang sudah selesai, sering sekali terjadi atau sudah tidak berlaku sekarang",
+      "Kejadian lampau yang sudah selesai; sering berupa kejadian satu kali, atau keadaan yang sekarang sudah tidak berlaku",
       "Kata sifat: -았/었던 (keadaan dulu yang sudah berubah: 조용했던 동네)",
     ],
     examples: [
@@ -590,7 +590,7 @@ export const detail: Record<string, GrammarDetail> = {
     ],
     mistakes: [
       ["아프는 척했어요.", "아픈 척했어요.", "Kata sifat memakai -(으)ㄴ 척하다."],
-      ["어제 못 보는 척했어요. (maksud: pura-pura tidak melihat kejadian tadi)", "어제 못 본 척했어요.", "Pura-pura atas kejadian yang sudah terjadi memakai -(으)ㄴ 척."],
+      ["어제 못 보는 척했어요. (maksud: pura-pura tidak melihat kejadian kemarin)", "어제 못 본 척했어요.", "Pura-pura atas kejadian yang sudah terjadi memakai -(으)ㄴ 척."],
     ],
     topik: "Bacaan narasi dan listening TOPIK II tentang sikap tokoh.",
     drills: [
@@ -830,7 +830,7 @@ export const detail: Record<string, GrammarDetail> = {
       ["오늘은 일찍 가야 해요. 동생 {생일이거든요}.", "Hari ini saya harus pulang cepat. Soalnya adik saya ulang tahun."],
       ["저 이 노래 정말 좋아해요. 제 최애 {곡이거든요}.", "Saya suka sekali lagu ini. Soalnya ini lagu favorit saya."],
       ["어제 잠을 못 잤어요. 옆집이 {시끄러웠거든요}.", "Semalam saya tidak bisa tidur. Soalnya tetangga berisik."],
-      ["제가 요즘 한국어를 {배우거든요}. 그래서 드라마를 자막 없이 보고 싶어요.", "Saya kan sedang belajar bahasa Korea. Jadi ingin nonton drama tanpa subtitle."],
+      ["제가 요즘 한국어를 {배우고 있거든요}. 그래서 드라마를 자막 없이 보고 싶어요.", "Soalnya akhir-akhir ini saya sedang belajar bahasa Korea. Makanya saya ingin nonton drama tanpa subtitle."],
     ],
     compare: [
       ["-잖아요", "-잖아요 = lawan bicara sudah tahu; -거든요 = lawan bicara belum tahu."],
@@ -891,7 +891,7 @@ export const detail: Record<string, GrammarDetail> = {
       ["-(으)ㄴ/는지", "-는지 untuk sekarang/lampau; -(으)ㄹ지 untuk dugaan ke depan."],
     ],
     mistakes: [
-      ["제가 잘 하는지 모르겠어요. (maksud: nanti)", "제가 잘할 수 있을지 모르겠어요.", "Untuk hal yang akan datang pakai -(으)ㄹ지."],
+      ["제가 잘하는지 모르겠어요. (maksud: nanti)", "제가 잘할 수 있을지 모르겠어요.", "Untuk hal yang akan datang pakai -(으)ㄹ지."],
       ["받을까 모르겠어요.", "받을지 모르겠어요.", "Bentuknya -(으)ㄹ지 모르겠다."],
     ],
     topik: "Dialog listening TOPIK II (kekhawatiran pembicara) dan wawancara.",
@@ -991,7 +991,7 @@ export const detail: Record<string, GrammarDetail> = {
       "Biasanya lampau: -고 말았어요",
     ],
     examples: [
-      ["조심했는데 컵을 {깨뜨리고 말았어요}.", "Sudah hati-hati, tapi akhirnya gelasnya pecah juga."],
+      ["조심했는데 컵을 {깨뜨리고 말았어요}.", "Sudah hati-hati, tapi akhirnya saya memecahkan gelasnya juga."],
       ["너무 감동해서 무대에서 {울고 말았어요}.", "Saking terharu, akhirnya dia menangis di panggung."],
       ["다이어트를 하다가 결국 라면을 {먹고 말았어요}.", "Sedang diet, tapi akhirnya makan ramyeon juga."],
       ["이번에는 꼭 {합격하고 말겠어요}.", "Kali ini saya pasti akan lulus."],
@@ -1266,7 +1266,7 @@ export const detail: Record<string, GrammarDetail> = {
       ["-(으)ㄴ/는 것 같다", "-는 것 같다 = dugaan umum; -아/어 보이다 khusus dari penampilan."],
     ],
     mistakes: [
-      ["피곤하게 보여요.", "피곤해 보여요.", "Bentuk baku -아/어 보이다."],
+      ["피곤한 보여요.", "피곤해 보여요.", "Kata sifat + -아/어 보이다, bukan bentuk penjelas -(으)ㄴ."],
       ["학생 보여요.", "학생처럼 보여요.", "Kata benda memakai 처럼 보이다."],
     ],
     topik: "Listening TOPIK II (komentar tentang penampilan atau suasana hati).",
@@ -1338,7 +1338,7 @@ export const detail: Record<string, GrammarDetail> = {
       "-이-: 먹다 → 먹이다, 보다 → 보이다 (memperlihatkan), 죽다 → 죽이다",
       "-히-: 입다 → 입히다, 앉다 → 앉히다, 읽다 → 읽히다; -리-: 울다 → 울리다, 알다 → 알리다",
       "-기-: 웃다 → 웃기다, 씻다 → 씻기다; -우-: 자다 → 재우다, 깨다 → 깨우다, 타다 → 태우다",
-      "-구/추-: 돋다 → 돋구다, 낮다 → 낮추다, 맞다 → 맞추다",
+      "-구/추-: 솟다 → 솟구다, 달다 → 달구다, 낮다 → 낮추다, 맞다 → 맞추다",
     ],
     examples: [
       ["엄마가 아기를 {재웠어요}.", "Ibu menidurkan bayinya."],
@@ -1682,7 +1682,7 @@ export const detail: Record<string, GrammarDetail> = {
     ],
     examples: [
       ["바쁘면 {문자라도} 보내 주세요.", "Kalau sibuk, setidaknya kirim pesan."],
-      ["배고프면 {빵이라도} 먹을래요?", "Kalau lapar, mau makan roti setidaknya?"],
+      ["배고프면 {빵이라도} 먹을래요?", "Kalau lapar, mau makan roti dulu (seadanya)?"],
       ["궁금한 게 있으면 {언제라도} 연락하세요.", "Kalau ada yang ingin ditanyakan, hubungi kapan pun."],
       ["콘서트에 못 가면 {온라인으로라도} 볼 거예요.", "Kalau tidak bisa ke konser, setidaknya saya akan menonton online."],
     ],

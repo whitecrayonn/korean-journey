@@ -145,7 +145,7 @@ export const detail: Record<string, GrammarDetail> = {
       ["{노력한 만큼} 실력이 늘 거예요.", "Kemampuanmu akan meningkat sebanding dengan usahamu."],
       ["{먹고 싶은 만큼} 드세요.", "Silakan makan sebanyak yang kamu mau."],
       ["이번 공연은 {중요한 만큼} 철저히 준비해야 해요.", "Karena konser kali ini penting, harus disiapkan dengan matang."],
-      ["팬들이 {기다려 준 만큼} 좋은 음악으로 보답하겠습니다.", "Kami akan membalas penantian fans dengan musik yang bagus."],
+      ["팬들이 {기다려 준 만큼} 좋은 음악으로 보답하겠습니다.", "Sebanding dengan lamanya fans menunggu, kami akan membalasnya dengan musik yang bagus."],
     ],
     compare: [
       ["만큼", "만큼 setelah kata benda (menempel) = se-; -는 만큼 setelah kata kerja/sifat (berspasi)."],
@@ -273,7 +273,7 @@ export const detail: Record<string, GrammarDetail> = {
     examples: [
       ["지금 {가 봤자} 표가 없을 거예요.", "Percuma pergi sekarang, tiketnya pasti sudah habis."],
       ["그 사람한테 {말해 봤자} 듣지 않을 거예요.", "Percuma bicara ke orang itu, dia tidak akan mendengar."],
-      ["아무리 {서둘러 봤자} 시간 안에 못 끝내요.", "Sekeras apa pun buru-buru, tetap tidak selesai tepat waktu."],
+      ["아무리 {서둘러 봤자} 시간 안에 못 끝내요.", "Seterburu-buru apa pun, tetap tidak akan selesai tepat waktu."],
       ["{후회해 봤자} 소용없어요.", "Percuma menyesal."],
     ],
     compare: [
@@ -919,7 +919,7 @@ export const detail: Record<string, GrammarDetail> = {
       ["아이가 하루 종일 {울어 댔어요}.", "Anak itu menangis terus seharian."],
       ["스트레스 받으면 과자를 {먹어 대요}.", "Kalau stres, saya terus-terusan makan camilan."],
       ["옆 사람이 계속 {떠들어 대서} 집중을 못 했어요.", "Orang di sebelah terus mengoceh, jadi saya tidak bisa konsentrasi."],
-      ["기자들이 질문을 {퍼부어 댔다}.", "Para wartawan terus menghujani pertanyaan."],
+      ["기자들이 질문을 {퍼부어 댔다}.", "Para wartawan terus menghujaninya dengan pertanyaan."],
     ],
     compare: [
       ["-곤 하다", "-곤 하다 = kebiasaan netral; -아/어 대다 = terus-menerus dan berlebihan saat itu."],
@@ -938,13 +938,13 @@ export const detail: Record<string, GrammarDetail> = {
     form: [
       "Bentuk -아/어 + 내다: 버텨 내다, 이겨 내다, 찾아내다",
       "Arti: berhasil (menyelesaikan sesuatu yang sulit sampai tuntas)",
-      "Beberapa sudah jadi satu kata: 찾아내다, 알아내다, 만들어 내다",
+      "Beberapa sudah jadi satu kata dan ditulis rapat: 찾아내다, 알아내다, 밝혀내다, 해내다. Yang lain ditulis berspasi, mis. 만들어 내다",
     ],
     examples: [
       ["힘든 연습생 생활을 끝까지 {버텨 냈어요}.", "Saya berhasil bertahan sampai akhir dalam masa trainee yang berat."],
       ["병을 {이겨 내고} 다시 무대에 섰어요.", "Dia berhasil melawan penyakitnya dan kembali ke panggung."],
       ["드디어 문제의 원인을 {찾아냈어요}.", "Akhirnya kami berhasil menemukan penyebab masalahnya."],
-      ["혼자서 그 많은 일을 다 {해 냈어요}.", "Dia berhasil menyelesaikan pekerjaan sebanyak itu sendirian."],
+      ["혼자서 그 많은 일을 다 {해냈어요}.", "Dia berhasil menyelesaikan pekerjaan sebanyak itu sendirian."],
     ],
     compare: [
       ["-아/어 버리다", "-아/어 버리다 = tuntas/terlanjur (bisa disesali); -아/어 내다 = berhasil menyelesaikan yang sulit (bangga)."],
@@ -1126,7 +1126,7 @@ export const detail: Record<string, GrammarDetail> = {
     examples: [
       ["너무 바빠서 밥 먹을 {시간조차} 없어요.", "Saking sibuknya, bahkan waktu makan pun tidak ada."],
       ["그 사람 {이름조차} 기억이 안 나요.", "Bahkan nama orang itu pun saya tidak ingat."],
-      ["긴장해서 {인사조차} 제대로 못 했어요.", "Saking gugup, bahkan memberi salam pun tidak benar."],
+      ["긴장해서 {인사조차} 제대로 못 했어요.", "Saking gugupnya, menyapa dengan benar pun saya tidak bisa."],
       ["처음에는 한글{조차} 읽을 줄 몰랐어요.", "Awalnya bahkan Hangul pun saya tidak bisa baca."],
     ],
     compare: [
@@ -1177,7 +1177,7 @@ export const detail: Record<string, GrammarDetail> = {
     ],
     examples: [
       ["{이 노래야말로} 그 그룹의 대표곡이에요.", "Justru lagu inilah lagu andalan grup itu."],
-      ["{건강이야말로} 가장 중요한 재산이다.", "Kesehatan adalah harta yang paling berharga."],
+      ["{건강이야말로} 가장 중요한 재산이다.", "Kesehatan itulah harta yang paling berharga."],
       ["감사합니다. — {저야말로} 감사합니다.", "Terima kasih. — Justru saya yang berterima kasih."],
       ["{꾸준함이야말로} 성공의 비결이에요.", "Konsistensi itulah rahasia sukses."],
     ],
