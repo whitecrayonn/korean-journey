@@ -235,7 +235,7 @@ export const detail: Record<string, GrammarDetail> = {
       ["그 식당 음식이 정말 {맛있더라고요}.", "Makanan di restoran itu ternyata enak sekali."],
       ["직접 보니까 무대가 {크더라고요}.", "Setelah melihat langsung, panggungnya ternyata besar."],
       ["가 보니까 벌써 {끝났더라고요}.", "Pas saya ke sana, ternyata sudah selesai."],
-      ["새로 온 팀장님이 {친절하시더라고요}.", "Manajer tim yang baru ternyata baik sekali."],
+      ["새로 온 팀장님이 {친절하시더라고요}.", "Ketua tim yang baru ternyata baik sekali."],
     ],
     compare: [
       ["-네요", "-네요 = baru sadar saat ini juga; -더라고요 = menceritakan kembali apa yang dialami sebelumnya."],
@@ -256,13 +256,13 @@ export const detail: Record<string, GrammarDetail> = {
     form: [
       "Batang + -던 + kata benda: 가던 카페, 먹던 빵",
       "Kejadian lampau yang berulang (dulu sering …) atau belum selesai (tadi sedang …)",
-      "Kata sifat + -던: keadaan di masa lalu (작던 동생이 = adik yang dulu kecil)",
+      "Kata sifat + -던: keadaan di masa lalu (어리던 동생이 = adik yang dulu kecil)",
     ],
     examples: [
       ["이건 제가 {먹던} 빵이에요.", "Ini roti yang tadi sedang saya makan (belum habis)."],
       ["어릴 때 {살던} 동네에 가 봤어요.", "Saya pergi ke lingkungan tempat dulu saya tinggal."],
       ["연습생 때 {부르던} 노래를 다시 불렀어요.", "Saya menyanyikan lagi lagu yang dulu sering saya nyanyikan saat trainee."],
-      ["{작던} 동생이 이제 대학생이 됐어요.", "Adik yang dulu kecil sekarang sudah jadi mahasiswa."],
+      ["{어리던} 동생이 이제 대학생이 됐어요.", "Adik yang dulu kecil sekarang sudah jadi mahasiswa."],
     ],
     compare: [
       ["-았/었던", "-던 = berulang atau belum selesai; -았/었던 = sudah selesai, sekali terjadi."],
@@ -417,7 +417,7 @@ export const detail: Record<string, GrammarDetail> = {
       "Kata kerja sekarang + -는 반면에; lampau + -(으)ㄴ 반면에",
       "Kata sifat + -(으)ㄴ 반면에 (싼 반면에); 있다/없다 + -는 반면에",
       "Kata benda + 인 반면에",
-      "에 boleh dilesapkan: -는 반면. Dua sisi yang berlawanan dari satu hal",
+      "에 boleh dilesapkan: -는 반면. Dua sisi yang berlawanan dari satu hal, atau dua hal yang dikontraskan",
     ],
     examples: [
       ["이 휴대폰은 {가벼운 반면에} 배터리가 빨리 닳아요.", "Ponsel ini ringan, sebaliknya baterainya cepat habis."],
@@ -602,7 +602,7 @@ export const detail: Record<string, GrammarDetail> = {
   "3:-(으)ㄹ 뻔하다": {
     form: [
       "Batang tanpa batchim atau berbatchim ㄹ + -ㄹ 뻔하다; berbatchim lain + -을 뻔하다",
-      "Selalu dalam bentuk lampau: -(으)ㄹ 뻔했어요",
+      "Hampir selalu lampau: -(으)ㄹ 뻔했어요; sebelum kata benda: -(으)ㄹ 뻔한 (죽을 뻔한 경험)",
       "Arti: hampir saja … (tetapi akhirnya tidak terjadi)",
       "Sering dengan 하마터면 (hampir saja): 하마터면 늦을 뻔했어요",
     ],
@@ -719,7 +719,7 @@ export const detail: Record<string, GrammarDetail> = {
     examples: [
       ["동료가 같이 커피를 {마시자고 했어요}.", "Rekan kerja mengajak minum kopi bersama."],
       ["친구가 주말에 콘서트에 {가자고 했어요}.", "Teman mengajak pergi ke konser akhir pekan."],
-      ["팀장님이 오늘은 일찍 {퇴근하자고 하셨어요}.", "Manajer tim mengajak pulang lebih awal hari ini."],
+      ["팀장님이 오늘은 일찍 {퇴근하자고 하셨어요}.", "Ketua tim mengajak pulang lebih awal hari ini."],
       ["멤버들이 서로 {싸우지 말자고 약속했어요}.", "Para member berjanji untuk tidak bertengkar."],
     ],
     compare: [
@@ -1067,10 +1067,11 @@ export const detail: Record<string, GrammarDetail> = {
       "Kata benda (kegiatan) + 중이다: 회의 중이에요, 통화 중이에요",
       "Arti: sedang dalam proses",
       "Lebih formal dan lebih menekankan 'sedang berlangsung' daripada -고 있다",
+      "Untuk kata benda kegiatan, 회의 중이에요 lebih ringkas daripada 회의하는 중이에요 (keduanya benar)",
     ],
     examples: [
       ["지금 이사를 {준비하는 중이에요}.", "Sekarang saya sedang menyiapkan pindahan."],
-      ["팀장님은 지금 {회의 중이세요}.", "Manajer tim sedang rapat sekarang."],
+      ["팀장님은 지금 {회의 중이세요}.", "Ketua tim sedang rapat sekarang."],
       ["새 노래를 {녹음하는 중이에요}.", "Kami sedang merekam lagu baru."],
       ["{통화 중이라서} 나중에 다시 전화할게요.", "Saya sedang menelepon, jadi nanti saya telepon balik."],
     ],
@@ -1079,7 +1080,7 @@ export const detail: Record<string, GrammarDetail> = {
     ],
     mistakes: [
       ["지금 공부한 중이에요.", "지금 공부하는 중이에요.", "Bentuknya -는 중이다."],
-      ["회의하는 중이에요. (lebih kaku di pesan singkat)", "회의 중이에요.", "Untuk kata benda kegiatan, cukup benda + 중이다."],
+      ["회의 중예요.", "회의 중이에요.", "Setelah batchim: 이에요."],
     ],
     topik: "Listening TOPIK II (telepon, kantor) dan pesan singkat kerja.",
     drills: [
@@ -1119,7 +1120,7 @@ export const detail: Record<string, GrammarDetail> = {
       "Batang + -다가: 걷다가, 공부하다가",
       "Arti: sedang melakukan A, lalu (terhenti/beralih) ke B",
       "Subjek kedua bagian kalimat sama",
-      "Juga: A sambil berjalan lalu terjadi B (길을 걷다가 친구를 만났어요)",
+      "Juga: saat A sedang berlangsung, terjadi B tanpa direncanakan (길을 걷다가 친구를 만났어요)",
     ],
     examples: [
       ["{공부하다가} 잠이 들었어요.", "Sedang belajar, lalu tertidur."],
@@ -1212,7 +1213,7 @@ export const detail: Record<string, GrammarDetail> = {
     ],
     mistakes: [
       ["저는 배가 고픈가 봐요.", "저는 배가 고픈 것 같아요.", "-나 보다 tidak dipakai untuk keadaan diri sendiri."],
-      ["바쁘나 봐요.", "바쁜가 봐요.", "Kata sifat memakai -(으)ㄴ가 보다."],
+      ["바쁘나 봐요.", "바쁜가 봐요.", "Untuk tulisan/TOPIK, kata sifat memakai -(으)ㄴ가 보다 (-나 보다 kadang terdengar dalam lisan)."],
     ],
     topik: "Listening TOPIK II: dugaan pembicara dari apa yang dilihat.",
     drills: [
@@ -1287,7 +1288,7 @@ export const detail: Record<string, GrammarDetail> = {
       ["엄마가 동생에게 방을 {청소하게 했어요}.", "Ibu menyuruh adik membersihkan kamar."],
       ["그 노래는 사람들을 {행복하게 해요}.", "Lagu itu membuat orang bahagia."],
       ["의사가 저에게 술을 {마시지 못하게 했어요}.", "Dokter tidak membolehkan saya minum alkohol."],
-      ["팀장님이 신입 사원에게 발표를 {하게 하셨어요}.", "Manajer tim menyuruh karyawan baru presentasi."],
+      ["팀장님이 신입 사원에게 발표를 {하게 하셨어요}.", "Ketua tim menyuruh karyawan baru presentasi."],
     ],
     compare: [
       ["Kalimat kausatif (-이/히/리/기/우/구/추-)", "Kausatif leksikal (먹이다) biasanya tindakan langsung; -게 하다 menyuruh/membiarkan orang melakukannya sendiri."],
@@ -1298,7 +1299,7 @@ export const detail: Record<string, GrammarDetail> = {
     ],
     topik: "Bacaan TOPIK II tentang aturan dan pengaruh (… 하게 하다), juga esai.",
     drills: [
-      ["부모님이 저를 늦게까지 밖에 못 ___. (있다)", "있게 하셨어요", ["있어 하셨어요", "있기 하셨어요", "있는게 하셨어요"], "Batang + 게 하다."],
+      ["부모님이 제가 늦게까지 밖에 ___. (있다, larangan)", "있지 못하게 하셨어요", ["있어 못하게 하셨어요", "있기 못하게 하셨어요", "있는지 못하게 하셨어요"], "Larangan → -지 못하게 하다."],
       ["그 영화는 저를 ___. (울다)", "울게 했어요", ["울어 했어요", "울기 했어요", "운게 했어요"], "Batang + 게 했어요."],
     ],
   },
@@ -1496,7 +1497,7 @@ export const detail: Record<string, GrammarDetail> = {
   "3:-(으)ㄹ 걸 그랬다": {
     form: [
       "Batang tanpa batchim atau berbatchim ㄹ + -ㄹ 걸 그랬다; berbatchim lain + -을 걸 그랬다",
-      "Negatif: -지 말 걸 그랬다 (seharusnya tidak …)",
+      "Negatif: -지 말 걸 그랬다 lebih dianjurkan (안 … 걸 그랬다 juga sah dan umum dalam lisan)",
       "Ditulis berspasi (걸 = 것을); versi singkat lisan: -(으)ㄹ걸 (더 일찍 올걸)",
       "Arti: seharusnya (saya) … (menyesal)",
     ],
@@ -1510,7 +1511,7 @@ export const detail: Record<string, GrammarDetail> = {
       ["-(으)ㄹ걸요", "-(으)ㄹ걸요 (menempel, intonasi naik) = dugaan; -(으)ㄹ 걸 그랬다 = penyesalan."],
     ],
     mistakes: [
-      ["안 먹을 걸 그랬어요.", "먹지 말 걸 그랬어요.", "Penyesalan negatif memakai -지 말 걸 그랬다."],
+      ["먹는 걸 그랬어요.", "먹을 걸 그랬어요.", "Penyesalan memakai bentuk -(으)ㄹ 걸 그랬다, bukan -는."],
       ["공부할걸 그랬어요.", "공부할 걸 그랬어요.", "Dalam pola lengkap, 걸 ditulis terpisah."],
     ],
     topik: "Dialog listening TOPIK II: penyesalan pembicara.",
@@ -1664,11 +1665,11 @@ export const detail: Record<string, GrammarDetail> = {
       ["만큼", "만큼 = se-; 마다 = setiap."],
     ],
     mistakes: [
-      ["매 주말마다 쉬어요.", "주말마다 쉬어요. / 매주 주말에 쉬어요.", "매 dan 마다 sama-sama 'setiap'; cukup salah satu."],
+      ["매 주말마다 쉬어요.", "주말마다 쉬어요. / 매주 주말에 쉬어요.", "매 dan 마다 sama-sama 'setiap'; gabungannya berlebihan (겹말), hindari di tulisan/TOPIK."],
     ],
     topik: "Bacaan TOPIK (kebiasaan, jadwal) dan listening.",
     drills: [
-      ["저는 ___ 운동을 해요. (토요일)", "토요일마다", ["토요일에마다요", "매 토요일마다", "토요일 마다서"], "Kata benda + 마다."],
+      ["저는 ___ 운동을 해요. (토요일)", "토요일마다", ["토요일에마다요", "토요일을마다", "토요일 마다서"], "Kata benda + 마다."],
       ["나라___ 인사하는 방법이 달라요.", "마다", ["마다에", "을 마다", "에마다요"], "'Setiap negara' → 나라마다."],
     ],
   },

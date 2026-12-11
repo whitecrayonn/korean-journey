@@ -33,7 +33,7 @@ export const detail: Record<string, GrammarDetail> = {
     form: [
       "Batang + -기 마련이다: 실수하기 마련이다, 힘들기 마련이다",
       "Arti: sudah pasti / wajar terjadi (hukum umum, bukan kasus khusus)",
-      "Lisan: -게 마련이다 juga dipakai",
+      "Variasi yang sama baku: -게 마련이다 (실수하게 마련이다)",
     ],
     examples: [
       ["처음에는 누구나 {긴장하기 마련이에요}.", "Di awal siapa pun pasti gugup."],
@@ -234,7 +234,7 @@ export const detail: Record<string, GrammarDetail> = {
     topik: "Presentasi dan email kerja formal; bacaan TOPIK II.",
     drills: [
       ["___ 저희 회사는 해외 진출을 준비하고 있습니다. (알다, hormat)", "아시다시피", ["알으시다시피", "알시다시피", "아시드시피"], "알다 → 아시다시피."],
-      ["___ 이 그래프는 매년 증가하고 있습니다. (보다, hormat)", "보시다시피", ["보으시다시피", "보셨다싶이", "봐시다시피"], "보다 → 보시다시피."],
+      ["___ 이용자 수가 매년 증가하고 있습니다. (보다, hormat)", "보시다시피", ["보으시다시피", "보셨다싶이", "봐시다시피"], "보다 → 보시다시피."],
     ],
   },
 
@@ -377,7 +377,7 @@ export const detail: Record<string, GrammarDetail> = {
       "Kalimat kedua biasanya hasil atau penemuan yang sudah terjadi",
     ],
     examples: [
-      ["한국 드라마를 계속 {보다 보니까} 듣기가 좋아졌어요.", "Karena terus menonton drama Korea, listening saya jadi bagus."],
+      ["한국 드라마를 계속 {보다 보니까} 듣기 실력이 늘었어요.", "Karena terus menonton drama Korea, listening saya jadi bagus."],
       ["같이 {일하다 보니} 친해졌어요.", "Karena terus bekerja bersama, kami jadi akrab."],
       ["이야기를 {하다 보니까} 시간이 이렇게 됐네요.", "Keasyikan mengobrol, tidak terasa sudah jam segini."],
       ["매일 {먹다 보니} 이 맛에 익숙해졌어요.", "Karena makan setiap hari, saya jadi terbiasa dengan rasanya."],
@@ -431,7 +431,7 @@ export const detail: Record<string, GrammarDetail> = {
       ["전화를 {끊고 보니} 중요한 걸 안 물어봤어요.", "Setelah menutup telepon, baru sadar belum menanyakan hal penting."],
       ["이야기를 {듣고 보니} 제가 잘못했네요.", "Setelah mendengar ceritanya, ternyata saya yang salah."],
       ["{알고 보니} 그 사람이 제 학교 선배였어요.", "Ternyata orang itu senior saya di sekolah."],
-      ["집에 {오고 보니} 지갑이 없었어요.", "Setelah sampai di rumah, baru sadar dompet tidak ada."],
+      ["택시에서 {내리고 보니} 휴대폰을 두고 내렸더라고요.", "Setelah turun dari taksi, baru sadar ponsel saya tertinggal."],
     ],
     compare: [
       ["-았/었더니", "-았/었더니 = hasil dari tindakan; -고 보니 = kesadaran baru setelah tindakan selesai."],
@@ -865,7 +865,7 @@ export const detail: Record<string, GrammarDetail> = {
       "Sering: -(으)ㄹ 법도 하다",
     ],
     examples: [
-      ["그렇게 무리하면 {아플 법도 해요}.", "Wajar sakit kalau memaksakan diri begitu."],
+      ["그렇게 무리했으니 {아플 법도 해요}.", "Memaksakan diri begitu, wajar saja kalau sakit."],
       ["그 정도 실력이면 {합격할 법한데} 왜 떨어졌을까요?", "Dengan kemampuan sebagus itu wajarnya lulus, kenapa gagal ya?"],
       ["오래 기다렸으니 {화가 날 법하죠}.", "Sudah menunggu lama, wajar kalau marah."],
       ["어디선가 {들어 봤을 법한} 멜로디예요.", "Melodi yang sepertinya pernah didengar di suatu tempat."],
@@ -878,7 +878,7 @@ export const detail: Record<string, GrammarDetail> = {
     ],
     topik: "Bacaan dan soal tata bahasa TOPIK II.",
     drills: [
-      ["매일 야근하면 ___. (지치다)", "지칠 법도 해요", ["지친 법도 해요", "지치을 법도 해요", "지칠 법두 해요"], "Tanpa batchim + ㄹ 법도 해요."],
+      ["매일 야근하니 ___. (지치다)", "지칠 법도 해요", ["지친 법도 해요", "지치을 법도 해요", "지칠 법두 해요"], "Tanpa batchim + ㄹ 법도 해요."],
       ["그렇게 연습했으니 상을 ___. (받다)", "받을 법해요", ["받는 법해요", "받ㄹ 법해요", "받을 법하아요"], "Berbatchim + 을 법해요."],
     ],
   },
@@ -905,7 +905,7 @@ export const detail: Record<string, GrammarDetail> = {
     topik: "Bacaan sastra dan esai TOPIK II (gaya -다).",
     drills: [
       ["하늘을 보니 곧 눈이 ___. (오다)", "올 듯하다", ["오을 듯하다", "올 듯하는다", "올 드타다"], "Dugaan masa depan → 올 듯하다."],
-      ["그 사람은 이미 사실을 ___. (알다, lampau)", "안 듯했다", ["앎 듯했다", "알는 듯했다", "안 듯해었다"], "알다 lampau → 안 듯했다 (ㄹ hilang)."],
+      ["그 사람은 이미 소식을 ___. (듣다, lampau)", "들은 듯했다", ["듣은 듯했다", "들는 듯했다", "들은 듯해었다"], "듣다 (tak beraturan ㄷ) lampau → 들은 듯했다."],
     ],
   },
 
@@ -1308,7 +1308,7 @@ export const detail: Record<string, GrammarDetail> = {
       ["그렇게 {사느니} 차라리 혼자 살겠어요.", "Daripada hidup begitu, lebih baik hidup sendiri."],
       ["여기서 한 시간 {기다리느니} 걸어가는 게 낫겠어요.", "Daripada menunggu satu jam di sini, lebih baik jalan kaki."],
       ["억지로 {먹느니} 차라리 굶을래요.", "Daripada makan dengan terpaksa, lebih baik tidak makan."],
-      ["후회{하느니} 지금 도전해 보세요.", "Daripada menyesal, coba tantang sekarang."],
+      ["나중에 후회{하느니} 차라리 지금 도전하는 게 나아요.", "Daripada menyesal nanti, lebih baik mencoba sekarang."],
     ],
     compare: [
       ["-(으)ㄹ 게 아니라", "-(으)ㄹ 게 아니라 = bukannya … (saran netral); -느니 = daripada … (yang jelek), lebih baik …"],
@@ -1359,7 +1359,7 @@ export const detail: Record<string, GrammarDetail> = {
     examples: [
       ["내일 비가 {온대요}.", "Katanya besok hujan."],
       ["민수 씨 동생이 {가수래요}.", "Katanya adik Minsu itu penyanyi."],
-      ["팀장님이 내일 일찍 {오래요}.", "Manajer tim menyuruh datang lebih awal besok."],
+      ["팀장님이 내일 일찍 {오래요}.", "Ketua tim menyuruh datang lebih awal besok."],
       ["친구가 주말에 같이 {놀재요}.", "Teman mengajak main bareng akhir pekan."],
     ],
     compare: [
@@ -1411,7 +1411,7 @@ export const detail: Record<string, GrammarDetail> = {
       "Kalimat kedua sering memakai 그만 dan bentuk lampau",
     ],
     examples: [
-      ["문자를 {보낸다는 것이} 다른 사람한테 보냈어요.", "Niatnya kirim pesan, malah terkirim ke orang lain."],
+      ["친구한테 문자를 {보낸다는 것이} 다른 사람한테 보냈어요.", "Niatnya kirim pesan ke teman, malah terkirim ke orang lain."],
       ["소금을 {넣는다는 게} 설탕을 넣었어요.", "Niatnya memasukkan garam, malah memasukkan gula."],
       ["일찍 {일어난다는 것이} 그만 늦잠을 잤어요.", "Niatnya bangun pagi, malah kesiangan."],
       ["칭찬을 {한다는 게} 실수로 기분을 상하게 했어요.", "Niatnya memuji, malah tidak sengaja menyinggung perasaannya."],
