@@ -87,7 +87,7 @@ export async function startRecording(): Promise<Recording> {
 /** Human-readable reason for a failed getUserMedia call. */
 export function micErrorText(e: unknown): string {
   const name = (e as { name?: string })?.name;
-  if (name === "NotAllowedError" || name === "SecurityError") return "Izin mikrofon ditolak. Izinkan mikrofon di pengaturan browser, atau pakai tombol 'Sudah saya ucapkan'.";
+  if (name === "NotAllowedError" || name === "SecurityError") return "Izin mikrofon ditolak. Izinkan mikrofon di pengaturan browser; latihan tetap bisa dilanjutkan tanpa rekaman.";
   if (name === "NotFoundError") return "Mikrofon tidak ditemukan di perangkat ini.";
   return (e as Error)?.message || "Mikrofon tidak bisa dipakai.";
 }

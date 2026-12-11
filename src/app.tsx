@@ -19,19 +19,20 @@ import { Topik } from "./views/Topik";
 import { Agency } from "./views/Agency";
 import { Resources } from "./views/Resources";
 import { SettingsView } from "./views/SettingsView";
+import { Speak } from "./views/Speak";
 
 export type ViewProps = { params: string[] };
 
 const NAV: [string, string, string][] = [
   ["home", "🏠", "Dashboard"], ["map", "🗺️", "Peta"], ["hangul", "🔤", "Hangul"], ["grammar", "🧩", "Grammar"],
   ["vocab", "📚", "Kosakata"], ["games", "🎮", "Arcade"], ["topik", "📝", "TOPIK"], ["agency", "🎤", "Agency"],
-  ["resources", "🔗", "Sumber"], ["settings", "⚙️", "Pengaturan"],
+  ["speak", "🎙️", "Bicara"], ["resources", "🔗", "Sumber"], ["settings", "⚙️", "Pengaturan"],
 ];
 const BOTTOM = ["home", "map", "vocab", "games", "topik"];
 
 const VIEWS: Record<string, ComponentType<ViewProps>> = {
   home: Home, map: MapView, hangul: Hangul, grammar: GrammarView, vocab: Vocab, boss: Boss,
-  games: Games, topik: Topik, agency: Agency, resources: Resources, settings: SettingsView,
+  games: Games, topik: Topik, agency: Agency, speak: Speak, resources: Resources, settings: SettingsView,
 };
 
 const readHash = () => location.hash.replace(/^#\/?/, "") || "home";

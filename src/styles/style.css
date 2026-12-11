@@ -299,3 +299,14 @@ button.deck { font: inherit; color: inherit; text-align: left; width: 100%; }
 .bad-mark { color: var(--bad); font-weight: 900; }
 .good-mark { color: var(--good); font-weight: 900; }
 .modal:has(.gdetail) { max-width: 680px; max-height: 88vh; overflow-y: auto; }
+
+/* Speaking practice (Fase D) */
+.shadow-line { font-size: 22px; font-weight: 700; line-height: 1.6; margin-top: 8px; }
+.rec-audio { width: 100%; max-width: 420px; height: 40px; }
+.btn.rec-on { background: var(--bad); color: #fff; }
+.rec-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--bad); margin-right: 6px; vertical-align: middle; animation: rec-blink 1s steps(2) infinite; }
+.btn.rec-on .rec-dot { background: #fff; }
+@keyframes rec-blink { 50% { opacity: .25; } }
+.interview-clock { font-size: 44px; font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.interview-clock.low { color: var(--bad); }
+@media (prefers-reduced-motion: reduce) { .rec-dot { animation: none; } }
