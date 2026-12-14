@@ -67,7 +67,7 @@ function Onboarding() {
   const start = () => {
     Object.assign(S().settings, { name: name.trim(), mode, targetLevel: lvl, onboarded: true });
     commit(); closeModal();
-    toast("화이팅! Mulai dari Hangul dulu ya 💪");
+    toast("파이팅! Mulai dari Hangul dulu ya 💪");
   };
   return (
     <>

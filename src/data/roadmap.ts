@@ -195,7 +195,7 @@ export const quotes: Quote[] = [
   ["티끌 모아 태산.", "Sedikit demi sedikit, lama-lama jadi bukit."],
   ["고생 끝에 낙이 온다.", "Setelah bersusah payah, datanglah kebahagiaan."],
   ["포기하지 마세요!", "Jangan menyerah!"],
-  ["오늘도 화이팅!", "Semangat hari ini juga!"],
+  ["오늘도 파이팅!", "Semangat hari ini juga!"],
   ["꿈은 이루어진다.", "Mimpi itu akan terwujud."],
   ["연습은 배신하지 않는다.", "Latihan tidak akan mengkhianati."]
 ];

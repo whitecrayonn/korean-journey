@@ -75,7 +75,7 @@ export function SettingsView() {
             : <div class="banner">Suara Korea belum terdeteksi di perangkat ini.<br />• <b>Windows:</b> Settings › Time & Language › Language › Add Korean (centang Speech).<br />• <b>Android:</b> Settings › Text-to-speech › Google › install Korean.<br />• <b>iPhone:</b> Settings › Accessibility › Spoken Content › Voices › Korean.<br />Lalu muat ulang halaman. Chrome & Edge biasanya sudah punya suara Korea online.</div>}
           <label class="lbl" for="sRate">Kecepatan: {s.rate}×</label>
           <input type="range" id="sRate" min="0.5" max="1.3" step="0.05" value={s.rate} style="width:100%" onInput={e => { S().settings.rate = +e.currentTarget.value; commit(); }} />
-          <button class="btn soft" style="margin-top:10px" onClick={() => speak("안녕하세요! 한국어 공부, 오늘도 화이팅!")}>▶︎ Tes suara</button>
+          <button class="btn soft" style="margin-top:10px" onClick={() => speak("안녕하세요! 한국어 공부, 오늘도 파이팅!")}>▶︎ Tes suara</button>
           <h2 style="margin-top:22px">💾 Data & backup</h2>
           <p class="small muted">Progres disimpan di browser ini. Untuk pindah laptop/PC/HP: ekspor di perangkat lama, impor di perangkat baru.</p>
           <div class="row">
