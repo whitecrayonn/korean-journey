@@ -83,6 +83,10 @@ export const CARD_ID_MIGRATIONS: Readonly<Record<string, string>> = {
   "l4-broadcast:기자 회견": "l3-news:기자회견",
   "l4-civil:공공 기관": "l5-politics:공공기관",
   "l5-foodsecurity:유통 기한": "l2-shop2:유통기한",
+  "l1-place2:출입국관리사무소": "l1-place2:출입국 관리 사무소",
+  "l1-place2:주민센터": "l1-place2:주민 센터",
+  "l4-civil:출입국 관리 사무소": "l1-place2:출입국 관리 사무소",
+  "l4-civil:주민 센터": "l1-place2:주민 센터",
   // Misplaced deck moves (part of speech / topic alignment)
   "l1-adj2:늙다": "l1-verb2:늙다",
   "l2-transport:여권": "l2-travel:여권",
