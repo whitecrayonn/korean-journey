@@ -21,6 +21,8 @@ import { Resources } from "./views/Resources";
 import { SettingsView } from "./views/SettingsView";
 import { Speak } from "./views/Speak";
 import { UpdateBanner } from "./ui/pwa";
+import { SyncSignIn } from "./components/SyncCard";
+import { syncConfigured } from "./core/sync";
 
 export type ViewProps = { params: string[] };
 
@@ -64,6 +66,7 @@ function Onboarding() {
   const [name, setName] = useState("");
   const [mode, setMode] = useState<"kilat" | "serius">("kilat");
   const [lvl, setLvl] = useState(5);
+  const [fromOther, setFromOther] = useState(false);
   const start = () => {
     Object.assign(S().settings, { name: name.trim(), mode, targetLevel: lvl, onboarded: true });
     commit(); closeModal();
@@ -85,6 +88,11 @@ function Onboarding() {
       </select>
       <p class="small muted">Bisa diubah kapan saja di Pengaturan. Progres tersimpan di browser ini (gunakan Ekspor backup untuk pindah perangkat).</p>
       <button class="btn grad block lg" onClick={start}>Mulai perjalanan 🚀</button>
+      {syncConfigured() && (fromOther
+        ? <div style="margin-top:16px"><h3 style="margin:0 0 4px">Lanjutkan dari perangkat lain</h3>
+            <p class="small muted" style="margin-top:0">Masuk dengan email yang kamu pakai untuk sync di perangkat lain. Profil dan progresmu akan langsung muncul di sini.</p>
+            <SyncSignIn onDone={() => { closeModal(); toast("Progres dari perangkat lain sudah masuk ✓"); }} /></div>
+        : <button class="btn ghost block" style="margin-top:10px" onClick={() => setFromOther(true)}>Sudah punya progres di perangkat lain? Masuk untuk sync</button>)}
     </>
   );
 }

@@ -2,6 +2,8 @@ import { useState } from "preact/hooks";
 import { today } from "../core/date";
 import { toast } from "../core/events";
 import { S, commit, exportState, importState, resetAll, useRev, type Settings } from "../core/state";
+import { forgetBase, signOut, syncNow } from "../core/sync";
+import { SyncCard } from "../components/SyncCard";
 import { koVoices, setVoice, speak } from "../core/tts";
 import { TopBar, go } from "../ui/bits";
 import { closeModal, openModal } from "../ui/overlay";
@@ -10,9 +12,9 @@ function ResetConfirm() {
   return (
     <>
       <h2>Reset semua progres?</h2>
-      <p class="muted">XP, kartu, grammar, badge, dan tulisan akan dihapus permanen dari browser ini. Ekspor backup dulu kalau ragu.</p>
+      <p class="muted">XP, kartu, grammar, badge, dan tulisan akan dihapus permanen dari browser ini. Ekspor backup dulu kalau ragu. Kalau sync aktif, perangkat ini juga keluar dari sync, jadi progres di perangkat lain tidak ikut terhapus.</p>
       <div class="row">
-        <button class="btn bad" onClick={() => { resetAll(); closeModal(); go("#/home"); }}>Ya, hapus semua</button>
+        <button class="btn bad" onClick={() => { signOut(); resetAll(); closeModal(); go("#/home"); }}>Ya, hapus semua</button>
         <button class="btn ghost" onClick={closeModal}>Batal</button>
       </div>
     </>
@@ -38,7 +40,7 @@ export function SettingsView() {
     if (!file) return;
     const rd = new FileReader();
     rd.onload = () => {
-      try { importState(String(rd.result)); toast("Backup dipulihkan ✓"); go("#/settings"); }
+      try { importState(String(rd.result)); forgetBase(); void syncNow(); toast("Backup dipulihkan ✓"); go("#/settings"); }
       catch (err) { toast(`Gagal: ${(err as Error).message}`); }
     };
     rd.readAsText(file);
@@ -77,13 +79,14 @@ export function SettingsView() {
           <input type="range" id="sRate" min="0.5" max="1.3" step="0.05" value={s.rate} style="width:100%" onInput={e => { S().settings.rate = +e.currentTarget.value; commit(); }} />
           <button class="btn soft" style="margin-top:10px" onClick={() => speak("안녕하세요! 한국어 공부, 오늘도 파이팅!")}>▶︎ Tes suara</button>
           <h2 style="margin-top:22px">💾 Data & backup</h2>
-          <p class="small muted">Progres disimpan di browser ini. Untuk pindah laptop/PC/HP: ekspor di perangkat lama, impor di perangkat baru.</p>
+          <p class="small muted">Progres disimpan di browser ini. Nyalakan sync di bawah supaya otomatis sama di laptop dan HP, atau pindahkan manual: ekspor di perangkat lama, impor di perangkat baru.</p>
           <div class="row">
             <button class="btn grad sm" onClick={exportBackup}>⬇️ Ekspor backup</button>
             <label class="btn soft sm" style="cursor:pointer">⬆️ Impor backup<input type="file" accept=".json,application/json" hidden onChange={e => importBackup(e.currentTarget.files?.[0])} /></label>
             <button class="btn bad sm" onClick={() => openModal(<ResetConfirm />)}>Reset semua</button>
           </div>
         </div>
+        <SyncCard />
       </div>
     </>
   );

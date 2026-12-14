@@ -8,6 +8,7 @@ import { initTTS } from "./core/tts";
 import { RankUp } from "./views/RankUp";
 import { fireConfetti, openModal, showToast } from "./ui/overlay";
 import { initPWA } from "./ui/pwa";
+import { startAutoSync } from "./core/sync";
 
 loadFrom(typeof localStorage !== "undefined" ? localStorage : null);
 
@@ -38,3 +39,4 @@ setInterval(() => {
 initTTS(() => { rev.value++; });
 render(<App />, document.getElementById("root")!);
 initPWA();
+startAutoSync();
