@@ -203,7 +203,7 @@ export const grammar: Record<number, GrammarRow[]> = {
 ["에 불과하다", "tidak lebih dari / hanya", "그건 소문{에 불과해요}.", "Itu hanyalah rumor."],
 ["을/를 비롯해(서)", "termasuk / mulai dari", "{한국을 비롯해서} 여러 나라에서 공연했어요.", "Tampil di banyak negara termasuk Korea."],
 ["-(으)ㄴ/는가 하면", "ada yang …, ada juga yang", "아침형 {인간이 있는가 하면} 저녁형 인간도 있다.", "Ada orang tipe pagi, ada juga tipe malam."],
-["-는 데 반해", "sebaliknya / sementara", "언니는 {외향적인 데 반해} 저는 내성적이에요.", "Kakak ekstrovert, sementara saya introvert."],
+["-는 데 반해", "sebaliknya / sementara (kata sifat: -(으)ㄴ 데 반해)", "언니는 {외향적인 데 반해} 저는 내성적이에요.", "Kakak ekstrovert, sementara saya introvert."],
 ["-아/어서 그런지", "mungkin karena", "어제 잠을 못 {자서 그런지} 머리가 아파요.", "Mungkin karena semalam tidak tidur, kepala saya pusing."],
 ["-(으)ㄹ 게 아니라", "bukannya … (sebaiknya)", "걱정만 {할 게 아니라} 방법을 찾아봅시다.", "Bukannya cuma khawatir, ayo cari solusinya."],
 ["-곤 하다", "sering (kebiasaan)", "어렸을 때 아버지와 {낚시하곤 했어요}.", "Waktu kecil saya sering memancing dengan ayah."],
