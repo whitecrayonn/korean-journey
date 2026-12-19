@@ -20,6 +20,8 @@ import { Agency } from "./views/Agency";
 import { Resources } from "./views/Resources";
 import { SettingsView } from "./views/SettingsView";
 import { Speak } from "./views/Speak";
+import { Today } from "./views/Today";
+import { GuideBar } from "./components/GuideBar";
 import { UpdateBanner } from "./ui/pwa";
 import { SyncSignIn } from "./components/SyncCard";
 import { syncConfigured } from "./core/sync";
@@ -27,14 +29,14 @@ import { syncConfigured } from "./core/sync";
 export type ViewProps = { params: string[] };
 
 const NAV: [string, string, string][] = [
-  ["home", "🏠", "Dashboard"], ["map", "🗺️", "Peta"], ["hangul", "🔤", "Hangul"], ["grammar", "🧩", "Grammar"],
+  ["home", "🏠", "Dashboard"], ["today", "📍", "Hari ini"], ["map", "🗺️", "Peta"], ["hangul", "🔤", "Hangul"], ["grammar", "🧩", "Grammar"],
   ["vocab", "📚", "Kosakata"], ["games", "🎮", "Arcade"], ["topik", "📝", "TOPIK"], ["agency", "🎤", "Agency"],
   ["speak", "🎙️", "Bicara"], ["resources", "🔗", "Sumber"], ["settings", "⚙️", "Pengaturan"],
 ];
-const BOTTOM = ["home", "map", "vocab", "games", "topik"];
+const BOTTOM = ["home", "today", "map", "vocab", "topik"];
 
 const VIEWS: Record<string, ComponentType<ViewProps>> = {
-  home: Home, map: MapView, hangul: Hangul, grammar: GrammarView, vocab: Vocab, boss: Boss,
+  home: Home, today: Today, map: MapView, hangul: Hangul, grammar: GrammarView, vocab: Vocab, boss: Boss,
   games: Games, topik: Topik, agency: Agency, speak: Speak, resources: Resources, settings: SettingsView,
 };
 
@@ -70,7 +72,8 @@ function Onboarding() {
   const start = () => {
     Object.assign(S().settings, { name: name.trim(), mode, targetLevel: lvl, onboarded: true });
     commit(); closeModal();
-    toast("파이팅! Mulai dari Hangul dulu ya 💪");
+    location.hash = "#/today";
+    toast("파이팅! Ikuti Panduan hari ini, langkah demi langkah 💪");
   };
   return (
     <>
@@ -129,6 +132,7 @@ export function App() {
           <SideRank />
         </aside>
         <main class="main" id="view">
+          <GuideBar view={name} />
           <ErrorBoundary key={hash.value}><View params={parts.slice(1)} /></ErrorBoundary>
         </main>
       </div>

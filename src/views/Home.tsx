@@ -2,7 +2,9 @@ import { levelInfo } from "../data/grammar";
 import { badges, quotes } from "../data/roadmap";
 import { DAY, dkey, today } from "../core/date";
 import { dayStat, learnedCount, questBonusXP, questList, rank, streakAlive } from "../core/gamify";
-import { currentLevel, eta, minutesOn, nextSteps, totalHours } from "../core/progress";
+import { currentLevel, eta, minutesOn, totalHours } from "../core/progress";
+import { planSummary, todayPlan } from "../core/guide";
+import { openStep } from "./Today";
 import { S, useRev } from "../core/state";
 import { Bar } from "../ui/bits";
 
@@ -18,6 +20,27 @@ function Heatmap() {
     cells.push(<i key={k} data-l={l} title={`${k}: ${x} XP · ${minutesOn(k)} mnt`} />);
   }
   return <div class="heat" role="img" aria-label="Aktivitas XP 12 minggu terakhir">{cells}</div>;
+}
+
+function GuideCard() {
+  const plan = todayPlan(), sum = planSummary(plan);
+  return (
+    <div class="card guide-card">
+      <div class="row between"><h2>📍 Panduan hari ini</h2><a class="small" href="#/today">Lihat lengkap</a></div>
+      <div class="small muted">{sum.allDone ? `Semua ${sum.total} langkah selesai 🎉` : `Langkah ${sum.idx} dari ${sum.total} · sisa ±${sum.minsLeft} menit`}</div>
+      <Bar pct={(sum.doneN / Math.max(1, sum.total)) * 100} style="margin:8px 0 4px" />
+      {sum.req.map((st, i) => (
+        <a key={st.id} class={`quest ${st.done ? "done" : ""}`} href="#/today" onClick={e => { if (!st.done) { e.preventDefault(); openStep(st); } }} style="text-decoration:none;color:inherit">
+          <div class="q-ico" aria-hidden="true">{st.done ? "✅" : i + 1}</div>
+          <div class="q-body"><b>{st.ico} {st.title}</b><div class="small muted">{st.done ? "Selesai" : st === sum.cur ? "Langkah sekarang" : `${st.have}/${st.need}`}</div></div>
+          <span aria-hidden="true">›</span>
+        </a>
+      ))}
+      {sum.cur
+        ? <button class="btn grad block" style="margin-top:10px" onClick={() => openStep(sum.cur!)}>▶ {sum.doneN || sum.cur.have ? "Lanjutkan" : "Mulai"}: {sum.cur.title}</button>
+        : <a class="btn soft block" style="margin-top:10px" href="#/today">Lihat langkah tambahan</a>}
+    </div>
+  );
 }
 
 export function Home() {
@@ -48,13 +71,7 @@ export function Home() {
       </div>
 
       <div class="grid g2" style="margin-top:16px">
-        <div class="card"><h2>👉 Langkah berikutnya</h2>
-          {nextSteps().map(st => (
-            <a key={st.href + st.title} class="quest" href={st.href} style="text-decoration:none;color:inherit">
-              <div class="q-ico" aria-hidden="true">{st.ico}</div><div class="q-body"><b class="ko">{st.title}</b><div class="small muted">{st.sub}</div></div><span aria-hidden="true">›</span>
-            </a>
-          ))}
-        </div>
+        <GuideCard />
         <div class="card"><div class="row between"><h2>🎯 Misi harian</h2><a class="small" href="#/settings">Ganti mode</a></div>
           {quests.map(x => (
             <div key={x.label} class={`quest ${x.done ? "done" : ""}`}>

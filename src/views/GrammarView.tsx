@@ -1,6 +1,6 @@
 import { useEffect, useState } from "preact/hooks";
 import { levelInfo } from "../data/grammar";
-import { allGrammar, grammarList } from "../core/content";
+import { allGrammar, grammarList, type Grammar } from "../core/content";
 import { addXP, bump } from "../core/gamify";
 import { studyLevel } from "../core/progress";
 import { genFormQuiz, genGrammarMix } from "../core/quizgen";
@@ -17,6 +17,22 @@ function toggle(id: string) {
   if (s.grammar[id]) delete s.grammar[id];
   else { s.grammar[id] = Date.now(); bump("grammar"); addXP(10, "Grammar dikuasai"); }
   commit();
+}
+
+function GCard({ g, details }: { g: Grammar; details: DetailMap }) {
+  const on = !!S().grammar[g.id];
+  return (
+    <div class={`card gcard ${on ? "learned" : ""}`}>
+      <div class="row between">
+        <div><span class="pat ko">{g.pat}</span> <span class="muted">— {g.mean}</span></div>
+        <button class={`btn sm ${on ? "good" : "soft"}`} aria-pressed={on} onClick={() => toggle(g.id)}>{on ? "✓ Dikuasai" : "Tandai dikuasai"}</button>
+      </div>
+      <div class="ex ko"><Ex ex={g.ex} /> <SpeakBtn text={g.ex} /></div>
+      <div class="muted">{g.tr}</div>
+      {g.note && <div class="small" style="margin-top:6px">💡 {g.note}</div>}
+      {details[g.id] && <button class="btn soft sm" style="margin-top:10px" onClick={() => openModal(<GrammarDetailView g={g} d={details[g.id]} />)}>📖 Penjelasan lengkap</button>}
+    </div>
+  );
 }
 
 export function GrammarView({ params }: ViewProps) {
@@ -37,6 +53,7 @@ export function GrammarView({ params }: ViewProps) {
   if (quiz === "mix") return <Quiz make={() => genGrammarMix(level, 12, details)} title={`Kuis grammar TOPIK ${level}`} backHash={`#/grammar/${level}`} />;
   if (quiz === "form") return <Quiz make={() => genFormQuiz(details, 10)} title={`Kuis bentuk · TOPIK ${level}`} backHash={`#/grammar/${level}`} />;
 
+  const focus = params[1] ? list.find(g => g.id === params[1]) : undefined;
   const f = filter.toLowerCase();
   const shown = list.filter(g => !f || (g.pat + g.mean + g.ex + g.tr + g.note).toLowerCase().includes(f));
   return (
@@ -52,6 +69,10 @@ export function GrammarView({ params }: ViewProps) {
           return <a key={l} role="tab" aria-selected={l === level} class={`tab ${l === level ? "active" : ""}`} href={`#/grammar/${l}`}>TOPIK {l} <span class="chip">{gl.filter(g => s.grammar[g.id]).length}/{gl.length}</span></a>;
         })}
       </div>
+      {focus && <div class="focus-box" style="margin-bottom:14px">
+        <div class="row between small"><b>📍 Fokus hari ini dari Panduan</b><a href={`#/grammar/${level}`}>Lihat semua pola</a></div>
+        <GCard g={focus} details={details} />
+      </div>}
       <div class="card" style="margin-bottom:14px">
         <div class="row between"><b>{levelInfo[level].desc}</b><span class="chip ok">{done}/{list.length} dikuasai</span></div>
         <Bar pct={(done / list.length) * 100} style="margin-top:10px" />
@@ -59,19 +80,7 @@ export function GrammarView({ params }: ViewProps) {
       </div>
       <div class="stack">
         {shown.length ? shown.map(g => {
-          const on = !!s.grammar[g.id];
-          return (
-            <div key={g.id} class={`card gcard ${on ? "learned" : ""}`}>
-              <div class="row between">
-                <div><span class="pat ko">{g.pat}</span> <span class="muted">— {g.mean}</span></div>
-                <button class={`btn sm ${on ? "good" : "soft"}`} aria-pressed={on} onClick={() => toggle(g.id)}>{on ? "✓ Dikuasai" : "Tandai dikuasai"}</button>
-              </div>
-              <div class="ex ko"><Ex ex={g.ex} /> <SpeakBtn text={g.ex} /></div>
-              <div class="muted">{g.tr}</div>
-              {g.note && <div class="small" style="margin-top:6px">💡 {g.note}</div>}
-              {details[g.id] && <button class="btn soft sm" style="margin-top:10px" onClick={() => openModal(<GrammarDetailView g={g} d={details[g.id]} />)}>📖 Penjelasan lengkap</button>}
-            </div>
-          );
+          return <GCard key={g.id} g={g} details={details} />;
         }) : <p class="muted">Tidak ditemukan.</p>}
       </div>
     </>

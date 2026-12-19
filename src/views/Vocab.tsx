@@ -16,7 +16,7 @@ import { closeModal, openModal } from "../ui/overlay";
 import type { ViewProps } from "../app";
 
 export function Vocab({ params }: ViewProps) {
-  if (params[0] === "deck") return <DeckView id={params[1] ?? ""} />;
+  if (params[0] === "deck") return <DeckView key={params.join("/")} id={params[1] ?? ""} start={params[2]} />;
   if (params[0] === "study") return <Study deckId={params[1] ?? "all"} />;
   return <VocabHome />;
 }
@@ -104,9 +104,9 @@ function VocabHome() {
   );
 }
 
-function DeckView({ id }: { id: string }) {
+function DeckView({ id, start }: { id: string; start?: string }) {
   useRev();
-  const [quiz, setQuiz] = useState<VocabMode | null>(null);
+  const [quiz, setQuiz] = useState<VocabMode | null>(start === "kuis" ? "mix" : null);
   const d = deckById(id);
   if (!d) return <div class="card"><p>Dek tidak ditemukan.</p><a class="btn" href="#/vocab">Semua dek</a></div>;
   if (quiz) return <Quiz key={quiz} make={() => genVocabQuiz(d.words, 12, quiz)} title={d.title} backHash={`#/vocab/deck/${d.id}`} />;

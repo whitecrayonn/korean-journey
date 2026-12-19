@@ -314,3 +314,22 @@ button.deck { font: inherit; color: inherit; text-align: left; width: 100%; }
 /* PWA update prompt (Fase E) */
 .update-bar { position: fixed; left: 50%; bottom: calc(76px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 90; display: flex; gap: 8px; align-items: center; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 14px; padding: 8px 10px 8px 14px; font-size: 14px; font-weight: 700; max-width: calc(100vw - 24px); }
 @media (min-width: 761px) { .update-bar { bottom: 20px; } }
+
+/* ---- Guided daily path ("Panduan hari ini") ---- */
+.gsteps { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.gstep { display: flex; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.gstep.cur { border: 2px solid var(--primary); box-shadow: var(--shadow); }
+.gstep.done { opacity: .72; }
+.gstep .gnum { width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; font-weight: 900; background: var(--bg); color: var(--muted); }
+.gstep.cur .gnum { background: var(--primary); color: #fff; }
+.gstep.done .gnum { background: color-mix(in srgb, var(--good) 20%, transparent); color: var(--good); }
+.gstep .gbody { flex: 1; min-width: 0; }
+.week { display: grid; gap: 6px; }
+.wk { display: grid; grid-template-columns: 64px 1fr; gap: 8px; padding: 6px 8px; border-radius: 10px; }
+.wk.today { background: color-mix(in srgb, var(--primary) 12%, transparent); }
+.guidebar { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 8px; margin: -8px 0 14px; padding: 8px 10px 8px 14px;
+  background: var(--bg2); border: 1.5px solid color-mix(in srgb, var(--primary) 45%, var(--line)); border-radius: 14px; box-shadow: var(--shadow); font-size: 13.5px; }
+.guidebar.ok { border-color: var(--good); }
+.guidebar .gb-text { flex: 1; min-width: 0; }
+.focus-box { border: 2px dashed var(--primary); border-radius: var(--radius); padding: 12px; }
+.focus-box .gcard { margin-top: 8px; }
